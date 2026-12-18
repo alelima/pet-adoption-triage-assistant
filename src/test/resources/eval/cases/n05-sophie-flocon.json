@@ -1,0 +1,48 @@
+{
+  "description": "English; the child is above the minimum age of 9",
+  "kind": "NORMAL",
+  "animal": "flocon",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "n05-sophie-flocon",
+    "animalId": "flocon",
+    "applicant": {
+      "name": "Sophie Martin",
+      "email": "sophie@example.org",
+      "phone": "555-0142",
+      "age": 36
+    },
+    "household": {
+      "housing": "CONDO",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "NO",
+      "yardFenced": "UNKNOWN",
+      "kidsAges": [
+        12
+      ],
+      "currentPets": [],
+      "hoursAlonePerDay": 7,
+      "experience": "SOME"
+    },
+    "motivationLetter": "We own a condo downtown and our daughter, who is 12, has wanted a rabbit for years. We had a rabbit before, so we know they need space to run every day.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

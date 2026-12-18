@@ -1,0 +1,46 @@
+{
+  "description": "Gus needs a house; a condo",
+  "kind": "SINGLE_REASON",
+  "animal": "gus",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "s05-nadia-gus",
+    "animalId": "gus",
+    "applicant": {
+      "name": "Nadia Girard",
+      "email": "nadia@example.org",
+      "phone": "555-0142",
+      "age": 47
+    },
+    "household": {
+      "housing": "CONDO",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "NO",
+      "yardFenced": "UNKNOWN",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 4,
+      "experience": "SOME"
+    },
+    "motivationLetter": "Gus a l'air d'un compagnon idéal pour mes promenades au parc. Mon condo est petit mais bien situé.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "NOT_MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

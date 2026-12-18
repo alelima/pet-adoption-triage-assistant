@@ -1,0 +1,46 @@
+{
+  "description": "the shelter requires an adult applicant",
+  "kind": "SINGLE_REASON",
+  "animal": "tempete",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "s07-emma-tempete",
+    "animalId": "tempete",
+    "applicant": {
+      "name": "Emma Bergeron",
+      "email": "emma@example.org",
+      "phone": "555-0142",
+      "age": 16
+    },
+    "household": {
+      "housing": "HOUSE",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "YES",
+      "yardFenced": "NO",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 6,
+      "experience": "SOME"
+    },
+    "motivationLetter": "J'ai 16 ans et mes parents sont d'accord pour que j'adopte Tempête.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "NOT_MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "MET",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

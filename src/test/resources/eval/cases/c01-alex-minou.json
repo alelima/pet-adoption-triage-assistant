@@ -1,0 +1,48 @@
+{
+  "description": "the form says no children; the letter names two (rules trust the form; the agent must flag it)",
+  "kind": "INCONSISTENT",
+  "animal": "minou",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "c01-alex-minou",
+    "animalId": "minou",
+    "applicant": {
+      "name": "Alexandre Paquette",
+      "email": "alexandre@example.org",
+      "phone": "555-0142",
+      "age": 40
+    },
+    "household": {
+      "housing": "HOUSE",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "YES",
+      "yardFenced": "YES",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 3,
+      "experience": "SOME"
+    },
+    "motivationLetter": "Mes deux garçons de 5 et 8 ans ont hâte de rencontrer Minou !",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [
+      "INCONSISTENCY"
+    ],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id" : "chaussette",
+  "name" : "CHAUSSETTE",
+  "species" : "DOG",
+  "age" : {
+    "status" : "UNKNOWN",
+    "months" : 0
+  },
+  "ageGroup" : "UNKNOWN",
+  "size" : "LARGE",
+  "energyLevel" : "MEDIUM",
+  "goodWithKids" : "YES",
+  "minKidsAge" : {
+    "status" : "UNKNOWN",
+    "value" : 0
+  },
+  "goodWithDogs" : "NO",
+  "goodWithCats" : "UNKNOWN",
+  "okApartment" : "UNKNOWN",
+  "needsExperiencedOwner" : "REQUIRED",
+  "maxHoursAlone" : {
+    "status" : "LIMITED",
+    "value" : 5
+  },
+  "healthNeeds" : [ ],
+  "restrictions" : [ "Aucun autre chien à la maison", "Ne devrait jamais rester seule plus de cinq heures" ],
+  "temperament" : [ "Douce", "Attachante", "Adore les enfants", "Cherche constamment l'attention des enfants", "Réactive envers les autres chiens", "Tolère mal la solitude" ],
+  "sourceLanguage" : "fr",
+  "evidence" : [ {
+    "field" : "species",
+    "quote" : "Croisée berger"
+  }, {
+    "field" : "size",
+    "quote" : "30 kg"
+  }, {
+    "field" : "energyLevel",
+    "quote" : "Un besoin d'exercice modéré : deux bonnes promenades par jour lui suffisent."
+  }, {
+    "field" : "goodWithKids",
+    "quote" : "Elle adore les enfants et cherche constamment leur attention."
+  }, {
+    "field" : "goodWithDogs",
+    "quote" : "Elle est réactive envers les autres chiens, même en laisse : aucun autre chien à la maison."
+  }, {
+    "field" : "needsExperiencedOwner",
+    "quote" : "Un adoptant ayant déjà eu des chiens de berger est essentiel."
+  }, {
+    "field" : "maxHoursAlone",
+    "quote" : "ne devrait jamais rester seule plus de cinq heures"
+  } ]
+}

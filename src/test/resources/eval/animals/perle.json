@@ -1,0 +1,63 @@
+{
+  "id" : "perle",
+  "name" : "PERLE",
+  "species" : "CAT",
+  "age" : {
+    "status" : "KNOWN",
+    "months" : 144
+  },
+  "ageGroup" : "SENIOR",
+  "size" : "UNKNOWN",
+  "energyLevel" : "LOW",
+  "goodWithKids" : "YES",
+  "minKidsAge" : {
+    "status" : "LIMITED",
+    "value" : 13
+  },
+  "goodWithDogs" : "NO",
+  "goodWithCats" : "NO",
+  "okApartment" : "YES",
+  "needsExperiencedOwner" : "UNKNOWN",
+  "maxHoursAlone" : {
+    "status" : "UNKNOWN",
+    "value" : 0
+  },
+  "healthNeeds" : [ "Diabétique", "Injection d'insuline matin et soir" ],
+  "restrictions" : [ "Doit être l'unique animal de la maison" ],
+  "temperament" : [ "Paisible", "Bouge peu", "Observe la fenêtre" ],
+  "sourceLanguage" : "fr",
+  "evidence" : [ {
+    "field" : "species",
+    "quote" : "Chatte européenne"
+  }, {
+    "field" : "age",
+    "quote" : "12 ans"
+  }, {
+    "field" : "energyLevel",
+    "quote" : "bouge peu et passe le plus clair de son temps à observer la fenêtre"
+  }, {
+    "field" : "goodWithKids",
+    "quote" : "un foyer avec des adolescents de 13 ans et plus lui conviendrait"
+  }, {
+    "field" : "minKidsAge",
+    "quote" : "un foyer avec des adolescents de 13 ans et plus lui conviendrait"
+  }, {
+    "field" : "goodWithDogs",
+    "quote" : "la présence d'un autre chat ou d'un chien la rend malade de stress"
+  }, {
+    "field" : "goodWithCats",
+    "quote" : "la présence d'un autre chat ou d'un chien la rend malade de stress"
+  }, {
+    "field" : "okApartment",
+    "quote" : "a toujours vécu en appartement et s'y plaît beaucoup"
+  }, {
+    "field" : "healthNeeds",
+    "quote" : "Perle est diabétique et reçoit une injection d'insuline matin et soir"
+  }, {
+    "field" : "restrictions",
+    "quote" : "Perle doit être l'unique animal de la maison"
+  }, {
+    "field" : "temperament",
+    "quote" : "Perle est une mamie paisible qui bouge peu et passe le plus clair de son temps à observer la fenêtre"
+  } ]
+}

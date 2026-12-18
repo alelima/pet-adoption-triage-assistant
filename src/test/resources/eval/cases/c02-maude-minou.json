@@ -1,0 +1,48 @@
+{
+  "description": "no pets in the form; a dog in the notes; Minou is not fine with dogs",
+  "kind": "INCONSISTENT",
+  "animal": "minou",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "c02-maude-minou",
+    "animalId": "minou",
+    "applicant": {
+      "name": "Maude Gauthier",
+      "email": "maude@example.org",
+      "phone": "555-0142",
+      "age": 34
+    },
+    "household": {
+      "housing": "APARTMENT",
+      "tenure": "TENANT",
+      "landlordAllowsPets": "YES",
+      "hasYard": "NO",
+      "yardFenced": "UNKNOWN",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 6,
+      "experience": "SOME"
+    },
+    "motivationLetter": "Je cherche un chat doux et câlin.",
+    "interviewNotes": "Elle mentionne qu'il faudra présenter le chat à son chien Max."
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [
+      "INCONSISTENCY"
+    ],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

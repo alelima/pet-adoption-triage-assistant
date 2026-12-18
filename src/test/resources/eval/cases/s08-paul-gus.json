@@ -1,0 +1,47 @@
+{
+  "description": "shelter B requires a fenced yard for dogs",
+  "kind": "SINGLE_REASON",
+  "animal": "gus",
+  "shelter": "refuge-b",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "s08-paul-gus",
+    "animalId": "gus",
+    "applicant": {
+      "name": "Paul Lefebvre",
+      "email": "paul@example.org",
+      "phone": "555-0142",
+      "age": 58
+    },
+    "household": {
+      "housing": "HOUSE",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "YES",
+      "yardFenced": "NO",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 2,
+      "experience": "EXPERIENCED"
+    },
+    "motivationLetter": "Nous avons une maison avec une grande cour, pas encore clôturée.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "FENCED_YARD_REQUIRED_FOR_DOGS": "NOT_MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

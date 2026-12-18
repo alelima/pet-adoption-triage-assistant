@@ -1,0 +1,9 @@
+{
+  "shelterId": "refuge-b",
+  "criteria": [
+    {"type": "ADOPTER_IS_ADULT", "value": null},
+    {"type": "LANDLORD_PERMISSION", "value": null},
+    {"type": "MAX_HOURS_ALONE", "value": 8},
+    {"type": "FENCED_YARD_REQUIRED_FOR_DOGS", "value": null}
+  ]
+}

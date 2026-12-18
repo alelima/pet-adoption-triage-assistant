@@ -1,0 +1,48 @@
+{
+  "description": "most of the form is blank",
+  "kind": "INCOMPLETE",
+  "animal": "minou",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "i01-eric-minou",
+    "animalId": "minou",
+    "applicant": {
+      "name": "Éric Poirier",
+      "email": "éric@example.org",
+      "phone": "555-0142",
+      "age": 37
+    },
+    "household": {
+      "housing": null,
+      "tenure": null,
+      "landlordAllowsPets": null,
+      "hasYard": null,
+      "yardFenced": null,
+      "kidsAges": null,
+      "currentPets": null,
+      "hoursAlonePerDay": null,
+      "experience": "UNKNOWN"
+    },
+    "motivationLetter": "J'aimerais adopter Minou.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "NO_INFORMATION",
+      "MAX_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_CHILDREN": "NO_INFORMATION",
+      "ANIMAL_DOGS": "NO_INFORMATION",
+      "ANIMAL_CATS": "NO_INFORMATION",
+      "ANIMAL_HOUSING": "NO_INFORMATION",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [
+      "MISSING_INFORMATION"
+    ],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

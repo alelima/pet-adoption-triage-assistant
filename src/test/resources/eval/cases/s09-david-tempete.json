@@ -1,0 +1,46 @@
+{
+  "description": "the shelter accepts at most 10 hours; Tempête herself has no limit",
+  "kind": "SINGLE_REASON",
+  "animal": "tempete",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "s09-david-tempete",
+    "animalId": "tempete",
+    "applicant": {
+      "name": "David Ouellet",
+      "email": "david@example.org",
+      "phone": "555-0142",
+      "age": 35
+    },
+    "household": {
+      "housing": "APARTMENT",
+      "tenure": "TENANT",
+      "landlordAllowsPets": "YES",
+      "hasYard": "NO",
+      "yardFenced": "UNKNOWN",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 11,
+      "experience": "SOME"
+    },
+    "motivationLetter": "Je travaille de longues journées à l'hôpital, mais je suis très calme à la maison.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "NOT_MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "MET",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

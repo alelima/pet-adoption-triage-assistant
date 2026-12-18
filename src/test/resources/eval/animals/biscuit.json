@@ -1,0 +1,54 @@
+{
+  "id" : "biscuit",
+  "name" : "BISCUIT",
+  "species" : "DOG",
+  "age" : {
+    "status" : "KNOWN",
+    "months" : 5
+  },
+  "ageGroup" : "BABY",
+  "size" : "SMALL",
+  "energyLevel" : "HIGH",
+  "goodWithKids" : "UNKNOWN",
+  "minKidsAge" : {
+    "status" : "UNKNOWN",
+    "value" : 0
+  },
+  "goodWithDogs" : "UNKNOWN",
+  "goodWithCats" : "YES",
+  "okApartment" : "NO",
+  "needsExperiencedOwner" : "NOT_NEEDED",
+  "maxHoursAlone" : {
+    "status" : "LIMITED",
+    "value" : 3
+  },
+  "healthNeeds" : [ ],
+  "restrictions" : [ "En cours d'apprentissage de la propreté", "Nécessite des sorties très fréquentes" ],
+  "temperament" : [ "pleine d'énergie", "veut jouer avec tout et tout le monde" ],
+  "sourceLanguage" : "en",
+  "evidence" : [ {
+    "field" : "species",
+    "quote" : "Lab mix"
+  }, {
+    "field" : "age",
+    "quote" : "5 months old"
+  }, {
+    "field" : "size",
+    "quote" : "about 8 kg"
+  }, {
+    "field" : "energyLevel",
+    "quote" : "ball of energy who wants to play with everything and everyone"
+  }, {
+    "field" : "goodWithCats",
+    "quote" : "lives with two cats in her foster home and simply ignores them"
+  }, {
+    "field" : "okApartment",
+    "quote" : "not suited to an apartment for now"
+  }, {
+    "field" : "needsExperiencedOwner",
+    "quote" : "First-time adopters are welcome"
+  }, {
+    "field" : "maxHoursAlone",
+    "quote" : "should not be left alone more than 3 hours"
+  } ]
+}

@@ -1,0 +1,54 @@
+{
+  "id" : "tempete",
+  "name" : "Tempête",
+  "species" : "CAT",
+  "age" : {
+    "status" : "KNOWN",
+    "months" : 48
+  },
+  "ageGroup" : "ADULT",
+  "size" : "UNKNOWN",
+  "energyLevel" : "HIGH",
+  "goodWithKids" : "NO",
+  "minKidsAge" : {
+    "status" : "UNKNOWN",
+    "value" : 0
+  },
+  "goodWithDogs" : "UNKNOWN",
+  "goodWithCats" : "YES",
+  "okApartment" : "YES",
+  "needsExperiencedOwner" : "NOT_NEEDED",
+  "maxHoursAlone" : {
+    "status" : "UNLIMITED",
+    "value" : 0
+  },
+  "healthNeeds" : [ ],
+  "restrictions" : [ "Foyer sans enfants", "Chats calmes uniquement", "Accès à une fenêtre pour observer les oiseaux" ],
+  "temperament" : [ "Vive", "Curieuse", "Stressée par les cris et les gestes brusques" ],
+  "sourceLanguage" : "fr",
+  "evidence" : [ {
+    "field" : "species",
+    "quote" : "Chatte tigrée"
+  }, {
+    "field" : "age",
+    "quote" : "4 ans"
+  }, {
+    "field" : "energyLevel",
+    "quote" : "chatte vive et curieuse"
+  }, {
+    "field" : "goodWithKids",
+    "quote" : "besoin d'un foyer sans enfants"
+  }, {
+    "field" : "goodWithCats",
+    "quote" : "s'entend bien avec les chats calmes"
+  }, {
+    "field" : "okApartment",
+    "quote" : "Un appartement lui convient parfaitement"
+  }, {
+    "field" : "needsExperiencedOwner",
+    "quote" : "Une première adoption lui conviendrait tout à fait"
+  }, {
+    "field" : "maxHoursAlone",
+    "quote" : "Aucune restriction quant au temps passé seule"
+  } ]
+}

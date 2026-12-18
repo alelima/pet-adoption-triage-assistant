@@ -1,0 +1,48 @@
+{
+  "description": "the form says YES; the letter says the lease says no: the shelter should check",
+  "kind": "AMBIGUOUS",
+  "animal": "minou",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "a01-mathieu-minou",
+    "animalId": "minou",
+    "applicant": {
+      "name": "Mathieu Caron",
+      "email": "mathieu@example.org",
+      "phone": "555-0142",
+      "age": 31
+    },
+    "household": {
+      "housing": "APARTMENT",
+      "tenure": "TENANT",
+      "landlordAllowsPets": "YES",
+      "hasYard": "NO",
+      "yardFenced": "UNKNOWN",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 5,
+      "experience": "SOME"
+    },
+    "motivationLetter": "Le bail dit que les animaux sont interdits, mais mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [
+      "HOUSING"
+    ],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

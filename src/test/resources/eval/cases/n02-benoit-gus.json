@@ -1,0 +1,49 @@
+{
+  "description": "owners with a fenced yard; Gus is fine with children of all ages",
+  "kind": "NORMAL",
+  "animal": "gus",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "n02-benoit-gus",
+    "animalId": "gus",
+    "applicant": {
+      "name": "Benoît Gagnon",
+      "email": "benoît@example.org",
+      "phone": "555-0142",
+      "age": 45
+    },
+    "household": {
+      "housing": "HOUSE",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "YES",
+      "yardFenced": "YES",
+      "kidsAges": [
+        4,
+        9
+      ],
+      "currentPets": [],
+      "hoursAlonePerDay": 2,
+      "experience": "EXPERIENCED"
+    },
+    "motivationLetter": "Nous sommes une famille de quatre et nous avons toujours eu des chiens. Gus semble parfait pour nos enfants : un chien calme, qui aime les longues siestes autant que les petites promenades.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

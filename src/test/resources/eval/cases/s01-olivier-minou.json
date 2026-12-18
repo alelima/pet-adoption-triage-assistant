@@ -1,0 +1,46 @@
+{
+  "description": "hoping to convince the landlord is not permission",
+  "kind": "SINGLE_REASON",
+  "animal": "minou",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "s01-olivier-minou",
+    "animalId": "minou",
+    "applicant": {
+      "name": "Olivier Pelletier",
+      "email": "olivier@example.org",
+      "phone": "555-0142",
+      "age": 29
+    },
+    "household": {
+      "housing": "APARTMENT",
+      "tenure": "TENANT",
+      "landlordAllowsPets": "NO",
+      "hasYard": "NO",
+      "yardFenced": "UNKNOWN",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 8,
+      "experience": "NONE"
+    },
+    "motivationLetter": "Mon bail interdit les animaux pour l'instant, mais je compte en parler à mon propriétaire. Je suis sûr qu'il finira par accepter un chat.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "NOT_MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}
