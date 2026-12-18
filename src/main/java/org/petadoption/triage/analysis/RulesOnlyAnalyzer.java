@@ -5,22 +5,25 @@ import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.Application;
 import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.rules.CriteriaEvaluator;
+import org.petadoption.triage.rules.InterviewQuestions;
 
 import java.util.List;
 
 /**
- * The criteria from the rules, and nothing else: no summary, no points of attention, no
- * questions. It reads only the form, never the free text, so it is what the system can say
- * without a model. The agent (step 3) adds the reading of the letter and the notes on top.
+ * What the rules alone can say: the criteria, and an interview question for each gap in the
+ * form. No summary and no points of attention: it never reads the free text. The agent adds the
+ * reading of the letter and the notes on top.
  */
 public class RulesOnlyAnalyzer implements ApplicationAnalyzer {
 
     public static final String NAME = "rules-only";
 
     private final CriteriaEvaluator evaluator;
+    private final InterviewQuestions questions;
 
-    public RulesOnlyAnalyzer(CriteriaEvaluator evaluator) {
+    public RulesOnlyAnalyzer(CriteriaEvaluator evaluator, InterviewQuestions questions) {
         this.evaluator = evaluator;
+        this.questions = questions;
     }
 
     @Override
@@ -30,7 +33,8 @@ public class RulesOnlyAnalyzer implements ApplicationAnalyzer {
 
     @Override
     public Analysis analyze(Application application, AnimalProfile animal, ShelterCriteria criteria) {
-        return new Analysis(application.id(), animal.id(), List.of(),
-                evaluator.evaluate(application, animal, criteria), List.of(), List.of(), name());
+        var results = evaluator.evaluate(application, animal, criteria);
+        return new Analysis(application.id(), animal.id(), List.of(), results, List.of(),
+                questions.forGaps(results, animal), name());
     }
 }

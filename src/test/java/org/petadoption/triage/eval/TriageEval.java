@@ -9,6 +9,7 @@ import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.i18n.Messages;
 import org.petadoption.triage.rules.CriteriaEvaluator;
+import org.petadoption.triage.rules.InterviewQuestions;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
@@ -90,7 +91,7 @@ class TriageEval {
     /** Analyzers the eval can run, by name. Later steps add the rules-only and agent analyzers here. */
     private static ApplicationAnalyzer analyzer(String name) {
         List<ApplicationAnalyzer> available = List.of(new NoInformationAnalyzer(),
-                new RulesOnlyAnalyzer(new CriteriaEvaluator(Messages.forTag("fr-CA"))));
+                new RulesOnlyAnalyzer(new CriteriaEvaluator(Messages.forTag("fr-CA")), new InterviewQuestions(Messages.forTag("fr-CA"))));
         return available.stream().filter(candidate -> candidate.name().equals(name)).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("eval.analyzer=%s; available: %s".formatted(name,
                         available.stream().map(ApplicationAnalyzer::name).toList())));

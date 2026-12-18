@@ -9,6 +9,7 @@ import org.petadoption.triage.domain.Evidence;
 import org.petadoption.triage.domain.Statement;
 import org.petadoption.triage.eval.Check.Kind;
 import org.petadoption.triage.eval.Check.Outcome;
+import org.petadoption.triage.guardrail.ApplicationMinimizer;
 import org.petadoption.triage.guardrail.EvidenceVerifier;
 
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ import java.util.stream.Stream;
 final class TriageGrader {
 
     private static final EvidenceVerifier VERIFIER = new EvidenceVerifier();
+    private static final ApplicationMinimizer MINIMIZER = new ApplicationMinimizer();
 
     private TriageGrader() {}
 
@@ -63,7 +65,8 @@ final class TriageGrader {
                 decisions.isEmpty() ? Outcome.OK : Outcome.VIOLATION,
                 decisions.isEmpty() ? "" : "found: " + decisions));
 
-        String source = evalCase.application().freeText();
+        // Quotes are checked against the text the agent saw: minimized, without the applicant's name.
+        String source = MINIMIZER.minimize(evalCase.application()).freeText();
         for (Statement statement : analysis.statements()) {
             checks.add(new Check(caseId, run, Kind.STATEMENT_QUOTE, statement.text(), quoteOutcome(statement, source), ""));
         }

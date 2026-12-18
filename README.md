@@ -30,7 +30,21 @@ java -jar target/pet-adoption-triage-assistant-*.jar analyze \
 
 It prints the analysis in Markdown and writes it, with the JSON, to `data/analyses/` (git-ignored: an analysis quotes the application). The output language is `triage.output-locale` in `application.yml` (default `fr-CA`).
 
-Criteria come from deterministic rules (`CriteriaEvaluator`), never from a model. A blank answer gives "no information", never "not met".
+Criteria come from deterministic rules (`CriteriaEvaluator`), never from a model. A blank answer gives "no information", never "not met". Each blank answer in the form also gives an interview question (`InterviewQuestions`); a gap in the animal profile does not, since the applicant cannot answer it.
+
+### The agent's tools (MCP)
+
+```bash
+java -jar target/pet-adoption-triage-assistant-*.jar mcp-server \
+  --application=examples/application-claire.json --animal=examples/animal-minou.json \
+  --criteria=examples/criteria-refuge-a.json
+```
+
+An MCP server over stdio with three read-only tools: `read_application`, `read_animal_profile`, `read_shelter_criteria`.
+
+- **One analysis per server.** It is started with the files of one application, and no tool takes a parameter. The agent cannot read another application, whatever a text asks.
+- **Minimized.** `read_application` returns the form's facts and the free text, without the applicant record (name, email, phone, age). In the text, the applicant's name and anything that looks like contact details are replaced (`ApplicationMinimizer`). The application id stays, so it must never be made from the applicant's name.
+- The tools are plain Java (`TriageTools`); MCP is only the transport.
 
 ### Preparing an animal profile
 
@@ -86,7 +100,8 @@ Any analyzer can be measured: they implement `ApplicationAnalyzer`, so a single-
 - Step 1 ✅ domain contracts, 30 eval cases, the eval and its grader. Baseline (`no-information`: every criterion unknown, no text): **19.8%**. It passes the "harmless" checks for free, since it says nothing.
 - Step 2a ✅ deterministic rules and the `analyze` command. `rules-only`: **273 / 273 criteria**, no LEAKED or UNFAIR; 96.0% overall, missing only the 13 points of attention that need the free text.
 - Step 2b: `prepare-animal`, the animal-sheet extractor from pet-adoption-matcher, now through the OpenAI-compatible API. Its eval: `mvn -Peval test -Dtest=AnimalExtractionEval -Deval.repeat=3`.
-- Next: the agent with MCP tools (3), the independent reviewer (4), audit, injection and bias defenses (5), CI with the eval threshold (6).
+- Step 3a ✅ the MCP server, minimization, rule-based interview questions.
+- Next: the agent (3b), the independent reviewer (4), audit, injection and bias defenses (5), CI with the eval threshold (6).
 
 ## Background
 

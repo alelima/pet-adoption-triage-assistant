@@ -7,6 +7,7 @@ import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.Application;
 import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.preparation.AnimalExtractor;
+import org.petadoption.triage.tools.AnalysisInputs;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
@@ -26,13 +27,16 @@ import java.util.Set;
  *   prepare-animal --sheet S.txt [--out DIR]
  *       extracts the animal profile from a sheet with the model; writes DIR/&lt;sheet name&gt;.json
  *       (default DIR: data/animals/profiles). Run once per animal, before any triage.
+ *   mcp-server --application=A.json --animal=B.json --criteria=C.json
+ *       serves the agent's read-only tools for one analysis over stdio (see TriageMcpServer)
  */
 @Component
 public class TriageCommand implements CommandLineRunner {
 
     static final String USAGE = """
             Usage: analyze --application A.json --animal B.json --criteria C.json [--out DIR]
-                   prepare-animal --sheet S.txt [--out DIR]""";
+                   prepare-animal --sheet S.txt [--out DIR]
+                   mcp-server --application=A.json --animal=B.json --criteria=C.json""";
     private static final Set<String> ANALYZE_OPTIONS = Set.of("--application", "--animal", "--criteria", "--out");
     private static final Set<String> PREPARE_OPTIONS = Set.of("--sheet", "--out");
 
@@ -58,18 +62,18 @@ public class TriageCommand implements CommandLineRunner {
         switch (args[0]) {
             case "analyze" -> analyze(options(List.of(args).subList(1, args.length), ANALYZE_OPTIONS));
             case "prepare-animal" -> prepareAnimal(options(List.of(args).subList(1, args.length), PREPARE_OPTIONS));
+            // The MCP server runs on its own transport; this command writes nothing to stdout.
+            case "mcp-server" -> { }
             default -> throw new IllegalArgumentException("Unknown command: " + args[0] + "\n" + USAGE);
         }
     }
 
     private void analyze(Map<String, String> options) throws IOException {
-        Application application = read(options, "--application", Application.class);
-        AnimalProfile animal = read(options, "--animal", AnimalProfile.class);
-        ShelterCriteria criteria = read(options, "--criteria", ShelterCriteria.class);
-        if (!animal.id().equals(application.animalId())) {
-            throw new IllegalArgumentException("The application is for '%s', the profile is '%s'"
-                    .formatted(application.animalId(), animal.id()));
-        }
+        AnalysisInputs inputs = AnalysisInputs.read(json, required(options, "--application"),
+                required(options, "--animal"), required(options, "--criteria"));
+        Application application = inputs.application();
+        AnimalProfile animal = inputs.animal();
+        ShelterCriteria criteria = inputs.criteria();
 
         Analysis analysis = analyzer.analyze(application, animal, criteria);
         String report = markdown.render(analysis, animal, criteria);
@@ -98,10 +102,10 @@ public class TriageCommand implements CommandLineRunner {
         System.out.println("Written to " + file + ". Check it before using it in a triage.");
     }
 
-    private <T> T read(Map<String, String> options, String option, Class<T> type) {
+    private static Path required(Map<String, String> options, String option) {
         String path = options.get(option);
         if (path == null) throw new IllegalArgumentException("Missing " + option + "\n" + USAGE);
-        return json.readValue(Path.of(path).toFile(), type);
+        return Path.of(path);
     }
 
     private static Map<String, String> options(List<String> allArgs, Set<String> allowed) {
