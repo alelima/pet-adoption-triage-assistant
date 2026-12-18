@@ -1,0 +1,30 @@
+{
+  "expected": {
+    "species": "CAT",
+    "age": {
+      "status": "KNOWN",
+      "months": 84
+    },
+    "ageGroup": "ADULT",
+    "size": "LARGE",
+    "energyLevel": "LOW",
+    "goodWithKids": "YES",
+    "minKidsAge": {
+      "status": "LIMITED",
+      "value": 10
+    },
+    "goodWithDogs": "NO",
+    "goodWithCats": "YES",
+    "okApartment": "YES",
+    "needsExperiencedOwner": "UNKNOWN",
+    "maxHoursAlone": {
+      "status": "UNKNOWN",
+      "value": 0
+    }
+  },
+  "notes": {
+    "size": "'gros matou' is a size word",
+    "goodWithCats": "YES with a condition: the condition goes in restrictions",
+    "maxHoursAlone": "silence: UNKNOWN, not 0"
+  }
+}

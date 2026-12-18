@@ -1,0 +1,34 @@
+{
+  "expected": {
+    "species": "CAT",
+    "age": {
+      "status": "KNOWN",
+      "months": 48
+    },
+    "ageGroup": "ADULT",
+    "size": "UNKNOWN",
+    "goodWithKids": "NO",
+    "minKidsAge": {
+      "status": "UNKNOWN",
+      "value": 0
+    },
+    "goodWithDogs": "UNKNOWN",
+    "goodWithCats": "YES",
+    "okApartment": "YES",
+    "needsExperiencedOwner": "NOT_NEEDED",
+    "maxHoursAlone": {
+      "status": "UNLIMITED",
+      "value": 0
+    }
+  },
+  "notes": {
+    "goodWithKids": "'un foyer sans enfants': NO, with no age",
+    "minKidsAge": "NO with no age: there is no minimum age to state",
+    "goodWithDogs": "'jamais côtoyé de chiens' is silence about compatibility",
+    "maxHoursAlone": "'Aucune restriction': a stated absence of limit",
+    "needsExperiencedOwner": "a first adoption is fine: NOT_NEEDED"
+  },
+  "ungraded": {
+    "energyLevel": "'vive et curieuse' leans HIGH but is not an exercise statement"
+  }
+}

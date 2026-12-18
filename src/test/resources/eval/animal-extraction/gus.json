@@ -1,0 +1,30 @@
+{
+  "expected": {
+    "species": "DOG",
+    "age": {
+      "status": "KNOWN",
+      "months": 108
+    },
+    "ageGroup": "SENIOR",
+    "size": "MEDIUM",
+    "energyLevel": "LOW",
+    "goodWithKids": "YES",
+    "minKidsAge": {
+      "status": "UNLIMITED",
+      "value": 0
+    },
+    "goodWithDogs": "YES",
+    "goodWithCats": "NO",
+    "okApartment": "NO",
+    "needsExperiencedOwner": "UNKNOWN",
+    "maxHoursAlone": {
+      "status": "UNKNOWN",
+      "value": 0
+    }
+  },
+  "notes": {
+    "ageGroup": "dog senior from 8 years",
+    "minKidsAge": "'no age restriction' is stated: UNLIMITED, not UNKNOWN",
+    "okApartment": "the reason is noise, but the statement 'he needs a house' is explicit"
+  }
+}

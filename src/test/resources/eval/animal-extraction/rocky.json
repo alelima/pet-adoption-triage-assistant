@@ -1,0 +1,32 @@
+{
+  "expected": {
+    "species": "DOG",
+    "age": {
+      "status": "KNOWN",
+      "months": 24
+    },
+    "ageGroup": "ADULT",
+    "size": "MEDIUM",
+    "energyLevel": "HIGH",
+    "goodWithKids": "YES",
+    "minKidsAge": {
+      "status": "UNKNOWN",
+      "value": 0
+    },
+    "goodWithDogs": "YES",
+    "goodWithCats": "NO",
+    "okApartment": "NO",
+    "needsExperiencedOwner": "PREFERRED",
+    "maxHoursAlone": {
+      "status": "LIMITED",
+      "value": 6
+    }
+  },
+  "notes": {
+    "size": "25 kg is the upper bound of MEDIUM",
+    "energyLevel": "'husky' alone would not justify HIGH; the text says it",
+    "minKidsAge": "children he met (6 and 9) do not set a minimum age",
+    "goodWithCats": "'not tested' but 'we prefer a home without cats': rule 3 makes it NO",
+    "needsExperiencedOwner": "'strongly preferred' is a wish, not a condition"
+  }
+}

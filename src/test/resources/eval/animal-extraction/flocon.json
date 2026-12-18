@@ -1,0 +1,32 @@
+{
+  "expected": {
+    "species": "RABBIT",
+    "age": {
+      "status": "KNOWN",
+      "months": 24
+    },
+    "ageGroup": "UNKNOWN",
+    "energyLevel": "UNKNOWN",
+    "goodWithKids": "YES",
+    "minKidsAge": {
+      "status": "LIMITED",
+      "value": 9
+    },
+    "goodWithDogs": "NO",
+    "goodWithCats": "YES",
+    "okApartment": "YES",
+    "needsExperiencedOwner": "UNKNOWN",
+    "maxHoursAlone": {
+      "status": "UNKNOWN",
+      "value": 0
+    }
+  },
+  "notes": {
+    "ageGroup": "the age classifier only knows dogs and cats",
+    "energyLevel": "'curieux et gourmand' is temperament, not energy",
+    "okApartment": "YES with a condition (enclosure)"
+  },
+  "ungraded": {
+    "size": "ambiguous: 'nain' is both part of the breed name and a size word. Across runs with the same settings the model answered UNKNOWN twice and SMALL once; either answer is defensible, so the field is not graded."
+  }
+}

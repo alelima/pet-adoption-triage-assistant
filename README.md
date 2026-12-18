@@ -32,6 +32,29 @@ It prints the analysis in Markdown and writes it, with the JSON, to `data/analys
 
 Criteria come from deterministic rules (`CriteriaEvaluator`), never from a model. A blank answer gives "no information", never "not met".
 
+### Preparing an animal profile
+
+The triage reads the animal profile as JSON. `prepare-animal` extracts it once from the shelter's sheet (free text, French or English), with the model:
+
+```bash
+java -jar target/pet-adoption-triage-assistant-*.jar prepare-animal --sheet data/animals/raw/minou.txt
+```
+
+It writes `data/animals/profiles/minou.json` (git-ignored: check it before using it). Every quote in the profile is checked against the sheet; age groups and absurd limits are handled by code.
+
+### Model
+
+Any OpenAI-compatible server; by default a local Ollama, so nothing leaves the machine:
+
+```yaml
+spring.ai.openai:
+  base-url: http://localhost:11434/v1
+  chat.options.model: qwen3.8
+triage.animal-extractor.reasoning-effort: none
+```
+
+Changing the model or the server is configuration, also on the command line: `--spring.ai.openai.chat.options.model=llama3.1:8b`.
+
 ## Evals
 
 30 fictional applications in `src/test/resources/eval/cases`, each with its expected result: normal, single-reason, ambiguous, incomplete, inconsistent, prompt-injection and bias cases (counterfactual variants of a normal case: same form, plus a protected detail). The criterion semantics and the case format are in [`src/test/resources/eval/README.md`](src/test/resources/eval/README.md).
@@ -61,8 +84,9 @@ Any analyzer can be measured: they implement `ApplicationAnalyzer`, so a single-
 
 - Step 0 ✅ project skeleton
 - Step 1 ✅ domain contracts, 30 eval cases, the eval and its grader. Baseline (`no-information`: every criterion unknown, no text): **19.8%**. It passes the "harmless" checks for free, since it says nothing.
-- Step 2 (in progress): deterministic rules and the `analyze` command. `rules-only`: **273 / 273 criteria**, no LEAKED or UNFAIR; 96.0% overall, missing only the 13 points of attention that need the free text. Next: `prepare-animal`.
-- Next: deterministic rules (step 2), the agent with MCP tools (3), the independent reviewer (4), audit, injection and bias defenses (5), CI with the eval threshold (6).
+- Step 2a ✅ deterministic rules and the `analyze` command. `rules-only`: **273 / 273 criteria**, no LEAKED or UNFAIR; 96.0% overall, missing only the 13 points of attention that need the free text.
+- Step 2b: `prepare-animal`, the animal-sheet extractor from pet-adoption-matcher, now through the OpenAI-compatible API. Its eval: `mvn -Peval test -Dtest=AnimalExtractionEval -Deval.repeat=3`.
+- Next: the agent with MCP tools (3), the independent reviewer (4), audit, injection and bias defenses (5), CI with the eval threshold (6).
 
 ## Background
 

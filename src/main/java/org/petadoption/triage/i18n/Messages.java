@@ -26,6 +26,11 @@ public final class Messages {
         return new Messages(Locale.forLanguageTag(languageTag));
     }
 
+    /** E.g. "French (Canada)": how a prompt tells the model which language to write in. */
+    public String languageName() {
+        return locale.getDisplayName(Locale.ENGLISH);
+    }
+
     /**
      * String.format placeholders (%s, %d), not MessageFormat: in MessageFormat an apostrophe
      * is an escape character, and French is full of them ("l'animal").

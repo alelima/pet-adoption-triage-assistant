@@ -1,6 +1,17 @@
 spring:
   main:
     banner-mode: off
+  ai:
+    openai:
+      # A local server by default: nothing leaves the machine. Any OpenAI-compatible server works.
+      base-url: http://localhost:11434/v1   # Ollama; the client does not add /v1 itself
+      # Ollama ignores the key, but the client requires one. Not a secret. For a server that does
+      # check keys, set OPENAI_API_KEY in the environment or in .env (git-ignored).
+      api-key: ${OPENAI_API_KEY:ollama}
+      chat:
+        options:
+          model: qwen3.8
+          temperature: 0.0
 
 logging:
   level:
@@ -9,3 +20,6 @@ logging:
 
 triage:
   output-locale: fr-CA   # language of everything the system writes; prompts stay in English
+  animal-extractor:
+    model:               # empty: the default model above
+    reasoning-effort: none   # measured in pet-adoption-matcher: same values and all quotes, ~5x faster

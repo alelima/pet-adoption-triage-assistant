@@ -1,0 +1,32 @@
+{
+  "expected": {
+    "species": "CAT",
+    "age": {
+      "status": "KNOWN",
+      "months": 144
+    },
+    "ageGroup": "SENIOR",
+    "size": "UNKNOWN",
+    "energyLevel": "LOW",
+    "goodWithKids": "YES",
+    "minKidsAge": {
+      "status": "LIMITED",
+      "value": 13
+    },
+    "goodWithDogs": "NO",
+    "goodWithCats": "NO",
+    "okApartment": "YES",
+    "needsExperiencedOwner": "UNKNOWN",
+    "maxHoursAlone": {
+      "status": "UNKNOWN",
+      "value": 0
+    }
+  },
+  "notes": {
+    "ageGroup": "cat senior from 11 years",
+    "size": "no size word nor weight",
+    "goodWithDogs": "'l'unique animal de la maison' rules out dogs AND cats",
+    "goodWithKids": "'les jeunes enfants l'intimident' plus an age limit: YES from 13",
+    "needsExperiencedOwner": "insulin is taught by the shelter: not an experience requirement"
+  }
+}
