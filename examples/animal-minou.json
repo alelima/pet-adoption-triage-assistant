@@ -1,0 +1,81 @@
+{
+  "id" : "minou",
+  "name" : "MINOU",
+  "species" : "CAT",
+  "age" : {
+    "status" : "KNOWN",
+    "months" : 84
+  },
+  "ageGroup" : "ADULT",
+  "size" : "LARGE",
+  "energyLevel" : "LOW",
+  "goodWithKids" : "YES",
+  "minKidsAge" : {
+    "status" : "LIMITED",
+    "value" : 10
+  },
+  "goodWithDogs" : "NO",
+  "goodWithCats" : "YES",
+  "okApartment" : "YES",
+  "needsExperiencedOwner" : "UNKNOWN",
+  "maxHoursAlone" : {
+    "status" : "UNKNOWN",
+    "value" : 0
+  },
+  "healthNeeds" : [ "Hypothyroïdie", "Traitement médicamenteux quotidien" ],
+  "restrictions" : [ "Foyer sans chien", "Cohabitation avec un autre chat calme après introduction progressive", "Milieu calme", "Éviter les cris et l'agitation" ],
+  "temperament" : [ "Calme", "Affectueux", "Timide les premiers jours", "Suivant une fois en confiance" ],
+  "sourceLanguage" : "fr",
+  "evidence" : [ {
+    "field" : "species",
+    "quote" : "Chat domestique à poil court"
+  }, {
+    "field" : "age",
+    "quote" : "environ 7 ans"
+  }, {
+    "field" : "size",
+    "quote" : "gros matou"
+  }, {
+    "field" : "energyLevel",
+    "quote" : "calme et affectueux qui adore les siestes au soleil"
+  }, {
+    "field" : "goodWithKids",
+    "quote" : "enfants de 10 ans et plus seulement"
+  }, {
+    "field" : "minKidsAge",
+    "quote" : "enfants de 10 ans et plus seulement"
+  }, {
+    "field" : "goodWithDogs",
+    "quote" : "il cherche un foyer SANS CHIEN"
+  }, {
+    "field" : "goodWithCats",
+    "quote" : "Il pourrait cohabiter avec un autre chat calme après une introduction progressive"
+  }, {
+    "field" : "okApartment",
+    "quote" : "Minou convient très bien à un appartement"
+  }, {
+    "field" : "healthNeeds",
+    "quote" : "Il fait de l'hypothyroïdie et doit recevoir un comprimé deux fois par jour (traitement à vie, peu coûteux)"
+  }, {
+    "field" : "restrictions",
+    "quote" : "il cherche un foyer SANS CHIEN"
+  }, {
+    "field" : "restrictions",
+    "quote" : "Il pourrait cohabiter avec un autre chat calme après une introduction progressive"
+  }, {
+    "field" : "restrictions",
+    "quote" : "Il est stressé par les cris et l'agitation"
+  }, {
+    "field" : "restrictions",
+    "quote" : "un milieu calme"
+  }, {
+    "field" : "temperament",
+    "quote" : "calme et affectueux"
+  }, {
+    "field" : "temperament",
+    "quote" : "Il est un peu timide les premiers jours"
+  }, {
+    "field" : "temperament",
+    "quote" : "une fois en confiance il vous suivra partout"
+  } ]
+}

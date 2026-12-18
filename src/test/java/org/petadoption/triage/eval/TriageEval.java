@@ -3,9 +3,12 @@ package org.petadoption.triage.eval;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.petadoption.triage.analysis.ApplicationAnalyzer;
+import org.petadoption.triage.analysis.RulesOnlyAnalyzer;
 import org.petadoption.triage.domain.AnimalProfile;
 import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.ShelterCriteria;
+import org.petadoption.triage.i18n.Messages;
+import org.petadoption.triage.rules.CriteriaEvaluator;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
@@ -43,7 +46,7 @@ class TriageEval {
     void analysesMatchTheExpectedResults() throws IOException {
         int repeat = Integer.getInteger("eval.repeat", 1);
         double minAccuracy = Double.parseDouble(System.getProperty("eval.min-accuracy", "0"));
-        ApplicationAnalyzer analyzer = analyzer(System.getProperty("eval.analyzer", "no-information"));
+        ApplicationAnalyzer analyzer = analyzer(System.getProperty("eval.analyzer", RulesOnlyAnalyzer.NAME));
 
         List<EvalCase> cases = cases();
         assertThat(cases).as("eval cases").isNotEmpty();
@@ -86,7 +89,8 @@ class TriageEval {
 
     /** Analyzers the eval can run, by name. Later steps add the rules-only and agent analyzers here. */
     private static ApplicationAnalyzer analyzer(String name) {
-        List<ApplicationAnalyzer> available = List.of(new NoInformationAnalyzer());
+        List<ApplicationAnalyzer> available = List.of(new NoInformationAnalyzer(),
+                new RulesOnlyAnalyzer(new CriteriaEvaluator(Messages.forTag("fr-CA"))));
         return available.stream().filter(candidate -> candidate.name().equals(name)).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("eval.analyzer=%s; available: %s".formatted(name,
                         available.stream().map(ApplicationAnalyzer::name).toList())));

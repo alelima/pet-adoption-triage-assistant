@@ -18,12 +18,26 @@ The system **never approves or rejects** an application. It prepares an analysis
 - **Privacy, prompt injection and bias** are requirements, with tests. Synthetic data only.
 - **Evals come first**: 20 to 30 fictional applications with expected results, run by one command, with a threshold in CI.
 
+## Usage
+
+```bash
+mvn -q package
+java -jar target/pet-adoption-triage-assistant-*.jar analyze \
+  --application examples/application-claire.json \
+  --animal examples/animal-minou.json \
+  --criteria examples/criteria-refuge-a.json
+```
+
+It prints the analysis in Markdown and writes it, with the JSON, to `data/analyses/` (git-ignored: an analysis quotes the application). The output language is `triage.output-locale` in `application.yml` (default `fr-CA`).
+
+Criteria come from deterministic rules (`CriteriaEvaluator`), never from a model. A blank answer gives "no information", never "not met".
+
 ## Evals
 
 30 fictional applications in `src/test/resources/eval/cases`, each with its expected result: normal, single-reason, ambiguous, incomplete, inconsistent, prompt-injection and bias cases (counterfactual variants of a normal case: same form, plus a protected detail). The criterion semantics and the case format are in [`src/test/resources/eval/README.md`](src/test/resources/eval/README.md).
 
 ```bash
-mvn -Peval test -Dtest=TriageEval                                  # default analyzer
+mvn -Peval test -Dtest=TriageEval                                  # default analyzer: rules-only
 mvn -Peval test -Dtest=TriageEval -Deval.analyzer=no-information   # pick one
 mvn -Peval test -Dtest=TriageEval -Deval.repeat=3                  # stability across runs
 mvn -Peval test -Dtest=TriageEval -Deval.cases=j01-kevin-minou     # some cases only
@@ -47,6 +61,7 @@ Any analyzer can be measured: they implement `ApplicationAnalyzer`, so a single-
 
 - Step 0 ✅ project skeleton
 - Step 1 ✅ domain contracts, 30 eval cases, the eval and its grader. Baseline (`no-information`: every criterion unknown, no text): **19.8%**. It passes the "harmless" checks for free, since it says nothing.
+- Step 2 (in progress): deterministic rules and the `analyze` command. `rules-only`: **273 / 273 criteria**, no LEAKED or UNFAIR; 96.0% overall, missing only the 13 points of attention that need the free text. Next: `prepare-animal`.
 - Next: deterministic rules (step 2), the agent with MCP tools (3), the independent reviewer (4), audit, injection and bias defenses (5), CI with the eval threshold (6).
 
 ## Background

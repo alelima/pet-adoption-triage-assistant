@@ -6,3 +6,6 @@ logging:
   level:
     root: WARN
     org.petadoption: INFO
+
+triage:
+  output-locale: fr-CA   # language of everything the system writes; prompts stay in English
