@@ -9,6 +9,7 @@ import org.petadoption.triage.domain.AttentionPoint;
 import org.petadoption.triage.domain.CriterionResult;
 import org.petadoption.triage.domain.CriterionStatus;
 import org.petadoption.triage.domain.CriterionType;
+import org.petadoption.triage.domain.MissingInformation;
 import org.petadoption.triage.domain.Statement;
 import org.petadoption.triage.eval.Check.Kind;
 import org.petadoption.triage.eval.Check.Outcome;
@@ -35,7 +36,8 @@ class TriageGraderTest {
 
     private static Analysis analysis(CriterionStatus children, List<Statement> summary, List<AttentionPoint> points) {
         return new Analysis("case-1", "minou", summary,
-                List.of(new CriterionResult(CriterionType.ANIMAL_CHILDREN, children, "")), points, List.of(), "test");
+                List.of(new CriterionResult(CriterionType.ANIMAL_CHILDREN, children,
+                        children == CriterionStatus.NO_INFORMATION ? MissingInformation.APPLICATION : null, "")), points, List.of(), "test");
     }
 
     private static List<Outcome> outcomes(List<Check> checks, Kind kind) {

@@ -11,6 +11,7 @@ import org.petadoption.triage.domain.ExperienceNeed;
 import org.petadoption.triage.domain.Household;
 import org.petadoption.triage.domain.Housing;
 import org.petadoption.triage.domain.Limit;
+import org.petadoption.triage.domain.MissingInformation;
 import org.petadoption.triage.domain.LimitStatus;
 import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.domain.ShelterCriterion;
@@ -79,7 +80,7 @@ public class CriteriaEvaluator {
 
     private CriterionResult adopterIsAdult(Integer age) {
         CriterionType type = CriterionType.ADOPTER_IS_ADULT;
-        if (age == null) return result(type, NO_INFORMATION, "age.blank");
+        if (age == null) return blankInApplication(type, "age.blank");
         return result(type, age >= 18 ? MET : NOT_MET, "age.given", age);
     }
 
@@ -90,12 +91,12 @@ public class CriteriaEvaluator {
         if (household.tenure() == Tenure.TENANT && household.landlordAllowsPets() == Compatibility.NO) {
             return result(type, NOT_MET, "landlord.forbids");
         }
-        return result(type, NO_INFORMATION, "landlord.blank");
+        return blankInApplication(type, "landlord.blank");
     }
 
     private CriterionResult shelterMaximumHoursAlone(Integer hours, Integer maximum) {
         CriterionType type = CriterionType.MAX_HOURS_ALONE;
-        if (hours == null) return result(type, NO_INFORMATION, "hours.blank");
+        if (hours == null) return blankInApplication(type, "hours.blank");
         return result(type, hours <= maximum ? MET : NOT_MET, "hours.vsMaximum", hours, maximum);
     }
 
@@ -109,12 +110,12 @@ public class CriteriaEvaluator {
         if (household.hasYard() == Compatibility.YES && household.yardFenced() == Compatibility.NO) {
             return result(type, NOT_MET, "yard.notFenced");
         }
-        return result(type, NO_INFORMATION, "yard.blank");
+        return blankInApplication(type, "yard.blank");
     }
 
     private CriterionResult children(List<Integer> kidsAges, AnimalProfile animal) {
         CriterionType type = CriterionType.ANIMAL_CHILDREN;
-        if (kidsAges == null) return result(type, NO_INFORMATION, "children.blank");
+        if (kidsAges == null) return blankInApplication(type, "children.blank");
         if (kidsAges.isEmpty()) return result(type, MET, "children.none");
         if (animal.goodWithKids() == Compatibility.NO) return result(type, NOT_MET, "children.notGood", kidsAges);
         // A stated minimum age rules out a younger child even when "good with kids" is unknown.
@@ -123,53 +124,63 @@ public class CriteriaEvaluator {
             return result(type, NOT_MET, "children.tooYoung", minimumAge.value(), kidsAges);
         }
         if (animal.goodWithKids() == Compatibility.YES) return result(type, MET, "children.ok", kidsAges);
-        return result(type, NO_INFORMATION, "children.unknown", kidsAges);
+        return unknownInProfile(type, "children.unknown", kidsAges);
     }
 
     private CriterionResult otherPets(CriterionType type, List<Species> currentPets, Species species,
                                       Compatibility accepted) {
         String speciesName = messages.get("species." + species);
-        if (currentPets == null) return result(type, NO_INFORMATION, "pets.blank");
+        if (currentPets == null) return blankInApplication(type, "pets.blank");
         if (!currentPets.contains(species)) return result(type, MET, "pets.none", speciesName);
         return switch (Rules.orUnknown(accepted)) {
             case YES -> result(type, MET, "pets.accepted", speciesName);
             case NO -> result(type, NOT_MET, "pets.refused", speciesName);
-            case UNKNOWN -> result(type, NO_INFORMATION, "pets.unknown", speciesName);
+            case UNKNOWN -> unknownInProfile(type, "pets.unknown", speciesName);
         };
     }
 
     private CriterionResult housing(Housing housing, Compatibility okApartment) {
         CriterionType type = CriterionType.ANIMAL_HOUSING;
-        if (housing == null) return result(type, NO_INFORMATION, "housing.blank");
+        if (housing == null) return blankInApplication(type, "housing.blank");
         if (housing == Housing.HOUSE) return result(type, MET, "housing.house");
         String housingName = messages.get("housing." + housing);
         return switch (Rules.orUnknown(okApartment)) {
             case YES -> result(type, MET, "housing.apartmentOk", housingName);
             case NO -> result(type, NOT_MET, "housing.apartmentNotOk", housingName);
-            case UNKNOWN -> result(type, NO_INFORMATION, "housing.apartmentUnknown", housingName);
+            case UNKNOWN -> unknownInProfile(type, "housing.apartmentUnknown", housingName);
         };
     }
 
     private CriterionResult animalHoursAlone(Integer hours, Limit maximum) {
         CriterionType type = CriterionType.ANIMAL_HOURS_ALONE;
-        if (hours == null) return result(type, NO_INFORMATION, "hours.blank");
+        if (hours == null) return blankInApplication(type, "hours.blank");
         if (maximum.isLimited()) return result(type, hours <= maximum.value() ? MET : NOT_MET, "hours.vsMaximum", hours, maximum.value());
         if (maximum.status() == LimitStatus.UNLIMITED) return result(type, MET, "hours.unlimited", hours);
         if (hours == 0) return result(type, MET, "hours.none");
-        return result(type, NO_INFORMATION, "hours.animalUnknown", hours);
+        return unknownInProfile(type, "hours.animalUnknown", hours);
     }
 
     private CriterionResult experience(Experience experience, ExperienceNeed need) {
         CriterionType type = CriterionType.ANIMAL_EXPERIENCE;
         // Only a requirement is a criterion. A preference is a point of attention for the agent.
         if (need != ExperienceNeed.REQUIRED) return result(type, NOT_APPLICABLE, "experience.notRequired");
-        if (experience == null || experience == Experience.UNKNOWN) return result(type, NO_INFORMATION, "experience.blank");
+        if (experience == null || experience == Experience.UNKNOWN) return blankInApplication(type, "experience.blank");
         if (experience == Experience.EXPERIENCED) return result(type, MET, "experience.enough");
         return result(type, NOT_MET, "experience.notEnough", messages.get("experience." + experience));
     }
 
     private CriterionResult result(CriterionType type, CriterionStatus status, String key, Object... args) {
-        return new CriterionResult(type, status, messages.get(key, args));
+        return new CriterionResult(type, status, null, messages.get(key, args));
+    }
+
+    /** The form left it blank: a question for the interview. */
+    private CriterionResult blankInApplication(CriterionType type, String key) {
+        return new CriterionResult(type, NO_INFORMATION, MissingInformation.APPLICATION, messages.get(key));
+    }
+
+    /** The animal profile does not say: for the shelter's team, not for the applicant. */
+    private CriterionResult unknownInProfile(CriterionType type, String key, Object... args) {
+        return new CriterionResult(type, NO_INFORMATION, MissingInformation.ANIMAL_PROFILE, messages.get(key, args));
     }
 
     private static final class Rules {

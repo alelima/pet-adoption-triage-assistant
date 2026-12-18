@@ -7,6 +7,7 @@ import org.petadoption.triage.domain.Application;
 import org.petadoption.triage.domain.CriterionResult;
 import org.petadoption.triage.domain.CriterionStatus;
 import org.petadoption.triage.domain.CriterionType;
+import org.petadoption.triage.domain.MissingInformation;
 import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.domain.ShelterCriterion;
 
@@ -31,7 +32,7 @@ final class NoInformationAnalyzer implements ApplicationAnalyzer {
         List<CriterionResult> results = Stream.concat(
                         criteria.criteria().stream().map(ShelterCriterion::type),
                         Arrays.stream(CriterionType.values()).filter(CriterionType::fromAnimalProfile))
-                .map(type -> new CriterionResult(type, CriterionStatus.NO_INFORMATION, ""))
+                .map(type -> new CriterionResult(type, CriterionStatus.NO_INFORMATION, MissingInformation.APPLICATION, ""))
                 .toList();
         return new Analysis(application.id(), animal.id(), List.of(), results, List.of(), List.of(), name());
     }

@@ -12,6 +12,9 @@ spring:
         options:
           model: qwen3.8
           temperature: 0.0
+    mcp:
+      server:
+        enabled: false   # on only for the mcp-server command (profile below)
 
 logging:
   level:
@@ -23,3 +26,20 @@ triage:
   animal-extractor:
     model:               # empty: the default model above
     reasoning-effort: none   # measured in pet-adoption-matcher: same values and all quotes, ~5x faster
+---
+# The mcp-server command: the agent's tools over stdio. Turned on by TriageAssistantApplication
+# when the first argument is mcp-server.
+spring:
+  config:
+    activate:
+      on-profile: mcp-server
+  ai:
+    mcp:
+      server:
+        enabled: true
+        stdio: true
+        name: pet-adoption-triage-tools
+        version: 0.1.0
+logging:
+  pattern:
+    console: ""   # stdout carries the protocol: one log line there would corrupt it

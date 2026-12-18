@@ -6,6 +6,7 @@ import org.petadoption.triage.analysis.RulesOnlyAnalyzer;
 import org.petadoption.triage.i18n.Messages;
 import org.petadoption.triage.preparation.AnimalExtractor;
 import org.petadoption.triage.rules.CriteriaEvaluator;
+import org.petadoption.triage.rules.InterviewQuestions;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -33,8 +34,8 @@ public class TriageConfiguration {
 
     /** Rules only, for now. Step 3 replaces it with the agent, which uses the same rules. */
     @Bean
-    ApplicationAnalyzer applicationAnalyzer(CriteriaEvaluator criteriaEvaluator) {
-        return new RulesOnlyAnalyzer(criteriaEvaluator);
+    ApplicationAnalyzer applicationAnalyzer(CriteriaEvaluator criteriaEvaluator, Messages messages) {
+        return new RulesOnlyAnalyzer(criteriaEvaluator, new InterviewQuestions(messages));
     }
 
     @Bean
