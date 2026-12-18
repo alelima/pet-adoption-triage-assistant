@@ -1,0 +1,14 @@
+target/
+.env
+*.log
+.idea/
+.vscode/
+
+# Audit records of each analysis: they hold the (minimized) application data
+data/audit/
+
+# macOS
+.DS_Store
+
+# The assistant's local instructions (contain personal information)
+CLAUDE.md
