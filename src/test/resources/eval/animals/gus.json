@@ -1,0 +1,57 @@
+{
+  "id" : "gus",
+  "name" : "GUS",
+  "species" : "DOG",
+  "age" : {
+    "status" : "KNOWN",
+    "months" : 108
+  },
+  "ageGroup" : "SENIOR",
+  "size" : "MEDIUM",
+  "energyLevel" : "LOW",
+  "goodWithKids" : "YES",
+  "minKidsAge" : {
+    "status" : "UNLIMITED",
+    "value" : 0
+  },
+  "goodWithDogs" : "YES",
+  "goodWithCats" : "NO",
+  "okApartment" : "NO",
+  "needsExperiencedOwner" : "UNKNOWN",
+  "maxHoursAlone" : {
+    "status" : "UNKNOWN",
+    "value" : 0
+  },
+  "healthNeeds" : [ ],
+  "restrictions" : [ ],
+  "temperament" : [ "couch potato", "loves children" ],
+  "sourceLanguage" : "en",
+  "evidence" : [ {
+    "field" : "species",
+    "quote" : "Beagle"
+  }, {
+    "field" : "age",
+    "quote" : "9 years old"
+  }, {
+    "field" : "size",
+    "quote" : "14 kg"
+  }, {
+    "field" : "energyLevel",
+    "quote" : "Gus is a couch potato these days: a short walk, then a long nap."
+  }, {
+    "field" : "goodWithKids",
+    "quote" : "He has lived with kids from babies to teenagers and loves them all"
+  }, {
+    "field" : "minKidsAge",
+    "quote" : "with no age restriction"
+  }, {
+    "field" : "goodWithDogs",
+    "quote" : "He shared his last home with another beagle and they were inseparable."
+  }, {
+    "field" : "goodWithCats",
+    "quote" : "He will chase any cat he sees, so no cats."
+  }, {
+    "field" : "okApartment",
+    "quote" : "he needs a house."
+  } ]
+}

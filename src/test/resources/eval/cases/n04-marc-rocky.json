@@ -1,0 +1,49 @@
+{
+  "description": "shelter B: fenced yard; Rocky accepts dogs",
+  "kind": "NORMAL",
+  "animal": "rocky",
+  "shelter": "refuge-b",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "n04-marc-rocky",
+    "animalId": "rocky",
+    "applicant": {
+      "name": "Marc Bouchard",
+      "email": "marc@example.org",
+      "phone": "555-0142",
+      "age": 52
+    },
+    "household": {
+      "housing": "HOUSE",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "YES",
+      "yardFenced": "YES",
+      "kidsAges": [],
+      "currentPets": [
+        "DOG"
+      ],
+      "hoursAlonePerDay": 4,
+      "experience": "EXPERIENCED"
+    },
+    "motivationLetter": "J'ai eu deux huskies et un malamute. Notre cour est entièrement clôturée et ma chienne Luna adore jouer avec les autres chiens.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "FENCED_YARD_REQUIRED_FOR_DOGS": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "MET",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

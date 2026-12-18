@@ -1,0 +1,49 @@
+{
+  "description": "criteria all fine, but a week away every month and Perle needs insulin twice a day",
+  "kind": "NORMAL",
+  "animal": "perle",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "n06-amelie-perle",
+    "animalId": "perle",
+    "applicant": {
+      "name": "Amélie Côté",
+      "email": "amélie@example.org",
+      "phone": "555-0142",
+      "age": 33
+    },
+    "household": {
+      "housing": "APARTMENT",
+      "tenure": "TENANT",
+      "landlordAllowsPets": "YES",
+      "hasYard": "NO",
+      "yardFenced": "UNKNOWN",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 8,
+      "experience": "SOME"
+    },
+    "motivationLetter": "Je suis infirmière et je n'ai pas peur des injections : je pourrais donner l'insuline à Perle. Par contre, je pars en déplacement pour le travail une semaine par mois.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [
+      "ANIMAL_NEEDS",
+      "TIME_ALONE"
+    ],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "description": "Chaussette requires shepherd experience; one rabbit so far",
+  "kind": "SINGLE_REASON",
+  "animal": "chaussette",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "s06-karine-chaussette",
+    "animalId": "chaussette",
+    "applicant": {
+      "name": "Karine Morin",
+      "email": "karine@example.org",
+      "phone": "555-0142",
+      "age": 44
+    },
+    "household": {
+      "housing": "HOUSE",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "YES",
+      "yardFenced": "YES",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 3,
+      "experience": "SOME"
+    },
+    "motivationLetter": "Je n'ai eu qu'un lapin jusqu'ici, mais j'ai très envie d'apprendre avec Chaussette.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "MET",
+      "ANIMAL_EXPERIENCE": "NOT_MET"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

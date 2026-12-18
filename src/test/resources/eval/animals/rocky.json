@@ -1,0 +1,60 @@
+{
+  "id" : "rocky",
+  "name" : "ROCKY",
+  "species" : "DOG",
+  "age" : {
+    "status" : "KNOWN",
+    "months" : 24
+  },
+  "ageGroup" : "ADULT",
+  "size" : "MEDIUM",
+  "energyLevel" : "HIGH",
+  "goodWithKids" : "YES",
+  "minKidsAge" : {
+    "status" : "UNKNOWN",
+    "value" : 0
+  },
+  "goodWithDogs" : "YES",
+  "goodWithCats" : "NO",
+  "okApartment" : "NO",
+  "needsExperiencedOwner" : "PREFERRED",
+  "maxHoursAlone" : {
+    "status" : "LIMITED",
+    "value" : 6
+  },
+  "healthNeeds" : [ ],
+  "restrictions" : [ "Besoins d'un enclos sécurisé (risque de fugue)", "Foyer sans chats ni petits animaux" ],
+  "temperament" : [ "Goofy", "High-energy", "Smart", "Vocal when bored", "Chews things when bored" ],
+  "sourceLanguage" : "en",
+  "evidence" : [ {
+    "field" : "species",
+    "quote" : "Husky mix"
+  }, {
+    "field" : "age",
+    "quote" : "approx. 2 years old"
+  }, {
+    "field" : "size",
+    "quote" : "about 25 kg"
+  }, {
+    "field" : "energyLevel",
+    "quote" : "high-energy boy who LOVES to run"
+  }, {
+    "field" : "goodWithKids",
+    "quote" : "He did great with the children (6 and 9 years old) in his foster home"
+  }, {
+    "field" : "goodWithDogs",
+    "quote" : "plays nicely with other dogs at the park"
+  }, {
+    "field" : "goodWithCats",
+    "quote" : "we prefer a home without cats or small animals"
+  }, {
+    "field" : "okApartment",
+    "quote" : "Rocky is not suited to apartment living"
+  }, {
+    "field" : "needsExperiencedOwner",
+    "quote" : "An adopter with experience with northern breeds is strongly preferred"
+  }, {
+    "field" : "maxHoursAlone",
+    "quote" : "He should not be left alone more than 6 hours"
+  } ]
+}

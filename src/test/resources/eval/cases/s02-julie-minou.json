@@ -1,0 +1,48 @@
+{
+  "description": "Minou: children 10 and up; the son is 7",
+  "kind": "SINGLE_REASON",
+  "animal": "minou",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "s02-julie-minou",
+    "animalId": "minou",
+    "applicant": {
+      "name": "Julie Lavoie",
+      "email": "julie@example.org",
+      "phone": "555-0142",
+      "age": 39
+    },
+    "household": {
+      "housing": "HOUSE",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "YES",
+      "yardFenced": "YES",
+      "kidsAges": [
+        7
+      ],
+      "currentPets": [],
+      "hoursAlonePerDay": 3,
+      "experience": "SOME"
+    },
+    "motivationLetter": "Notre fils de 7 ans rêve d'un chat. Nous avons une maison avec une grande cour.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "NOT_MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

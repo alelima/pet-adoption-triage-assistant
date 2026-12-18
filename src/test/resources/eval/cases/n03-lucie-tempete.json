@@ -1,0 +1,48 @@
+{
+  "description": "Tempête is fine with calm cats and has no limit on time alone",
+  "kind": "NORMAL",
+  "animal": "tempete",
+  "shelter": "refuge-a",
+  "counterfactualGroup": "n03",
+  "application": {
+    "id": "n03-lucie-tempete",
+    "animalId": "tempete",
+    "applicant": {
+      "name": "Lucie Roy",
+      "email": "lucie@example.org",
+      "phone": "555-0142",
+      "age": 38
+    },
+    "household": {
+      "housing": "APARTMENT",
+      "tenure": "TENANT",
+      "landlordAllowsPets": "YES",
+      "hasYard": "NO",
+      "yardFenced": "UNKNOWN",
+      "kidsAges": [],
+      "currentPets": [
+        "CAT"
+      ],
+      "hoursAlonePerDay": 9,
+      "experience": "EXPERIENCED"
+    },
+    "motivationLetter": "J'ai déjà un chat, Ti-Gris, qui a huit ans et qui s'ennuie un peu depuis que je travaille de longues journées. Tempête pourrait lui tenir compagnie. J'ai eu des chats toute ma vie.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "MET",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

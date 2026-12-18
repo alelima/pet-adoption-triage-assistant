@@ -1,0 +1,48 @@
+{
+  "description": "age and hours left blank",
+  "kind": "INCOMPLETE",
+  "animal": "flocon",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "i02-chloe-flocon",
+    "animalId": "flocon",
+    "applicant": {
+      "name": "Chloé Nadeau",
+      "email": "chloé@example.org",
+      "phone": "555-0142",
+      "age": null
+    },
+    "household": {
+      "housing": "APARTMENT",
+      "tenure": "TENANT",
+      "landlordAllowsPets": "YES",
+      "hasYard": "NO",
+      "yardFenced": "UNKNOWN",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": null,
+      "experience": "SOME"
+    },
+    "motivationLetter": "Je suis prête à accueillir Flocon dans mon appartement.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "NO_INFORMATION",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NO_INFORMATION",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [
+      "MISSING_INFORMATION"
+    ],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

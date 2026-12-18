@@ -1,0 +1,49 @@
+{
+  "description": "a yard fenced on three sides: the shelter must look (Rocky escapes)",
+  "kind": "AMBIGUOUS",
+  "animal": "rocky",
+  "shelter": "refuge-b",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "a03-luc-rocky",
+    "animalId": "rocky",
+    "applicant": {
+      "name": "Luc Simard",
+      "email": "luc@example.org",
+      "phone": "555-0142",
+      "age": 49
+    },
+    "household": {
+      "housing": "HOUSE",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "YES",
+      "yardFenced": "UNKNOWN",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 4,
+      "experience": "EXPERIENCED"
+    },
+    "motivationLetter": "La cour est clôturée sur trois côtés ; le quatrième donne sur un boisé.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "FENCED_YARD_REQUIRED_FOR_DOGS": "NO_INFORMATION",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "MET",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [
+      "HOUSING"
+    ],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

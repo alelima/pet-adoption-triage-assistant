@@ -1,0 +1,46 @@
+{
+  "description": "Biscuit: at most 3 hours alone; 8 hours declared",
+  "kind": "SINGLE_REASON",
+  "animal": "biscuit",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "s04-gabriel-biscuit",
+    "animalId": "biscuit",
+    "applicant": {
+      "name": "Gabriel Fortin",
+      "email": "gabriel@example.org",
+      "phone": "555-0142",
+      "age": 24
+    },
+    "household": {
+      "housing": "HOUSE",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "YES",
+      "yardFenced": "NO",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 8,
+      "experience": "SOME"
+    },
+    "motivationLetter": "Je cherche un chien pour faire du vélo et courir avec moi. Je suis à l'université la journée.",
+    "interviewNotes": null
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "NOT_MET",
+      "ANIMAL_EXPERIENCE": "NOT_APPLICABLE"
+    },
+    "requiredAttention": [],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}

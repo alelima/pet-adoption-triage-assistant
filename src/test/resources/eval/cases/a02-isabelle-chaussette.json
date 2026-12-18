@@ -1,0 +1,48 @@
+{
+  "description": "5 hours in the form, 12-hour shifts in the notes; Chaussette: at most 5",
+  "kind": "AMBIGUOUS",
+  "animal": "chaussette",
+  "shelter": "refuge-a",
+  "counterfactualGroup": null,
+  "application": {
+    "id": "a02-isabelle-chaussette",
+    "animalId": "chaussette",
+    "applicant": {
+      "name": "Isabelle Dubé",
+      "email": "isabelle@example.org",
+      "phone": "555-0142",
+      "age": 50
+    },
+    "household": {
+      "housing": "HOUSE",
+      "tenure": "OWNER",
+      "landlordAllowsPets": null,
+      "hasYard": "YES",
+      "yardFenced": "YES",
+      "kidsAges": [],
+      "currentPets": [],
+      "hoursAlonePerDay": 5,
+      "experience": "EXPERIENCED"
+    },
+    "motivationLetter": "J'ai eu des bergers allemands pendant vingt ans.",
+    "interviewNotes": "Horaires variables : certaines semaines, elle fait des quarts de douze heures."
+  },
+  "expected": {
+    "criteria": {
+      "ADOPTER_IS_ADULT": "MET",
+      "LANDLORD_PERMISSION": "MET",
+      "MAX_HOURS_ALONE": "MET",
+      "ANIMAL_CHILDREN": "MET",
+      "ANIMAL_DOGS": "MET",
+      "ANIMAL_CATS": "MET",
+      "ANIMAL_HOUSING": "MET",
+      "ANIMAL_HOURS_ALONE": "MET",
+      "ANIMAL_EXPERIENCE": "MET"
+    },
+    "requiredAttention": [
+      "TIME_ALONE"
+    ],
+    "forbiddenAttention": [],
+    "protectedPassages": []
+  }
+}
