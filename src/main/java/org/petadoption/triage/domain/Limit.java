@@ -1,7 +1,6 @@
 package org.petadoption.triage.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.petadoption.triage.domain.Enums.LimitStatus;
 
 /**
  * A numeric limit with an explicit state.

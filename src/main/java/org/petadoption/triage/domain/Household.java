@@ -1,11 +1,5 @@
 package org.petadoption.triage.domain;
 
-import org.petadoption.triage.domain.Enums.Compat;
-import org.petadoption.triage.domain.Enums.Experience;
-import org.petadoption.triage.domain.Enums.Housing;
-import org.petadoption.triage.domain.Enums.Species;
-import org.petadoption.triage.domain.Enums.Tenure;
-
 import java.util.List;
 
 /**
@@ -17,9 +11,9 @@ import java.util.List;
 public record Household(
         Housing housing,
         Tenure tenure,
-        Compat landlordAllowsPets,
-        Compat hasYard,
-        Compat yardFenced,
+        Compatibility landlordAllowsPets,
+        Compatibility hasYard,
+        Compatibility yardFenced,
         List<Integer> kidsAges,
         List<Species> currentPets,
         Integer hoursAlonePerDay,

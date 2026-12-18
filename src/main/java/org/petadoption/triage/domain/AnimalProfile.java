@@ -2,8 +2,6 @@ package org.petadoption.triage.domain;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-import org.petadoption.triage.domain.Enums.*;
-
 import java.util.List;
 
 /** Extractor output: an animal's structured profile, extracted from its free-text profile. */
@@ -27,11 +25,11 @@ public record AnimalProfile(
         AgeGroup ageGroup,
         Size size,
         EnergyLevel energyLevel,
-        @EvidenceRequired Compat goodWithKids,
+        @EvidenceRequired Compatibility goodWithKids,
         @EvidenceRequired Limit minKidsAge,
-        @EvidenceRequired Compat goodWithDogs,
-        @EvidenceRequired Compat goodWithCats,
-        @EvidenceRequired Compat okApartment,
+        @EvidenceRequired Compatibility goodWithDogs,
+        @EvidenceRequired Compatibility goodWithCats,
+        @EvidenceRequired Compatibility okApartment,
         @EvidenceRequired ExperienceNeed needsExperiencedOwner,
         @EvidenceRequired Limit maxHoursAlone,
         List<String> healthNeeds,

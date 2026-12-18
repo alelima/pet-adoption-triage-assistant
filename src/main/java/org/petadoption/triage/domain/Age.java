@@ -1,14 +1,13 @@
 package org.petadoption.triage.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.petadoption.triage.domain.Enums.AgeStatus;
 
 /**
  * The animal's age as stated in its profile, in months (so "4 mois" fits as well as "7 ans").
  *
  * Same idea as {@link Limit}: the schema can require an integer without forcing the model to
  * invent one, because "not stated" lives in the enum. The LLM only reads the number off the
- * text; turning it into an {@link Enums.AgeGroup} is a rule, so code does it.
+ * text; turning it into an {@link AgeGroup} is a rule, so code does it.
  */
 public record Age(AgeStatus status, int months) {
 
