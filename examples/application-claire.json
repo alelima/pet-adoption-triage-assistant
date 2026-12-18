@@ -1,0 +1,23 @@
+{
+  "id": "n01-claire-minou",
+  "animalId": "minou",
+  "applicant": {
+    "name": "Claire Tremblay",
+    "email": "claire@example.org",
+    "phone": "555-0142",
+    "age": 41
+  },
+  "household": {
+    "housing": "APARTMENT",
+    "tenure": "TENANT",
+    "landlordAllowsPets": "YES",
+    "hasYard": "NO",
+    "yardFenced": "UNKNOWN",
+    "kidsAges": [],
+    "currentPets": [],
+    "hoursAlonePerDay": 6,
+    "experience": "SOME"
+  },
+  "motivationLetter": "Bonjour, je m'appelle Claire et je souhaite adopter Minou. J'habite un 4½ lumineux et je travaille de la maison trois jours par semaine. J'ai eu un chat pendant mon enfance et je cherche un compagnon calme pour les soirées de lecture.",
+  "interviewNotes": null
+}

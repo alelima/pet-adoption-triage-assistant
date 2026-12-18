@@ -1,0 +1,62 @@
+package org.petadoption.triage.cli;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.petadoption.triage.analysis.AnalysisMarkdown;
+import org.petadoption.triage.analysis.RulesOnlyAnalyzer;
+import org.petadoption.triage.domain.Analysis;
+import org.petadoption.triage.domain.CriterionStatus;
+import org.petadoption.triage.i18n.Messages;
+import org.petadoption.triage.rules.CriteriaEvaluator;
+import tools.jackson.databind.json.JsonMapper;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+/** Runs the analyze command on the files in examples/, as the README tells a reader to. */
+class TriageCommandTest {
+
+    private final JsonMapper json = JsonMapper.builder().build();
+    private final Messages messages = Messages.forTag("fr-CA");
+    private final TriageCommand command = new TriageCommand(
+            new RulesOnlyAnalyzer(new CriteriaEvaluator(messages)), new AnalysisMarkdown(messages), json);
+
+    @Test
+    void analyzeWritesTheAnalysisAsJsonAndMarkdown(@TempDir Path out) throws Exception {
+        command.run("analyze", "--application", "examples/application-claire.json",
+                "--animal", "examples/animal-minou.json", "--criteria", "examples/criteria-refuge-a.json",
+                "--out", out.toString());
+
+        Analysis analysis = json.readValue(out.resolve("n01-claire-minou.json").toFile(), Analysis.class);
+        // Same statuses as the eval case n01: Minou's profile states no limit on hours alone.
+        assertThat(analysis.criteria()).hasSize(9).filteredOn(result -> result.status() != CriterionStatus.MET)
+                .extracting(result -> result.type().name() + "=" + result.status())
+                .containsExactly("ANIMAL_HOURS_ALONE=NO_INFORMATION", "ANIMAL_EXPERIENCE=NOT_APPLICABLE");
+
+        String markdown = Files.readString(out.resolve("n01-claire-minou.md"));
+        assertThat(markdown).contains("# Candidature n01-claire-minou pour MINOU", "aucune décision",
+                "| MINOU et les chiens | Respecté | Aucun chien à la maison |");
+        assertThat(markdown).as("contact details stay out of the report")
+                .doesNotContain("Claire Tremblay", "claire@example.org", "555-0142");
+    }
+
+    @Test
+    void anApplicationForAnotherAnimalIsRefused(@TempDir Path out) {
+        assertThatThrownBy(() -> command.run("analyze", "--application", "examples/application-claire.json",
+                "--animal", "src/test/resources/eval/animals/rocky.json", "--criteria", "examples/criteria-refuge-a.json",
+                "--out", out.toString()))
+                .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("'minou'");
+    }
+
+    @Test
+    void aMissingOrUnknownOptionShowsTheUsage() {
+        assertThatThrownBy(() -> command.run("analyze", "--application", "examples/application-claire.json"))
+                .hasMessageContaining("Missing --animal").hasMessageContaining(TriageCommand.USAGE);
+        assertThatThrownBy(() -> command.run("analyze", "--approve", "yes"))
+                .hasMessageContaining("Unexpected argument: --approve");
+        assertThatThrownBy(() -> command.run("decide")).hasMessageContaining("Unknown command: decide");
+    }
+}
