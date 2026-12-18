@@ -4,8 +4,13 @@ import org.petadoption.triage.analysis.AnalysisMarkdown;
 import org.petadoption.triage.analysis.ApplicationAnalyzer;
 import org.petadoption.triage.analysis.RulesOnlyAnalyzer;
 import org.petadoption.triage.i18n.Messages;
+import org.petadoption.triage.preparation.AnimalExtractor;
 import org.petadoption.triage.rules.CriteriaEvaluator;
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+
+import java.io.IOException;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -35,5 +40,15 @@ public class TriageConfiguration {
     @Bean
     AnalysisMarkdown analysisMarkdown(Messages messages) {
         return new AnalysisMarkdown(messages);
+    }
+
+    @Bean
+    AnimalExtractor animalExtractor(ChatClient.Builder builder,
+                                    @Value("classpath:prompts/animal-extractor-system.st") Resource prompt,
+                                    Messages messages,
+                                    @Value("${triage.animal-extractor.model:}") String model,
+                                    @Value("${triage.animal-extractor.reasoning-effort:}") String reasoningEffort)
+            throws IOException {
+        return new AnimalExtractor(builder, prompt, messages, model, reasoningEffort);
     }
 }

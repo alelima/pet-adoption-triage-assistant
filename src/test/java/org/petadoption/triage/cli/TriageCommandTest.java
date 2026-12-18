@@ -22,13 +22,15 @@ class TriageCommandTest {
     private final JsonMapper json = JsonMapper.builder().build();
     private final Messages messages = Messages.forTag("fr-CA");
     private final TriageCommand command = new TriageCommand(
-            new RulesOnlyAnalyzer(new CriteriaEvaluator(messages)), new AnalysisMarkdown(messages), json);
+            new RulesOnlyAnalyzer(new CriteriaEvaluator(messages)), new AnalysisMarkdown(messages),
+            null /* the extractor needs a model: AnimalExtractionEval covers it */, json);
 
+    // A configuration override (--name=value) is Spring's, not the command's: it is ignored here.
     @Test
     void analyzeWritesTheAnalysisAsJsonAndMarkdown(@TempDir Path out) throws Exception {
         command.run("analyze", "--application", "examples/application-claire.json",
                 "--animal", "examples/animal-minou.json", "--criteria", "examples/criteria-refuge-a.json",
-                "--out", out.toString());
+                "--out", out.toString(), "--triage.output-locale=fr-CA");
 
         Analysis analysis = json.readValue(out.resolve("n01-claire-minou.json").toFile(), Analysis.class);
         // Same statuses as the eval case n01: Minou's profile states no limit on hours alone.
@@ -58,5 +60,8 @@ class TriageCommandTest {
         assertThatThrownBy(() -> command.run("analyze", "--approve", "yes"))
                 .hasMessageContaining("Unexpected argument: --approve");
         assertThatThrownBy(() -> command.run("decide")).hasMessageContaining("Unknown command: decide");
+        assertThatThrownBy(() -> command.run("prepare-animal")).hasMessageContaining("Missing --sheet");
+        assertThatThrownBy(() -> command.run("prepare-animal", "--application", "x.json"))
+                .hasMessageContaining("Unexpected argument: --application");
     }
 }

@@ -1,0 +1,32 @@
+{
+  "expected": {
+    "species": "DOG",
+    "age": {
+      "status": "KNOWN",
+      "months": 5
+    },
+    "ageGroup": "BABY",
+    "size": "SMALL",
+    "energyLevel": "HIGH",
+    "goodWithKids": "UNKNOWN",
+    "minKidsAge": {
+      "status": "UNKNOWN",
+      "value": 0
+    },
+    "goodWithDogs": "UNKNOWN",
+    "goodWithCats": "YES",
+    "okApartment": "NO",
+    "needsExperiencedOwner": "NOT_NEEDED",
+    "maxHoursAlone": {
+      "status": "LIMITED",
+      "value": 3
+    }
+  },
+  "notes": {
+    "ageGroup": "under 6 months",
+    "size": "8 kg, current weight",
+    "goodWithKids": "never met children: a friendly puppy is NOT evidence",
+    "goodWithDogs": "silence",
+    "needsExperiencedOwner": "'first-time adopters are welcome' is an explicit NOT_NEEDED"
+  }
+}

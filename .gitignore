@@ -15,3 +15,6 @@ data/analyses/
 
 # The assistant's local instructions (contain personal information)
 CLAUDE.md
+
+# Profiles written by prepare-animal: generated, to be checked before use
+data/animals/profiles/
