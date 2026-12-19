@@ -1,5 +1,7 @@
 package org.petadoption.triage.config;
 
+import org.petadoption.triage.agent.TriageAgent;
+import org.petadoption.triage.analysis.AgentAnalyzer;
 import org.petadoption.triage.analysis.AnalysisMarkdown;
 import org.petadoption.triage.analysis.ApplicationAnalyzer;
 import org.petadoption.triage.analysis.RulesOnlyAnalyzer;
@@ -8,12 +10,17 @@ import org.petadoption.triage.preparation.AnimalExtractor;
 import org.petadoption.triage.rules.CriteriaEvaluator;
 import org.petadoption.triage.rules.InterviewQuestions;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.Resource;
-
-import java.io.IOException;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+import org.springframework.core.io.Resource;
+import tools.jackson.databind.json.JsonMapper;
+
+import java.io.IOException;
+import java.time.Duration;
+import java.util.List;
 
 /**
  * Wiring only. The classes it creates are plain Java and know nothing about Spring, so the
@@ -32,10 +39,41 @@ public class TriageConfiguration {
         return new CriteriaEvaluator(messages);
     }
 
-    /** Rules only, for now. Step 3 replaces it with the agent, which uses the same rules. */
     @Bean
-    ApplicationAnalyzer applicationAnalyzer(CriteriaEvaluator criteriaEvaluator, Messages messages) {
-        return new RulesOnlyAnalyzer(criteriaEvaluator, new InterviewQuestions(messages));
+    InterviewQuestions interviewQuestions(Messages messages) {
+        return new InterviewQuestions(messages);
+    }
+
+    @Bean
+    RulesOnlyAnalyzer rulesOnlyAnalyzer(CriteriaEvaluator criteriaEvaluator, InterviewQuestions interviewQuestions) {
+        return new RulesOnlyAnalyzer(criteriaEvaluator, interviewQuestions);
+    }
+
+    @Bean
+    TriageAgent triageAgent(ChatModel chatModel, JsonMapper json,
+                            @Value("classpath:prompts/triage-agent-system.st") Resource prompt, Messages messages,
+                            @Value("${triage.agent.model:}") String model,
+                            @Value("${triage.agent.reasoning-effort:}") String reasoningEffort,
+                            @Value("${triage.agent.max-tool-rounds:4}") int maxToolRounds,
+                            @Value("${triage.agent.tool-timeout:60s}") Duration toolTimeout) throws IOException {
+        return new TriageAgent(chatModel, json, prompt, messages, model, reasoningEffort, maxToolRounds, toolTimeout);
+    }
+
+    @Bean
+    AgentAnalyzer agentAnalyzer(CriteriaEvaluator criteriaEvaluator, InterviewQuestions interviewQuestions,
+                                TriageAgent triageAgent) {
+        return new AgentAnalyzer(criteriaEvaluator, interviewQuestions, triageAgent);
+    }
+
+    /** The analyzer the analyze command uses: triage.analyzer (agent or rules-only). */
+    @Bean
+    @Primary
+    ApplicationAnalyzer applicationAnalyzer(RulesOnlyAnalyzer rulesOnly, AgentAnalyzer agent,
+                                            @Value("${triage.analyzer}") String name) {
+        List<ApplicationAnalyzer> analyzers = List.of(agent, rulesOnly);
+        return analyzers.stream().filter(analyzer -> analyzer.name().equals(name)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("triage.analyzer=%s; available: %s".formatted(name,
+                        analyzers.stream().map(ApplicationAnalyzer::name).toList())));
     }
 
     @Bean

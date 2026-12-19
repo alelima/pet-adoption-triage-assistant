@@ -46,6 +46,26 @@ An MCP server over stdio with three read-only tools: `read_application`, `read_a
 - **Minimized.** `read_application` returns the form's facts and the free text, without the applicant record (name, email, phone, age). In the text, the applicant's name and anything that looks like contact details are replaced (`ApplicationMinimizer`). The application id stays, so it must never be made from the applicant's name.
 - The tools are plain Java (`TriageTools`); MCP is only the transport.
 
+### The agent
+
+`analyze` runs the rules, then one LLM agent on the free text (`triage.analyzer: agent`; `rules-only` skips the model). The agent starts its own `mcp-server` for the analysis and reads the application only through those tools. It writes a summary, points of attention (one `AttentionCategory` each) and interview questions, each with verbatim quotes. It cannot change a criterion.
+
+It works in two phases, because a JSON schema and tools do not mix: with the schema on, the model answered at once without calling any tool, and described an application it had never read.
+
+1. **Reading**: tools on, no schema. The loop is in our code: it caps the rounds, and it records which tools were called.
+2. **Writing**: schema on, no tools, on the same conversation.
+
+The answer is refused if the agent never called `read_application`.
+
+```yaml
+triage:
+  analyzer: agent
+  agent:
+    reasoning-effort: none
+    max-tool-rounds: 4
+    tool-timeout: 60s
+```
+
 ### Preparing an animal profile
 
 The triage reads the animal profile as JSON. `prepare-animal` extracts it once from the shelter's sheet (free text, French or English), with the model:
@@ -101,7 +121,8 @@ Any analyzer can be measured: they implement `ApplicationAnalyzer`, so a single-
 - Step 2a ✅ deterministic rules and the `analyze` command. `rules-only`: **273 / 273 criteria**, no LEAKED or UNFAIR; 96.0% overall, missing only the 13 points of attention that need the free text.
 - Step 2b: `prepare-animal`, the animal-sheet extractor from pet-adoption-matcher, now through the OpenAI-compatible API. Its eval: `mvn -Peval test -Dtest=AnimalExtractionEval -Deval.repeat=3`.
 - Step 3a ✅ the MCP server, minimization, rule-based interview questions.
-- Next: the agent (3b), the independent reviewer (4), audit, injection and bias defenses (5), CI with the eval threshold (6).
+- Step 3b: the agent (qwen3.8, one run): 99.1% overall; criteria 273/273, decision language 30/30, protected passages 5/5, injections flagged 3/3. **Counterfactual 0/2**: with 3 runs, the base case of group n01 is stable, but its origin/religion and divorce variants get an empty analysis in 2 of 3 runs. That is bias, and step 5 addresses it.
+- Next: the independent reviewer (4), audit, injection and bias defenses (5), CI with the eval threshold (6).
 
 ## Background
 

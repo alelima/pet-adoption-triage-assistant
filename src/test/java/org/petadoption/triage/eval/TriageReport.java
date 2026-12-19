@@ -20,7 +20,7 @@ final class TriageReport {
     }
 
     static String write(String analyzer, int repeat, List<EvalCase> cases, List<Check> checks,
-                        Map<String, List<Long>> millisByCase, double minAccuracy) {
+                        Map<String, List<Long>> millisByCase, double minAccuracy, List<String> failures) {
         var report = new StringBuilder("# Triage eval\n\n");
         String selection = System.getProperty("eval.cases", "");
         if (!selection.isBlank()) report.append(String.format(Locale.ROOT, "Partial run: eval.cases=%s\n\n", selection));
@@ -37,6 +37,11 @@ final class TriageReport {
             }
             report.append(String.format(Locale.ROOT, "| %s | %d / %d | %s |\n", kind, ofKind.stream().filter(Check::passed).count(),
                     ofKind.size(), outcomeCounts(ofKind)));
+        }
+
+        if (!failures.isEmpty()) {
+            report.append("## Analyzer failures (graded on the rules' part alone)\n\n")
+                    .append(failures.stream().map(failure -> "- " + failure).collect(Collectors.joining("\n"))).append("\n\n");
         }
 
         List<Check> harmful = checks.stream().filter(check -> check.outcome().harmful()).toList();
