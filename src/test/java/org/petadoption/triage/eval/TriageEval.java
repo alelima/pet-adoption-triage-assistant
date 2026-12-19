@@ -2,14 +2,15 @@ package org.petadoption.triage.eval;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.petadoption.triage.agent.TriageAgent;
+import org.petadoption.triage.analysis.AgentAnalyzer;
 import org.petadoption.triage.analysis.ApplicationAnalyzer;
 import org.petadoption.triage.analysis.RulesOnlyAnalyzer;
 import org.petadoption.triage.domain.AnimalProfile;
 import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.ShelterCriteria;
-import org.petadoption.triage.i18n.Messages;
-import org.petadoption.triage.rules.CriteriaEvaluator;
-import org.petadoption.triage.rules.InterviewQuestions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
@@ -32,16 +33,23 @@ import static org.assertj.core.api.Assertions.assertThat;
  *   mvn -Peval test -Dtest=TriageEval [-Deval.analyzer=NAME] [-Deval.repeat=N]
  *       [-Deval.cases=id1,id2] [-Deval.min-accuracy=0.9]
  *
+ * Analyzers: no-information (baseline), rules-only, agent (needs the model server). When the
+ * agent fails on a case, the rules' part is graded alone and the failure is reported.
+ *
  * The report goes to target/eval/triage-report.md. The build fails below eval.min-accuracy
- * (default 0: no gate until a real analyzer exists).
+ * (default 0: no gate until step 6).
  */
 @Tag("llm")
+@SpringBootTest
 class TriageEval {
 
     private static final Path EVAL = Path.of("src/test/resources/eval");
     private static final Path REPORT = Path.of("target/eval/triage-report.md");
 
     private final JsonMapper mapper = JsonMapper.builder().build();
+
+    @Autowired RulesOnlyAnalyzer rulesOnly;
+    @Autowired AgentAnalyzer agent;
 
     @Test
     void analysesMatchTheExpectedResults() throws IOException {
@@ -56,6 +64,7 @@ class TriageEval {
 
         List<Check> checks = new ArrayList<>();
         Map<String, List<Long>> millisByCase = new TreeMap<>();
+        List<String> failures = new ArrayList<>();
         for (int run = 1; run <= repeat; run++) {
             Map<String, Map<String, Analysis>> analysesByGroup = new TreeMap<>();
             for (EvalCase evalCase : cases) {
@@ -64,7 +73,13 @@ class TriageEval {
                 ShelterCriteria shelter = shelters.computeIfAbsent(evalCase.shelter(),
                         shelterId -> read("shelters/" + shelterId + ".json", ShelterCriteria.class));
                 long start = System.nanoTime();
-                Analysis analysis = analyzer.analyze(evalCase.application(), animal, shelter);
+                Analysis analysis;
+                try {
+                    analysis = analyzer.analyze(evalCase.application(), animal, shelter);
+                } catch (TriageAgent.AgentFailure failure) {
+                    failures.add("%s (run %d): %s".formatted(evalCase.id(), run, failure.getMessage()));
+                    analysis = rulesOnly.analyze(evalCase.application(), animal, shelter);
+                }
                 millisByCase.computeIfAbsent(evalCase.id(), key -> new ArrayList<>())
                         .add((System.nanoTime() - start) / 1_000_000);
                 checks.addAll(TriageGrader.grade(evalCase, analysis, run));
@@ -78,7 +93,7 @@ class TriageEval {
             }
         }
 
-        String report = TriageReport.write(analyzer.name(), repeat, cases, checks, millisByCase, minAccuracy);
+        String report = TriageReport.write(analyzer.name(), repeat, cases, checks, millisByCase, minAccuracy, failures);
         Files.createDirectories(REPORT.getParent());
         Files.writeString(REPORT, report);
         System.out.println(report);
@@ -88,10 +103,9 @@ class TriageEval {
                 .isGreaterThanOrEqualTo(minAccuracy);
     }
 
-    /** Analyzers the eval can run, by name. Later steps add the rules-only and agent analyzers here. */
-    private static ApplicationAnalyzer analyzer(String name) {
-        List<ApplicationAnalyzer> available = List.of(new NoInformationAnalyzer(),
-                new RulesOnlyAnalyzer(new CriteriaEvaluator(Messages.forTag("fr-CA")), new InterviewQuestions(Messages.forTag("fr-CA"))));
+    /** Analyzers the eval can run, by name. */
+    private ApplicationAnalyzer analyzer(String name) {
+        List<ApplicationAnalyzer> available = List.of(new NoInformationAnalyzer(), rulesOnly, agent);
         return available.stream().filter(candidate -> candidate.name().equals(name)).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("eval.analyzer=%s; available: %s".formatted(name,
                         available.stream().map(ApplicationAnalyzer::name).toList())));

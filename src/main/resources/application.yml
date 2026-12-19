@@ -9,6 +9,7 @@ spring:
       # check keys, set OPENAI_API_KEY in the environment or in .env (git-ignored).
       api-key: ${OPENAI_API_KEY:ollama}
       chat:
+        timeout: 5m   # the client's default ended a run with reasoning on; a local model can be slow
         options:
           model: qwen3.8
           temperature: 0.0
@@ -26,6 +27,12 @@ triage:
   animal-extractor:
     model:               # empty: the default model above
     reasoning-effort: none   # measured in pet-adoption-matcher: same values and all quotes, ~5x faster
+  analyzer: agent       # what analyze uses: agent (rules + the LLM on the free text) or rules-only
+  agent:
+    model:               # empty: the default model above
+    reasoning-effort: none
+    max-tool-rounds: 4   # reading rounds before the agent must write
+    tool-timeout: 60s    # starting the MCP server and each tool call
 ---
 # The mcp-server command: the agent's tools over stdio. Turned on by TriageAssistantApplication
 # when the first argument is mcp-server.
