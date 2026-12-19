@@ -8,6 +8,7 @@ import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.CriterionStatus;
 import org.petadoption.triage.i18n.Messages;
 import org.petadoption.triage.rules.CriteriaEvaluator;
+import org.petadoption.triage.review.EvidenceReviewer;
 import org.petadoption.triage.rules.InterviewQuestions;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -23,7 +24,8 @@ class TriageCommandTest {
     private final JsonMapper json = JsonMapper.builder().build();
     private final Messages messages = Messages.forTag("fr-CA");
     private final TriageCommand command = new TriageCommand(
-            new RulesOnlyAnalyzer(new CriteriaEvaluator(messages), new InterviewQuestions(messages)), new AnalysisMarkdown(messages),
+            new RulesOnlyAnalyzer(new CriteriaEvaluator(messages), new InterviewQuestions(messages)), new EvidenceReviewer(),
+            new AnalysisMarkdown(messages),
             null /* the extractor needs a model: AnimalExtractionEval covers it */, json);
 
     // A configuration override (--name=value) is Spring's, not the command's: it is ignored here.

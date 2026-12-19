@@ -7,6 +7,7 @@ import org.petadoption.triage.analysis.ApplicationAnalyzer;
 import org.petadoption.triage.analysis.RulesOnlyAnalyzer;
 import org.petadoption.triage.i18n.Messages;
 import org.petadoption.triage.preparation.AnimalExtractor;
+import org.petadoption.triage.review.EvidenceReviewer;
 import org.petadoption.triage.rules.CriteriaEvaluator;
 import org.petadoption.triage.rules.InterviewQuestions;
 import org.springframework.ai.chat.client.ChatClient;
@@ -74,6 +75,11 @@ public class TriageConfiguration {
         return analyzers.stream().filter(analyzer -> analyzer.name().equals(name)).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("triage.analyzer=%s; available: %s".formatted(name,
                         analyzers.stream().map(ApplicationAnalyzer::name).toList())));
+    }
+
+    @Bean
+    EvidenceReviewer evidenceReviewer() {
+        return new EvidenceReviewer();
     }
 
     @Bean
