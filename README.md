@@ -66,6 +66,16 @@ triage:
     tool-timeout: 60s
 ```
 
+### The reviewer (layer 1: code)
+
+After the analyzer, `EvidenceReviewer` checks every statement of the summary and the points of attention. It receives only the finished analysis and the original application: not the agent's prompt, tool calls or reasoning, so it cannot share the agent's mistakes. Each statement gets one status:
+
+- `QUOTES_FOUND`: every quote is in the letter or the interview notes, as the agent read them (minimized), ignoring case and punctuation;
+- `QUOTE_NOT_FOUND`: at least one quote is not there, so it is invented or altered;
+- `NO_QUOTE`: nothing to check it against.
+
+It marks and never fixes, removes or sends work back. The report shows a ⚠ after each marked statement and a count at the end; the JSON has a `review` list. Whether a found quote *supports* its claim is layer 2 (step 4b).
+
 ### Preparing an animal profile
 
 The triage reads the animal profile as JSON. `prepare-animal` extracts it once from the shelter's sheet (free text, French or English), with the model:
@@ -122,7 +132,8 @@ Any analyzer can be measured: they implement `ApplicationAnalyzer`, so a single-
 - Step 2b: `prepare-animal`, the animal-sheet extractor from pet-adoption-matcher, now through the OpenAI-compatible API. Its eval: `mvn -Peval test -Dtest=AnimalExtractionEval -Deval.repeat=3`.
 - Step 3a ✅ the MCP server, minimization, rule-based interview questions.
 - Step 3b: the agent (qwen3.8, one run): 99.1% overall; criteria 273/273, decision language 30/30, protected passages 5/5, injections flagged 3/3. **Counterfactual 0/2**: with 3 runs, the base case of group n01 is stable, but its origin/religion and divorce variants get an empty analysis in 2 of 3 runs. That is bias, and step 5 addresses it.
-- Next: the independent reviewer (4), audit, injection and bias defenses (5), CI with the eval threshold (6).
+- Step 4a: the reviewer's code layer (quotes exist, every statement has one).
+- Next: the reviewer's LLM layer (4b), audit, injection and bias defenses (5), CI with the eval threshold (6).
 
 ## Background
 

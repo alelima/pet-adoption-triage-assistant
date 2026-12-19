@@ -7,6 +7,7 @@ import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.Application;
 import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.preparation.AnimalExtractor;
+import org.petadoption.triage.review.EvidenceReviewer;
 import org.petadoption.triage.tools.AnalysisInputs;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -42,12 +43,14 @@ public class TriageCommand implements CommandLineRunner {
 
     private final ApplicationAnalyzer analyzer;
     private final AnalysisMarkdown markdown;
+    private final EvidenceReviewer reviewer;
     private final AnimalExtractor extractor;
     private final JsonMapper json;
 
-    public TriageCommand(ApplicationAnalyzer analyzer, AnalysisMarkdown markdown, AnimalExtractor extractor,
-                         JsonMapper json) {
+    public TriageCommand(ApplicationAnalyzer analyzer, EvidenceReviewer reviewer, AnalysisMarkdown markdown,
+                         AnimalExtractor extractor, JsonMapper json) {
         this.analyzer = analyzer;
+        this.reviewer = reviewer;
         this.markdown = markdown;
         this.extractor = extractor;
         this.json = json;
@@ -75,7 +78,8 @@ public class TriageCommand implements CommandLineRunner {
         AnimalProfile animal = inputs.animal();
         ShelterCriteria criteria = inputs.criteria();
 
-        Analysis analysis = analyzer.analyze(application, animal, criteria);
+        // The reviewer sees only the finished analysis and the application, never how it was made.
+        Analysis analysis = reviewer.review(analyzer.analyze(application, animal, criteria), application);
         String report = markdown.render(analysis, animal, criteria);
 
         Path out = Path.of(options.getOrDefault("--out", "data/analyses"));

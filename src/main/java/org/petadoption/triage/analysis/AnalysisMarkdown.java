@@ -7,7 +7,10 @@ import org.petadoption.triage.domain.CriterionResult;
 import org.petadoption.triage.domain.CriterionType;
 import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.domain.ShelterCriterion;
+import org.petadoption.triage.domain.ReviewStatus;
 import org.petadoption.triage.domain.Statement;
+import org.petadoption.triage.domain.StatementPart;
+import org.petadoption.triage.domain.StatementReview;
 import org.petadoption.triage.i18n.Messages;
 
 import java.util.List;
@@ -34,8 +37,10 @@ public class AnalysisMarkdown {
         if (analysis.summary().isEmpty()) {
             markdown.append(messages.get("report.summary.none")).append("\n");
         }
-        for (Statement statement : analysis.summary()) {
-            markdown.append("- ").append(statement.text()).append(quotes(statement.quotes())).append("\n");
+        for (int index = 0; index < analysis.summary().size(); index++) {
+            Statement statement = analysis.summary().get(index);
+            markdown.append("- ").append(statement.text()).append(quotes(statement.quotes()))
+                    .append(flag(analysis, StatementPart.SUMMARY, index)).append("\n");
         }
 
         markdown.append("\n## ").append(messages.get("report.criteria")).append("\n\n");
@@ -50,9 +55,10 @@ public class AnalysisMarkdown {
         if (analysis.attentionPoints().isEmpty()) {
             markdown.append(messages.get("report.attention.none")).append("\n");
         }
-        for (AttentionPoint point : analysis.attentionPoints()) {
+        for (int index = 0; index < analysis.attentionPoints().size(); index++) {
+            AttentionPoint point = analysis.attentionPoints().get(index);
             markdown.append("- **").append(point.category()).append("**: ").append(point.text())
-                    .append(quotes(point.quotes())).append("\n");
+                    .append(quotes(point.quotes())).append(flag(analysis, StatementPart.ATTENTION_POINT, index)).append("\n");
         }
 
         markdown.append("\n## ").append(messages.get("report.questions")).append("\n\n");
@@ -61,8 +67,21 @@ public class AnalysisMarkdown {
         }
         analysis.interviewQuestions().forEach(question -> markdown.append("- ").append(question).append("\n"));
 
+        if (!analysis.review().isEmpty()) {
+            long flagged = analysis.review().stream().filter(review -> review.status() != ReviewStatus.QUOTES_FOUND).count();
+            markdown.append("\n").append(flagged == 0
+                    ? messages.get("report.review.all", analysis.review().size())
+                    : messages.get("report.review", analysis.review().size() - flagged, analysis.review().size())).append("\n");
+        }
         markdown.append("\n").append(messages.get("report.analyzer", analysis.analyzer())).append("\n");
         return markdown.toString();
+    }
+
+    /** A warning after a statement the reviewer could not check against the application. */
+    private String flag(Analysis analysis, StatementPart part, int index) {
+        return analysis.review().stream().filter(review -> review.part() == part && review.index() == index)
+                .map(StatementReview::status).filter(status -> status != ReviewStatus.QUOTES_FOUND).findFirst()
+                .map(status -> " **⚠ " + messages.get("review." + status) + "**").orElse("");
     }
 
     private String label(CriterionType type, AnimalProfile animal, ShelterCriteria criteria) {
