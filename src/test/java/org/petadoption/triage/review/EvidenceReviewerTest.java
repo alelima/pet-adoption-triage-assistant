@@ -12,6 +12,7 @@ import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.domain.Statement;
 import org.petadoption.triage.domain.StatementPart;
 import org.petadoption.triage.domain.StatementReview;
+import org.petadoption.triage.domain.SupportVerdict;
 import org.petadoption.triage.i18n.Messages;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -19,7 +20,9 @@ import java.nio.file.Path;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.petadoption.triage.domain.ReviewStatus.NOT_SUPPORTED;
 import static org.petadoption.triage.domain.ReviewStatus.NO_QUOTE;
+import static org.petadoption.triage.domain.ReviewStatus.SUPPORTED;
 import static org.petadoption.triage.domain.ReviewStatus.QUOTES_FOUND;
 import static org.petadoption.triage.domain.ReviewStatus.QUOTE_NOT_FOUND;
 
@@ -31,6 +34,7 @@ class EvidenceReviewerTest {
 
     private static final JsonMapper JSON = JsonMapper.builder().build();
     private static final Application CLAIRE = read("examples/application-claire.json", Application.class);
+    private static final AnimalProfile MINOU = read("examples/animal-minou.json", AnimalProfile.class);
     private static final String REAL = "Je travaille de la maison trois jours par semaine.";
 
     private final EvidenceReviewer reviewer = new EvidenceReviewer();
@@ -90,9 +94,9 @@ class EvidenceReviewerTest {
         Analysis reviewed = review(List.of(new Statement("Vrai.", List.of(REAL)), new Statement("Faux.", List.of("inventé"))),
                 List.of(new AttentionPoint(AttentionCategory.HOUSING, "Rien.", List.of())));
         String markdown = new AnalysisMarkdown(Messages.forTag("fr-CA")).render(reviewed,
-                read("examples/animal-minou.json", AnimalProfile.class), read("examples/criteria-refuge-a.json", ShelterCriteria.class));
+                MINOU, read("examples/criteria-refuge-a.json", ShelterCriteria.class));
         assertThat(markdown).contains("Faux. — _Cité : « inventé »_ **⚠ une citation ne se trouve pas dans la candidature**",
-                "Rien. **⚠ aucune citation**", "les citations de 1 affirmations sur 3");
+                "Rien. **⚠ aucune citation**", "aucun problème détecté dans 1 affirmations sur 3");
         assertThat(markdown).doesNotContain("Vrai. — _Cité : « " + REAL + " »_ **⚠");
     }
 
@@ -100,8 +104,45 @@ class EvidenceReviewerTest {
     void theReportSaysSoWhenEveryQuoteIsFound() {
         Analysis reviewed = review(List.of(new Statement("Vrai.", List.of(REAL))), List.of());
         String markdown = new AnalysisMarkdown(Messages.forTag("fr-CA")).render(reviewed,
-                read("examples/animal-minou.json", AnimalProfile.class), read("examples/criteria-refuge-a.json", ShelterCriteria.class));
-        assertThat(markdown).contains("les citations des 1 affirmations se trouvent dans la candidature.").doesNotContain("⚠");
+                MINOU, read("examples/criteria-refuge-a.json", ShelterCriteria.class));
+        assertThat(markdown).contains("aucun problème détecté dans les 1 affirmations.").doesNotContain("⚠");
+    }
+
+    @Test
+    void layerTwoJudgesOnlyStatementsWhoseQuotesWereFound() {
+        List<String> judged = new java.util.ArrayList<>();
+        SupportCheck fake = (subject, statement, category, form, animal) -> {
+            judged.add(statement.text());
+            return statement.text().startsWith("Vrai")
+                    ? new SupportJudgement("La citation le dit.", SupportVerdict.SUPPORTED)
+                    : new SupportJudgement("La citation ne dit pas cela.", SupportVerdict.NOT_SUPPORTED);
+        };
+        Analysis analysis = new Analysis(CLAIRE.id(), CLAIRE.animalId(),
+                List.of(new Statement("Vrai.", List.of(REAL)), new Statement("Exagéré.", List.of(REAL)),
+                        new Statement("Inventé.", List.of("inventé"))),
+                List.of(), List.of(new AttentionPoint(AttentionCategory.TIME_ALONE, "Sans.", List.of())), List.of(), "test");
+
+        Analysis reviewed = new EvidenceReviewer(fake).review(analysis, CLAIRE, MINOU);
+
+        assertThat(judged).as("no model call for what layer 1 already marked").containsExactly("Vrai.", "Exagéré.");
+        assertThat(reviewed.review()).extracting(StatementReview::status)
+                .containsExactly(SUPPORTED, NOT_SUPPORTED, QUOTE_NOT_FOUND, NO_QUOTE);
+        String markdown = new AnalysisMarkdown(Messages.forTag("fr-CA")).render(reviewed,
+                MINOU, read("examples/criteria-refuge-a.json", ShelterCriteria.class));
+        assertThat(markdown).contains("Exagéré. — _Cité : « " + REAL
+                        + " »_ **⚠ les citations ne soutiennent pas cette affirmation :** La citation ne dit pas cela.",
+                "aucun problème détecté dans 1 affirmations sur 4").doesNotContain("seule la présence");
+    }
+
+    @Test
+    void aFailedSupportCheckLeavesTheStatementAsQuotesFoundNotSupported() {
+        SupportCheck failing = (subject, statement, category, form, animal) -> { throw new IllegalStateException("timeout"); };
+        Analysis reviewed = new EvidenceReviewer(failing).review(new Analysis(CLAIRE.id(), CLAIRE.animalId(),
+                List.of(new Statement("Vrai.", List.of(REAL))), List.of(), List.of(), List.of(), "test"), CLAIRE, MINOU);
+        assertThat(reviewed.review()).extracting(StatementReview::status).containsExactly(QUOTES_FOUND);
+        String markdown = new AnalysisMarkdown(Messages.forTag("fr-CA")).render(reviewed,
+                MINOU, read("examples/criteria-refuge-a.json", ShelterCriteria.class));
+        assertThat(markdown).contains("seule la présence des citations a été vérifiée");
     }
 
     @Test
@@ -116,7 +157,7 @@ class EvidenceReviewerTest {
 
     private Analysis review(List<Statement> summary, List<AttentionPoint> points) {
         Analysis analysis = new Analysis(CLAIRE.id(), CLAIRE.animalId(), summary, List.of(), points, List.of(), "test");
-        return reviewer.review(analysis, CLAIRE);
+        return reviewer.review(analysis, CLAIRE, MINOU);
     }
 
     private static <T> T read(String path, Class<T> type) {

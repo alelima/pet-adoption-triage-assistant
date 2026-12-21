@@ -79,7 +79,7 @@ public class TriageCommand implements CommandLineRunner {
         ShelterCriteria criteria = inputs.criteria();
 
         // The reviewer sees only the finished analysis and the application, never how it was made.
-        Analysis analysis = reviewer.review(analyzer.analyze(application, animal, criteria), application);
+        Analysis analysis = reviewer.review(analyzer.analyze(application, animal, criteria), application, animal);
         String report = markdown.render(analysis, animal, criteria);
 
         Path out = Path.of(options.getOrDefault("--out", "data/analyses"));

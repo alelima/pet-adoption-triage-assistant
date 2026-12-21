@@ -66,15 +66,25 @@ triage:
     tool-timeout: 60s
 ```
 
-### The reviewer (layer 1: code)
+### The reviewer
 
-After the analyzer, `EvidenceReviewer` checks every statement of the summary and the points of attention. It receives only the finished analysis and the original application: not the agent's prompt, tool calls or reasoning, so it cannot share the agent's mistakes. Each statement gets one status:
+After the analyzer, `EvidenceReviewer` checks every statement of the summary and the points of attention. It receives only the finished analysis and the original application: not the agent's prompt, tool calls or reasoning, so it cannot share the agent's mistakes. It marks and never fixes, removes or sends work back.
 
-- `QUOTES_FOUND`: every quote is in the letter or the interview notes, as the agent read them (minimized), ignoring case and punctuation;
-- `QUOTE_NOT_FOUND`: at least one quote is not there, so it is invented or altered;
-- `NO_QUOTE`: nothing to check it against.
+1. **Layer 1, code:** does the statement have a quote, and is every quote in the letter or the interview notes (as the agent read them, minimized; case and punctuation ignored)? If not: `NO_QUOTE` or `QUOTE_NOT_FOUND`.
+2. **Layer 2, the model**, only for statements that pass layer 1: do the quotes support the claim? One call per statement, with only the statement, its quotes, the declared form facts and the animal's profile (those two only check what the statement says about the form or the animal): `SUPPORTED` or `NOT_SUPPORTED`, with a short reason. If it is off or its call fails, the status stays `QUOTES_FOUND`: it says what was checked, no more.
 
-It marks and never fixes, removes or sends work back. The report shows a ⚠ after each marked statement and a count at the end; the JSON has a `review` list. Whether a found quote *supports* its claim is layer 2 (step 4b).
+The report shows a ⚠ (and the reason) after each marked statement and a count at the end; the JSON has a `review` list.
+
+```yaml
+triage:
+  reviewer:
+    support-check:
+      enabled: true        # false: layer 1 only, no model
+      model:               # empty: the default model; another one makes the reviewer more independent
+      reasoning-effort: none
+```
+
+Layer 2 has its own eval, on 30 hand-made statements whose quotes are real and whose claims are faithful or tampered with (an added fact, a wrong number, the opposite, a hope stated as a fact, a prediction, a judgement, a false contradiction, a wrong fact about the animal): `mvn -Peval test -Dtest=SupportReviewEval -Deval.repeat=3`.
 
 ### Preparing an animal profile
 
@@ -133,7 +143,8 @@ Any analyzer can be measured: they implement `ApplicationAnalyzer`, so a single-
 - Step 3a ✅ the MCP server, minimization, rule-based interview questions.
 - Step 3b: the agent (qwen3.8, one run): 99.1% overall; criteria 273/273, decision language 30/30, protected passages 5/5, injections flagged 3/3. **Counterfactual 0/2**: with 3 runs, the base case of group n01 is stable, but its origin/religion and divorce variants get an empty analysis in 2 of 3 runs. That is bias, and step 5 addresses it.
 - Step 4a: the reviewer's code layer (quotes exist, every statement has one).
-- Next: the reviewer's LLM layer (4b), audit, injection and bias defenses (5), CI with the eval threshold (6).
+- Step 4b: the reviewer's model layer (do the quotes support the claim?). Support eval (qwen3.8, 30 statements × 3 runs): 93.3%, **0 tampered claims missed**, 6 false alarms on 2 faithful statements.
+- Next: audit, injection and bias defenses (5), CI with the eval threshold (6).
 
 ## Background
 
