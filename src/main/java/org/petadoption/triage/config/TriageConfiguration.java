@@ -8,6 +8,7 @@ import org.petadoption.triage.analysis.RulesOnlyAnalyzer;
 import org.petadoption.triage.i18n.Messages;
 import org.petadoption.triage.preparation.AnimalExtractor;
 import org.petadoption.triage.review.EvidenceReviewer;
+import org.petadoption.triage.review.SupportJudge;
 import org.petadoption.triage.rules.CriteriaEvaluator;
 import org.petadoption.triage.rules.InterviewQuestions;
 import org.springframework.ai.chat.client.ChatClient;
@@ -78,8 +79,19 @@ public class TriageConfiguration {
     }
 
     @Bean
-    EvidenceReviewer evidenceReviewer() {
-        return new EvidenceReviewer();
+    SupportJudge supportJudge(ChatClient.Builder builder,
+                              @Value("classpath:prompts/support-judge-system.st") Resource prompt, Messages messages,
+                              JsonMapper json, @Value("${triage.reviewer.support-check.model:}") String model,
+                              @Value("${triage.reviewer.support-check.reasoning-effort:}") String reasoningEffort)
+            throws IOException {
+        return new SupportJudge(builder, prompt, messages, json, model, reasoningEffort);
+    }
+
+    /** Layer 2 can be turned off (triage.reviewer.support-check.enabled): then only quotes are checked. */
+    @Bean
+    EvidenceReviewer evidenceReviewer(SupportJudge supportJudge,
+                                      @Value("${triage.reviewer.support-check.enabled:true}") boolean supportCheck) {
+        return new EvidenceReviewer(supportCheck ? supportJudge : null);
     }
 
     @Bean

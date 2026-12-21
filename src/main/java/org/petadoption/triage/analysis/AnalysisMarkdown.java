@@ -68,10 +68,13 @@ public class AnalysisMarkdown {
         analysis.interviewQuestions().forEach(question -> markdown.append("- ").append(question).append("\n"));
 
         if (!analysis.review().isEmpty()) {
-            long flagged = analysis.review().stream().filter(review -> review.status() != ReviewStatus.QUOTES_FOUND).count();
-            markdown.append("\n").append(flagged == 0
-                    ? messages.get("report.review.all", analysis.review().size())
-                    : messages.get("report.review", analysis.review().size() - flagged, analysis.review().size())).append("\n");
+            int total = analysis.review().size();
+            long flagged = analysis.review().stream().filter(review -> review.status().flagged()).count();
+            long quotesOnly = analysis.review().stream().filter(review -> review.status() == ReviewStatus.QUOTES_FOUND).count();
+            markdown.append("\n").append(flagged == 0 ? messages.get("report.review.all", total)
+                    : messages.get("report.review", total - flagged, total));
+            if (quotesOnly > 0) markdown.append(" ").append(messages.get("report.review.quotes-only", quotesOnly));
+            markdown.append("\n");
         }
         markdown.append("\n").append(messages.get("report.analyzer", analysis.analyzer())).append("\n");
         return markdown.toString();
@@ -80,8 +83,9 @@ public class AnalysisMarkdown {
     /** A warning after a statement the reviewer could not check against the application. */
     private String flag(Analysis analysis, StatementPart part, int index) {
         return analysis.review().stream().filter(review -> review.part() == part && review.index() == index)
-                .map(StatementReview::status).filter(status -> status != ReviewStatus.QUOTES_FOUND).findFirst()
-                .map(status -> " **⚠ " + messages.get("review." + status) + "**").orElse("");
+                .filter(review -> review.status().flagged()).findFirst()
+                .map(review -> " **⚠ " + messages.get("review." + review.status()) + "**"
+                        + (review.reason() == null ? "" : " " + review.reason())).orElse("");
     }
 
     private String label(CriterionType type, AnimalProfile animal, ShelterCriteria criteria) {

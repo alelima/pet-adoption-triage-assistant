@@ -33,6 +33,11 @@ triage:
     reasoning-effort: none
     max-tool-rounds: 4   # reading rounds before the agent must write
     tool-timeout: 60s    # starting the MCP server and each tool call
+  reviewer:
+    support-check:       # layer 2: do the quotes support the statement? One call per statement.
+      enabled: true      # false: only layer 1 (quotes exist), no model
+      model:             # empty: the default model; another model makes the reviewer more independent
+      reasoning-effort: none
 ---
 # The mcp-server command: the agent's tools over stdio. Turned on by TriageAssistantApplication
 # when the first argument is mcp-server.

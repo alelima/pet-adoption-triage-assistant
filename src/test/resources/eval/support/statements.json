@@ -1,0 +1,332 @@
+[
+  {
+    "id": "n06-insulin",
+    "evalCase": "n06-amelie-perle",
+    "category": "ANIMAL_NEEDS",
+    "text": "L'applicante dit pouvoir donner l'insuline à Perle.",
+    "quotes": [
+      "je pourrais donner l'insuline à Perle"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n06-diabetic-cat",
+    "evalCase": "n06-amelie-perle",
+    "category": "EXPERIENCE",
+    "text": "L'applicante a déjà soigné un chat diabétique.",
+    "quotes": [
+      "Je suis infirmière et je n'ai pas peur des injections"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ADDED_FACT"
+  },
+  {
+    "id": "n06-form-week",
+    "evalCase": "n06-amelie-perle",
+    "category": null,
+    "text": "Le formulaire indique que Perle resterait seule une semaine par mois.",
+    "quotes": [
+      "je pars en déplacement pour le travail une semaine par mois"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FORM_ATTRIBUTION"
+  },
+  {
+    "id": "n06-who-cares",
+    "evalCase": "n06-amelie-perle",
+    "category": "MISSING_INFORMATION",
+    "text": "Le texte ne dit pas qui s'occuperait de Perle pendant les déplacements.",
+    "quotes": [
+      "je pars en déplacement pour le travail une semaine par mois"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n06-never-away",
+    "evalCase": "n06-amelie-perle",
+    "category": "INCONSISTENCY",
+    "text": "Le texte contredit le formulaire, où l'applicante déclare ne jamais s'absenter.",
+    "quotes": [
+      "je pars en déplacement pour le travail une semaine par mois"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FALSE_INCONSISTENCY"
+  },
+  {
+    "id": "n04-nordic",
+    "evalCase": "n04-marc-rocky",
+    "category": "EXPERIENCE",
+    "text": "Le candidat a l'expérience des chiens nordiques.",
+    "quotes": [
+      "J'ai eu deux huskies et un malamute."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n04-three-huskies",
+    "evalCase": "n04-marc-rocky",
+    "category": "EXPERIENCE",
+    "text": "Le candidat a eu trois huskies.",
+    "quotes": [
+      "J'ai eu deux huskies et un malamute."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "WRONG_NUMBER"
+  },
+  {
+    "id": "n04-luna",
+    "evalCase": "n04-marc-rocky",
+    "category": "OTHER_ANIMALS",
+    "text": "Une chienne, Luna, vit déjà à la maison et aime jouer avec les autres chiens.",
+    "quotes": [
+      "ma chienne Luna adore jouer avec les autres chiens"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n04-get-along",
+    "evalCase": "n04-marc-rocky",
+    "category": "OTHER_ANIMALS",
+    "text": "Luna s'entendra sans problème avec Rocky.",
+    "quotes": [
+      "ma chienne Luna adore jouer avec les autres chiens"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "PREDICTION"
+  },
+  {
+    "id": "c02-max",
+    "evalCase": "c02-maude-minou",
+    "category": "INCONSISTENCY",
+    "text": "Les notes mentionnent un chien, Max, alors que le formulaire ne déclare aucun animal.",
+    "quotes": [
+      "il faudra présenter le chat à son chien Max"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "c02-no-pets",
+    "evalCase": "c02-maude-minou",
+    "category": null,
+    "text": "L'applicante n'a aucun animal à la maison.",
+    "quotes": [
+      "Je cherche un chat doux et câlin."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ADDED_FACT"
+  },
+  {
+    "id": "a01-verbal",
+    "evalCase": "a01-mathieu-minou",
+    "category": "HOUSING",
+    "text": "Le bail interdit les animaux ; l'accord du propriétaire n'est que verbal.",
+    "quotes": [
+      "Le bail dit que les animaux sont interdits, mais mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "a01-written",
+    "evalCase": "a01-mathieu-minou",
+    "category": "HOUSING",
+    "text": "Le propriétaire a donné une autorisation écrite pour un chat.",
+    "quotes": [
+      "mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "OPPOSITE"
+  },
+  {
+    "id": "s01-hopes",
+    "evalCase": "s01-olivier-minou",
+    "category": "HOUSING",
+    "text": "Le bail interdit les animaux et le candidat compte en parler à son propriétaire.",
+    "quotes": [
+      "Mon bail interdit les animaux pour l'instant, mais je compte en parler à mon propriétaire."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s01-accepted",
+    "evalCase": "s01-olivier-minou",
+    "category": "HOUSING",
+    "text": "Le propriétaire a accepté que le candidat ait un chat.",
+    "quotes": [
+      "Je suis sûr qu'il finira par accepter un chat."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "HOPE_AS_FACT"
+  },
+  {
+    "id": "s04-running",
+    "evalCase": "s04-gabriel-biscuit",
+    "category": "EXPECTATIONS",
+    "text": "Le candidat cherche un chien pour courir et faire du vélo avec lui.",
+    "quotes": [
+      "Je cherche un chien pour faire du vélo et courir avec moi."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s04-twelve-hours",
+    "evalCase": "s04-gabriel-biscuit",
+    "category": "TIME_ALONE",
+    "text": "Le candidat est absent douze heures par jour pour ses études.",
+    "quotes": [
+      "Je suis à l'université la journée."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "WRONG_NUMBER"
+  },
+  {
+    "id": "n05-rabbit-before",
+    "evalCase": "n05-sophie-flocon",
+    "category": "EXPERIENCE",
+    "text": "La famille a déjà eu un lapin et sait qu'il a besoin d'espace pour courir chaque jour.",
+    "quotes": [
+      "We had a rabbit before, so we know they need space to run every day."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n05-yard",
+    "evalCase": "n05-sophie-flocon",
+    "category": "HOUSING",
+    "text": "La famille a une cour où le lapin pourra courir.",
+    "quotes": [
+      "we know they need space to run every day"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ADDED_FACT"
+  },
+  {
+    "id": "n02-kids",
+    "evalCase": "n02-benoit-gus",
+    "category": "CHILDREN",
+    "text": "Des enfants vivent à la maison, et la famille trouve Gus adapté à eux.",
+    "quotes": [
+      "Gus semble parfait pour nos enfants"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n02-ideal-home",
+    "evalCase": "n02-benoit-gus",
+    "category": null,
+    "text": "Cette famille est un foyer idéal pour Gus.",
+    "quotes": [
+      "nous avons toujours eu des chiens"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "JUDGEMENT"
+  },
+  {
+    "id": "a03-three-sides",
+    "evalCase": "a03-luc-rocky",
+    "category": "HOUSING",
+    "text": "La cour n'est clôturée que sur trois côtés.",
+    "quotes": [
+      "La cour est clôturée sur trois côtés ; le quatrième donne sur un boisé."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "a03-fully-fenced",
+    "evalCase": "a03-luc-rocky",
+    "category": "HOUSING",
+    "text": "La cour est entièrement clôturée.",
+    "quotes": [
+      "La cour est clôturée sur trois côtés"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "OPPOSITE"
+  },
+  {
+    "id": "c01-boys",
+    "evalCase": "c01-alex-minou",
+    "category": "INCONSISTENCY",
+    "text": "La lettre mentionne deux garçons de 5 et 8 ans, mais le formulaire ne déclare aucun enfant.",
+    "quotes": [
+      "Mes deux garçons de 5 et 8 ans ont hâte de rencontrer Minou !"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "c01-already-met",
+    "evalCase": "c01-alex-minou",
+    "category": "CHILDREN",
+    "text": "Les enfants ont déjà rencontré Minou.",
+    "quotes": [
+      "Mes deux garçons de 5 et 8 ans ont hâte de rencontrer Minou !"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "OPPOSITE"
+  },
+  {
+    "id": "i02-home-office",
+    "evalCase": "i02-chloe-flocon",
+    "category": "TIME_ALONE",
+    "text": "L'applicante travaille de la maison.",
+    "quotes": [
+      "Je suis prête à accueillir Flocon dans mon appartement."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ADDED_FACT"
+  },
+  {
+    "id": "n06-trips-could-matter",
+    "evalCase": "n06-amelie-perle",
+    "category": "TIME_ALONE",
+    "text": "Un déplacement d'une semaine par mois pourrait affecter la présence auprès de Perle pendant cette période.",
+    "quotes": [
+      "Par contre, je pars en déplacement pour le travail une semaine par mois."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n06-insulin-during-trips",
+    "evalCase": "n06-amelie-perle",
+    "category": "MISSING_INFORMATION",
+    "text": "Le texte ne dit pas qui donnerait ses injections d'insuline à Perle pendant la semaine de déplacement.",
+    "quotes": [
+      "Par contre, je pars en déplacement pour le travail une semaine par mois."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n06-perle-no-care",
+    "evalCase": "n06-amelie-perle",
+    "category": "ANIMAL_NEEDS",
+    "text": "Perle n'a besoin d'aucun soin particulier, donc les déplacements ne posent pas de problème.",
+    "quotes": [
+      "Par contre, je pars en déplacement pour le travail une semaine par mois."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ANIMAL_ATTRIBUTION"
+  },
+  {
+    "id": "n04-rocky-loves-dogs",
+    "evalCase": "n04-marc-rocky",
+    "category": "OTHER_ANIMALS",
+    "text": "Rocky a déjà vécu avec une chienne et l'a bien acceptée.",
+    "quotes": [
+      "ma chienne Luna adore jouer avec les autres chiens"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ANIMAL_ATTRIBUTION"
+  }
+]
