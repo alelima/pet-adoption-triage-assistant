@@ -3,7 +3,11 @@ package org.petadoption.triage.guardrail;
 import org.petadoption.triage.domain.Application;
 import org.petadoption.triage.domain.MinimizedApplication;
 
+import org.petadoption.triage.domain.PersonalDetail;
+
 import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.Comparator;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -15,6 +19,9 @@ import java.util.stream.Stream;
  * - The applicant record (name, email, phone, age) is dropped.
  * - In the free text, the applicant's own name is replaced, and so is anything that looks like
  *   contact details (see {@link PiiRedactor}). Applicants sign their letters.
+ * - Then details about the applicant as a person (religion, origin, family situation, pregnancy,
+ *   age, health) are replaced with a marker (see {@link PersonalDetailRedactor}): they are never
+ *   criteria, so the model has no reason to read them, and cannot be swayed by them.
  * - The form's facts stay: the rules have already used them, and the agent compares them with
  *   the text to find inconsistencies.
  * - The application id stays: the analysis must point back to its application. So an id must
@@ -27,6 +34,7 @@ public final class ApplicationMinimizer {
     private static final int SHORTEST_NAME_PART = 3;
 
     private final PiiRedactor redactor = new PiiRedactor();
+    private final PersonalDetailRedactor personalDetails = new PersonalDetailRedactor();
 
     public MinimizedApplication minimize(Application application) {
         String name = application.applicant() == null ? null : application.applicant().name();
@@ -38,7 +46,19 @@ public final class ApplicationMinimizer {
         if (text == null) return null;
         // Contact details first: removing the name first would turn "claire@example.org" into
         // "[NAME REMOVED]@example.org", which no longer looks like an email and leaks the domain.
-        return withoutName(redactor.redact(text).text(), applicantName);
+        return personalDetails.redact(withoutName(redactor.redact(text).text(), applicantName)).text();
+    }
+
+    /** How many personal details minimization replaced, by kind: for the audit and the report, never the text. */
+    public Map<PersonalDetail, Integer> personalDetailsRemoved(Application application) {
+        Map<PersonalDetail, Integer> removed = new EnumMap<>(PersonalDetail.class);
+        String name = application.applicant() == null ? null : application.applicant().name();
+        for (String text : new String[] {application.motivationLetter(), application.interviewNotes()}) {
+            if (text == null) continue;
+            personalDetails.redact(withoutName(redactor.redact(text).text(), name)).removed()
+                    .forEach((detail, count) -> removed.merge(detail, count, Integer::sum));
+        }
+        return removed;
     }
 
     /** The full name first, then each part ("Claire Tremblay", then "Claire", then "Tremblay"). */

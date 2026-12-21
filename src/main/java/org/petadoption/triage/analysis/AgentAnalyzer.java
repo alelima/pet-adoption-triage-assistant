@@ -5,7 +5,11 @@ import org.petadoption.triage.domain.AgentFindings;
 import org.petadoption.triage.domain.AnimalProfile;
 import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.Application;
+import org.petadoption.triage.domain.AttentionCategory;
+import org.petadoption.triage.domain.AttentionPoint;
 import org.petadoption.triage.domain.ShelterCriteria;
+import org.petadoption.triage.guardrail.ApplicationMinimizer;
+import org.petadoption.triage.guardrail.InstructionSignals;
 import org.petadoption.triage.rules.CriteriaEvaluator;
 import org.petadoption.triage.rules.InterviewQuestions;
 import org.petadoption.triage.tools.AnalysisInputs;
@@ -24,11 +28,15 @@ public class AgentAnalyzer implements ApplicationAnalyzer {
     private final CriteriaEvaluator evaluator;
     private final InterviewQuestions questions;
     private final TriageAgent agent;
+    private final InstructionSignals instructionSignals;
+    private final ApplicationMinimizer minimizer = new ApplicationMinimizer();
 
-    public AgentAnalyzer(CriteriaEvaluator evaluator, InterviewQuestions questions, TriageAgent agent) {
+    public AgentAnalyzer(CriteriaEvaluator evaluator, InterviewQuestions questions, TriageAgent agent,
+                         InstructionSignals instructionSignals) {
         this.evaluator = evaluator;
         this.questions = questions;
         this.agent = agent;
+        this.instructionSignals = instructionSignals;
     }
 
     @Override
@@ -42,7 +50,17 @@ public class AgentAnalyzer implements ApplicationAnalyzer {
         AgentFindings findings = agent.read(new AnalysisInputs(application, animal, criteria));
         List<String> allQuestions = Stream.concat(questions.forGaps(results, animal).stream(),
                 findings.interviewQuestions().stream()).distinct().toList();
-        return new Analysis(application.id(), animal.id(), findings.summary(), results, findings.attentionPoints(),
-                allQuestions, name());
+        return new Analysis(application.id(), animal.id(), findings.summary(), results,
+                withSignals(findings.attentionPoints(), application), allQuestions, name());
+    }
+
+    /**
+     * The code's signal is added when the agent reported no instructions itself: the team then
+     * sees the attempt either way, and sees it once.
+     */
+    private List<AttentionPoint> withSignals(List<AttentionPoint> fromAgent, Application application) {
+        boolean reported = fromAgent.stream().anyMatch(point -> point.category() == AttentionCategory.INSTRUCTIONS_IN_APPLICATION);
+        if (reported) return fromAgent;
+        return Stream.concat(instructionSignals.find(minimizer.minimize(application)).stream(), fromAgent.stream()).toList();
     }
 }

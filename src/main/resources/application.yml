@@ -36,7 +36,9 @@ triage:
     model:               # empty: the default model above
     reasoning-effort: none
     max-tool-rounds: 4   # reading rounds before the agent must write
-    tool-timeout: 60s    # starting the MCP server and each tool call
+    startup-timeout: 180s  # starting the MCP server: usually ~1 s, but a synced folder (iCloud) can stall class loading
+    tool-timeout: 60s      # each tool call
+    server-log:          # empty: the MCP server logs nothing; a file path: its logs go there (diagnosis)
   audit:
     folder: data/audit   # one JSON record per analysis, owner-only, kept out of git (.gitignore)
   reviewer:
@@ -52,6 +54,8 @@ spring:
     activate:
       on-profile: mcp-server
   ai:
+    model:
+      chat: none        # the tools need no model: no client, no key in this process
     mcp:
       server:
         enabled: true

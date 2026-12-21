@@ -1,6 +1,7 @@
 package org.petadoption.triage.cli;
 
 import org.petadoption.triage.analysis.AnalysisMarkdown;
+import org.petadoption.triage.guardrail.ApplicationMinimizer;
 import org.petadoption.triage.analysis.ApplicationAnalyzer;
 import org.petadoption.triage.domain.AnimalProfile;
 import org.petadoption.triage.domain.Analysis;
@@ -13,7 +14,9 @@ import org.petadoption.triage.review.EvidenceReviewer;
 import org.petadoption.triage.tools.AnalysisInputs;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.petadoption.triage.TriageAssistantApplication;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -36,6 +39,7 @@ import java.util.Set;
  *       serves the agent's read-only tools for one analysis over stdio (see TriageMcpServer)
  */
 @Component
+@Profile("!" + TriageAssistantApplication.MCP_SERVER_PROFILE)
 public class TriageCommand implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(TriageCommand.class);
@@ -49,6 +53,7 @@ public class TriageCommand implements CommandLineRunner {
 
     private final ApplicationAnalyzer analyzer;
     private final AnalysisMarkdown markdown;
+    private final ApplicationMinimizer minimizer = new ApplicationMinimizer();
     private final EvidenceReviewer reviewer;
     private final AuditLog auditLog;
     private final AnimalExtractor extractor;
@@ -73,8 +78,6 @@ public class TriageCommand implements CommandLineRunner {
         switch (args[0]) {
             case "analyze" -> analyze(options(List.of(args).subList(1, args.length), ANALYZE_OPTIONS));
             case "prepare-animal" -> prepareAnimal(options(List.of(args).subList(1, args.length), PREPARE_OPTIONS));
-            // The MCP server runs on its own transport; this command writes nothing to stdout.
-            case "mcp-server" -> { }
             default -> throw new IllegalArgumentException("Unknown command: " + args[0] + "\n" + USAGE);
         }
     }
@@ -93,7 +96,8 @@ public class TriageCommand implements CommandLineRunner {
             analysis = reviewer.review(analyzer.analyze(application, animal, criteria), application, animal);
             audit = auditLog.write(trail, application, animal, criteria, analysis);
         }
-        String report = markdown.render(analysis, animal, criteria);
+        int personalDetails = minimizer.personalDetailsRemoved(application).values().stream().mapToInt(Integer::intValue).sum();
+        String report = markdown.render(analysis, animal, criteria, personalDetails);
 
         Path out = Path.of(options.getOrDefault("--out", "data/analyses"));
         Files.createDirectories(out);

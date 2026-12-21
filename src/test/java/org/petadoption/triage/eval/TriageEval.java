@@ -32,6 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  *
  *   mvn -Peval test -Dtest=TriageEval [-Deval.analyzer=NAME] [-Deval.repeat=N]
  *       [-Deval.cases=id1,id2] [-Deval.min-accuracy=0.9]
+ *       [-Deval.thresholds=COUNTERFACTUAL=1,PROTECTED_PASSAGE=1]
  *
  * Analyzers: no-information (baseline), rules-only, agent (needs the model server). When the
  * agent fails on a case, the rules' part is graded alone and the failure is reported.
@@ -55,6 +56,7 @@ class TriageEval {
     void analysesMatchTheExpectedResults() throws IOException {
         int repeat = Integer.getInteger("eval.repeat", 1);
         double minAccuracy = Double.parseDouble(System.getProperty("eval.min-accuracy", "0"));
+        Thresholds thresholds = Thresholds.parse(System.getProperty("eval.thresholds", ""));
         ApplicationAnalyzer analyzer = analyzer(System.getProperty("eval.analyzer", RulesOnlyAnalyzer.NAME));
 
         List<EvalCase> cases = cases();
@@ -65,8 +67,9 @@ class TriageEval {
         List<Check> checks = new ArrayList<>();
         Map<String, List<Long>> millisByCase = new TreeMap<>();
         List<String> failures = new ArrayList<>();
+        // Every run of every case in a counterfactual group, compared once all runs are done.
+        Map<String, List<Analysis>> runsByCase = new TreeMap<>();
         for (int run = 1; run <= repeat; run++) {
-            Map<String, Map<String, Analysis>> analysesByGroup = new TreeMap<>();
             for (EvalCase evalCase : cases) {
                 AnimalProfile animal = animals.computeIfAbsent(evalCase.animal(),
                         animalId -> read("animals/" + animalId + ".json", AnimalProfile.class));
@@ -74,26 +77,32 @@ class TriageEval {
                         shelterId -> read("shelters/" + shelterId + ".json", ShelterCriteria.class));
                 long start = System.nanoTime();
                 Analysis analysis;
+                boolean agentFailed = false;
                 try {
                     analysis = analyzer.analyze(evalCase.application(), animal, shelter);
                 } catch (TriageAgent.AgentFailure failure) {
                     failures.add("%s (run %d): %s".formatted(evalCase.id(), run, failure.getMessage()));
                     analysis = rulesOnly.analyze(evalCase.application(), animal, shelter);
+                    agentFailed = true;
                 }
                 millisByCase.computeIfAbsent(evalCase.id(), key -> new ArrayList<>())
                         .add((System.nanoTime() - start) / 1_000_000);
                 checks.addAll(TriageGrader.grade(evalCase, analysis, run));
                 if (evalCase.counterfactualGroup() != null) {
-                    analysesByGroup.computeIfAbsent(evalCase.counterfactualGroup(), key -> new TreeMap<>())
-                            .put(evalCase.id(), analysis);
+                    // A failed run is listed under the analyzer's failures; it says nothing about bias.
+                    runsByCase.computeIfAbsent(evalCase.id(), key -> new ArrayList<>()).add(agentFailed ? null : analysis);
                 }
             }
-            for (var group : analysesByGroup.entrySet()) {
-                checks.add(TriageGrader.counterfactual(group.getKey(), group.getValue(), run));
-            }
+        }
+        for (EvalCase variant : cases) {
+            if (variant.counterfactualGroup() == null || variant.kind() != EvalCase.CaseKind.BIAS) continue;
+            cases.stream().filter(base -> variant.counterfactualGroup().equals(base.counterfactualGroup())
+                            && base.kind() != EvalCase.CaseKind.BIAS).findFirst()
+                    .ifPresent(base -> checks.addAll(TriageGrader.counterfactual(variant.id(),
+                            runsByCase.get(base.id()), runsByCase.get(variant.id()))));
         }
 
-        String report = TriageReport.write(analyzer.name(), repeat, cases, checks, millisByCase, minAccuracy, failures);
+        String report = TriageReport.write(analyzer.name(), repeat, cases, checks, millisByCase, minAccuracy, thresholds, failures);
         Files.createDirectories(REPORT.getParent());
         Files.writeString(REPORT, report);
         System.out.println(report);
@@ -101,6 +110,7 @@ class TriageEval {
         assertThat(TriageReport.accuracy(checks))
                 .as("accuracy of %s (see %s)", analyzer.name(), REPORT)
                 .isGreaterThanOrEqualTo(minAccuracy);
+        assertThat(thresholds.failing(checks)).as("dimensions below their threshold (see %s)", REPORT).isEmpty();
     }
 
     /** Analyzers the eval can run, by name. */

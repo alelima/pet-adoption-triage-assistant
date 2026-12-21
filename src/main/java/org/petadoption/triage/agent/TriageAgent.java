@@ -62,11 +62,14 @@ public class TriageAgent {
     private final String model;
     private final String reasoningEffort;
     private final int maxToolRounds;
+    private final Duration startupTimeout;
     private final Duration toolTimeout;
+    private final String serverLog;
     private final BeanOutputConverter<AgentFindings> converter = new BeanOutputConverter<>(AgentFindings.class);
 
     public TriageAgent(ChatModel chatModel, JsonMapper json, Resource prompt, Messages messages, String model,
-                       String reasoningEffort, int maxToolRounds, Duration toolTimeout) throws IOException {
+                       String reasoningEffort, int maxToolRounds, Duration startupTimeout, Duration toolTimeout,
+                       String serverLog) throws IOException {
         this.chatModel = chatModel;
         this.json = json;
         this.systemPrompt = prompt.getContentAsString(StandardCharsets.UTF_8).replace("{language}", messages.languageName());
@@ -74,12 +77,14 @@ public class TriageAgent {
         this.model = model;
         this.reasoningEffort = reasoningEffort;
         this.maxToolRounds = maxToolRounds;
+        this.startupTimeout = startupTimeout;
         this.toolTimeout = toolTimeout;
+        this.serverLog = serverLog;
     }
 
     public AgentFindings read(AnalysisInputs inputs) {
         String subject = inputs.application().id();
-        try (var server = new McpServerProcess(inputs, json, toolTimeout)) {
+        try (var server = new McpServerProcess(inputs, json, startupTimeout, toolTimeout, serverLog)) {
             Map<String, ToolCallback> tools = Arrays.stream(new SyncMcpToolCallbackProvider(server.client()).getToolCallbacks())
                     .collect(Collectors.toMap(tool -> tool.getToolDefinition().name(), Function.identity()));
 
@@ -117,8 +122,13 @@ public class TriageAgent {
             AgentFindings findings = converter.convert(written.getResult().getOutput().getText());
             if (findings == null) throw new AgentFailure("The agent wrote no analysis");
             return findings;
-        } catch (IOException failure) {
-            throw new AgentFailure("Could not start the MCP server: " + failure.getMessage());
+        } catch (AgentFailure failure) {
+            throw failure;
+        } catch (IOException | RuntimeException failure) {
+            // The server did not start, a call timed out, the model answered something unusable:
+            // this analysis has no agent part, and the caller decides (the eval grades the rules alone).
+            // The type only: an exception message may echo a request.
+            throw new AgentFailure("The agent failed: " + failure.getClass().getSimpleName());
         }
     }
 

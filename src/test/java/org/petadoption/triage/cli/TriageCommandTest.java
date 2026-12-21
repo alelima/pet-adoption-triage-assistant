@@ -9,6 +9,7 @@ import org.petadoption.triage.domain.CriterionStatus;
 import org.petadoption.triage.i18n.Messages;
 import org.petadoption.triage.rules.CriteriaEvaluator;
 import org.petadoption.triage.audit.AuditLog;
+import org.petadoption.triage.guardrail.InstructionSignals;
 import org.petadoption.triage.review.EvidenceReviewer;
 import org.petadoption.triage.rules.InterviewQuestions;
 import tools.jackson.databind.json.JsonMapper;
@@ -26,7 +27,8 @@ class TriageCommandTest {
     private final JsonMapper json = JsonMapper.builder().build();
     private final Messages messages = Messages.forTag("fr-CA");
     private final TriageCommand command = new TriageCommand(
-            new RulesOnlyAnalyzer(new CriteriaEvaluator(messages), new InterviewQuestions(messages)), new EvidenceReviewer(),
+            new RulesOnlyAnalyzer(new CriteriaEvaluator(messages), new InterviewQuestions(messages),
+                    new InstructionSignals(messages)), new EvidenceReviewer(),
             new AuditLog(AUDIT, "http://localhost:11434/v1", JsonMapper.builder().build()),
             new AnalysisMarkdown(messages),
             null /* the extractor needs a model: AnimalExtractionEval covers it */, json);

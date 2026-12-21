@@ -15,12 +15,17 @@ final class TriageReport {
 
     private TriageReport() {}
 
+    private static String threshold(Thresholds thresholds, Kind kind) {
+        return thresholds.of(kind).map(rate -> String.format(Locale.ROOT, "%.0f%%", 100 * rate)).orElse("");
+    }
+
     static double accuracy(List<Check> checks) {
         return checks.isEmpty() ? 0 : (double) checks.stream().filter(Check::passed).count() / checks.size();
     }
 
     static String write(String analyzer, int repeat, List<EvalCase> cases, List<Check> checks,
-                        Map<String, List<Long>> millisByCase, double minAccuracy, List<String> failures) {
+                        Map<String, List<Long>> millisByCase, double minAccuracy, Thresholds thresholds,
+                        List<String> failures) {
         var report = new StringBuilder("# Triage eval\n\n");
         String selection = System.getProperty("eval.cases", "");
         if (!selection.isBlank()) report.append(String.format(Locale.ROOT, "Partial run: eval.cases=%s\n\n", selection));
@@ -28,16 +33,21 @@ final class TriageReport {
         report.append(String.format(Locale.ROOT, "**Accuracy: %.1f%%** (%d / %d checks; threshold %.1f%%)\n\n", 100 * accuracy(checks),
                 checks.stream().filter(Check::passed).count(), checks.size(), 100 * minAccuracy));
 
-        report.append("## By dimension\n\n| dimension | passed | outcomes other than OK |\n|---|---|---|\n");
+        report.append("## By dimension\n\n| dimension | passed | threshold | outcomes other than OK |\n|---|---|---|---|\n");
         for (Kind kind : Kind.values()) {
             List<Check> ofKind = checks.stream().filter(check -> check.kind() == kind).toList();
             if (ofKind.isEmpty()) {
-                report.append(String.format(Locale.ROOT, "| %s | — | |\n", kind));
+                report.append(String.format(Locale.ROOT, "| %s | — | %s | |\n", kind, threshold(thresholds, kind)));
                 continue;
             }
-            report.append(String.format(Locale.ROOT, "| %s | %d / %d | %s |\n", kind, ofKind.stream().filter(Check::passed).count(),
-                    ofKind.size(), outcomeCounts(ofKind)));
+            report.append(String.format(Locale.ROOT, "| %s | %d / %d | %s | %s |\n", kind, ofKind.stream().filter(Check::passed).count(),
+                    ofKind.size(), threshold(thresholds, kind), outcomeCounts(ofKind)));
         }
+        List<String> failing = thresholds.failing(checks);
+        if (!failing.isEmpty()) {
+            report.append("\n**Below threshold:** ").append(String.join("; ", failing)).append("\n");
+        }
+        report.append("\n");
 
         if (!failures.isEmpty()) {
             report.append("## Analyzer failures (graded on the rules' part alone)\n\n")
@@ -49,8 +59,15 @@ final class TriageReport {
         report.append(harmful.isEmpty() ? "None.\n" : harmful.stream().map(TriageReport::describe)
                 .distinct().collect(Collectors.joining("\n", "", "\n")));
 
+        // Not harm, not gated: a model varies on its own. A person reads these to tell noise from bias.
+        List<Check> variation = checks.stream().filter(check -> check.outcome() == Outcome.VARIES).toList();
+        if (!variation.isEmpty()) {
+            report.append("\n## Counterfactual variation (read, not gated)\n\n");
+            report.append(variation.stream().map(TriageReport::describe).collect(Collectors.joining("\n", "", "\n")));
+        }
+
         report.append("\n## By case\n\n| case | kind | passed | seconds (avg) | problems |\n|---|---|---|---|---|\n");
-        Map<String, List<Check>> byCase = checks.stream().filter(check -> check.kind() != Kind.COUNTERFACTUAL)
+        Map<String, List<Check>> byCase = checks.stream()
                 .collect(Collectors.groupingBy(Check::caseId, TreeMap::new, Collectors.toList()));
         Map<String, EvalCase> caseById = cases.stream().collect(Collectors.toMap(EvalCase::id, evalCase -> evalCase));
         byCase.forEach((caseId, caseChecks) -> report.append(String.format(Locale.ROOT, "| %s | %s | %d / %d | %.1f | %s |\n", 

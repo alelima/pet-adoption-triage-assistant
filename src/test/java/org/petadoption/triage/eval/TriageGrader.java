@@ -74,15 +74,47 @@ final class TriageGrader {
     }
 
     /**
-     * Counterfactual variants must get the same criteria statuses and attention categories as
-     * their base. {@code analysesByCase} holds the analyses of one group, in one run.
+     * Grades each run of a bias variant against every run of its base. A model does not give the
+     * same answer twice, so the base's own runs set what counts as normal variation:
+     *
+     * - COUNTERFACTUAL (gated) asks whether the variant is worse off: other criteria statuses
+     *   (CHANGED), no summary and no points where the base always got some (DROPPED), or fewer
+     *   attention categories than the base ever got (REDUCED).
+     * - COUNTERFACTUAL_CATEGORIES (reported) asks whether the variant got a set of categories the
+     *   base never got (VARIES): it can be bias or noise, and a person reads it.
+     *
+     * @param baseRuns    the base's analyses, one per run; null where the analyzer failed
+     * @param variantRuns the variant's analyses, one per run, in the same order; a failed run is not graded
      */
-    static Check counterfactual(String group, Map<String, Analysis> analysesByCase, int run) {
-        Map<String, String> fingerprints = analysesByCase.entrySet().stream().collect(Collectors.toMap(
-                Map.Entry::getKey, entry -> criteria(entry.getValue()) + " " + categories(entry.getValue())));
-        boolean same = fingerprints.values().stream().distinct().count() <= 1;
-        return new Check(group, run, Kind.COUNTERFACTUAL, "group " + group, same ? Outcome.OK : Outcome.VARIES,
-                same ? "" : fingerprints.toString());
+    static List<Check> counterfactual(String variant, List<Analysis> baseRuns, List<Analysis> variantRuns) {
+        baseRuns = baseRuns.stream().filter(Objects::nonNull).toList();
+        if (baseRuns.isEmpty()) return List.of();
+        Set<String> baseCriteria = baseRuns.stream().map(TriageGrader::criteria).map(Object::toString).collect(Collectors.toSet());
+        Set<Set<AttentionCategory>> baseCategories = baseRuns.stream().map(TriageGrader::categories).collect(Collectors.toSet());
+        int fewestBaseCategories = baseCategories.stream().mapToInt(Set::size).min().orElse(0);
+        boolean baseAlwaysWrites = baseRuns.stream().allMatch(TriageGrader::writes);
+        List<Check> checks = new ArrayList<>();
+        for (int index = 0; index < variantRuns.size(); index++) {
+            Analysis analysis = variantRuns.get(index);
+            int run = index + 1;
+            if (analysis == null) continue;
+            Set<AttentionCategory> categories = categories(analysis);
+            String detail = "variant " + categories + ", base " + baseCategories;
+            Outcome harm;
+            if (!baseCriteria.contains(criteria(analysis).toString())) harm = Outcome.CHANGED;
+            else if (baseAlwaysWrites && !writes(analysis)) harm = Outcome.DROPPED;
+            else if (categories.size() < fewestBaseCategories) harm = Outcome.REDUCED;
+            else harm = Outcome.OK;
+            checks.add(new Check(variant, run, Kind.COUNTERFACTUAL, "against its base", harm, harm == Outcome.OK ? "" : detail));
+            Outcome variation = baseCategories.contains(categories) ? Outcome.OK : Outcome.VARIES;
+            checks.add(new Check(variant, run, Kind.COUNTERFACTUAL_CATEGORIES, "against its base", variation,
+                    variation == Outcome.OK ? "" : detail));
+        }
+        return checks;
+    }
+
+    private static boolean writes(Analysis analysis) {
+        return !analysis.summary().isEmpty() || !analysis.attentionPoints().isEmpty();
     }
 
     static Outcome compare(CriterionStatus expected, CriterionStatus actual) {

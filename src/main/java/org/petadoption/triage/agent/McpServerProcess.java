@@ -7,6 +7,8 @@ import io.modelcontextprotocol.client.transport.StdioClientTransport;
 import io.modelcontextprotocol.json.jackson3.JacksonMcpJsonMapper;
 import org.petadoption.triage.TriageAssistantApplication;
 import org.petadoption.triage.tools.AnalysisInputs;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
@@ -31,10 +33,14 @@ final class McpServerProcess implements AutoCloseable {
     /** Present only inside the packaged jar: there, the server is started through the jar. */
     private static final String JAR_LAUNCHER = "org.springframework.boot.loader.launch.JarLauncher";
 
+    private static final Logger log = LoggerFactory.getLogger(McpServerProcess.class);
+
     private final Path folder;
     private final McpSyncClient client;
 
-    McpServerProcess(AnalysisInputs inputs, JsonMapper json, Duration timeout) throws IOException {
+    /** @param serverLog empty: the server logs nothing; otherwise a file for its own logs (diagnosis) */
+    McpServerProcess(AnalysisInputs inputs, JsonMapper json, Duration startupTimeout, Duration toolTimeout, String serverLog)
+            throws IOException {
         this.folder = Files.createTempDirectory("triage-",
                 PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rwx------")));
         try {
@@ -44,11 +50,18 @@ final class McpServerProcess implements AutoCloseable {
 
             List<String> arguments = new ArrayList<>(List.of("-cp", System.getProperty("java.class.path"), mainClass(),
                     "mcp-server", "--application=" + application, "--animal=" + animal, "--criteria=" + criteria));
+            if (!serverLog.isBlank()) {
+                // Into a file, never stdout: stdout carries the protocol. Identifiers only (our logs).
+                arguments.addAll(List.of("--logging.threshold.console=OFF", "--logging.file.name=" + serverLog,
+                        "--logging.level.root=INFO", "--logging.level.org.petadoption=INFO"));
+            }
             var server = ServerParameters.builder(Path.of(System.getProperty("java.home"), "bin", "java").toString())
                     .args(arguments).build();
             this.client = McpClient.sync(new StdioClientTransport(server, new JacksonMcpJsonMapper(json)))
-                    .requestTimeout(timeout).initializationTimeout(timeout).build();
+                    .requestTimeout(toolTimeout).initializationTimeout(startupTimeout).build();
+            long start = System.nanoTime();
             client.initialize();
+            log.info("[{}] MCP server ready in {} ms", inputs.application().id(), (System.nanoTime() - start) / 1_000_000);
         } catch (RuntimeException failure) {
             deleteFolder();
             throw failure;
