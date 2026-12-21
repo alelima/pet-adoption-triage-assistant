@@ -1,6 +1,7 @@
 package org.petadoption.triage.config;
 
 import org.petadoption.triage.agent.TriageAgent;
+import org.petadoption.triage.audit.AuditLog;
 import org.petadoption.triage.analysis.AgentAnalyzer;
 import org.petadoption.triage.analysis.AnalysisMarkdown;
 import org.petadoption.triage.analysis.ApplicationAnalyzer;
@@ -21,6 +22,7 @@ import org.springframework.core.io.Resource;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
 
@@ -92,6 +94,12 @@ public class TriageConfiguration {
     EvidenceReviewer evidenceReviewer(SupportJudge supportJudge,
                                       @Value("${triage.reviewer.support-check.enabled:true}") boolean supportCheck) {
         return new EvidenceReviewer(supportCheck ? supportJudge : null);
+    }
+
+    @Bean
+    AuditLog auditLog(@Value("${triage.audit.folder}") Path folder, @Value("${spring.ai.openai.base-url}") String modelServer,
+                      JsonMapper json) {
+        return new AuditLog(folder, modelServer, json);
     }
 
     @Bean

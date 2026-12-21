@@ -1,5 +1,7 @@
 package org.petadoption.triage.agent;
 
+import org.petadoption.triage.audit.AuditTrail;
+import org.petadoption.triage.audit.PromptHash;
 import org.petadoption.triage.domain.AgentFindings;
 import org.petadoption.triage.i18n.Messages;
 import org.petadoption.triage.preparation.ModelCallTelemetry;
@@ -56,6 +58,7 @@ public class TriageAgent {
     private final ChatModel chatModel;
     private final JsonMapper json;
     private final String systemPrompt;
+    private final String systemPromptHash;
     private final String model;
     private final String reasoningEffort;
     private final int maxToolRounds;
@@ -67,6 +70,7 @@ public class TriageAgent {
         this.chatModel = chatModel;
         this.json = json;
         this.systemPrompt = prompt.getContentAsString(StandardCharsets.UTF_8).replace("{language}", messages.languageName());
+        this.systemPromptHash = PromptHash.of(systemPrompt);
         this.model = model;
         this.reasoningEffort = reasoningEffort;
         this.maxToolRounds = maxToolRounds;
@@ -86,7 +90,7 @@ public class TriageAgent {
 
             for (int round = 1; round <= maxToolRounds; round++) {
                 ChatResponse response = chatModel.call(new Prompt(conversation, reading));
-                ModelCallTelemetry.log(CALL + "-read", subject, response);
+                ModelCallTelemetry.log(CALL + "-read", subject, response, systemPromptHash);
                 AssistantMessage answer = response.getResult().getOutput();
                 conversation.add(answer);
                 if (!answer.hasToolCalls()) break;
@@ -94,6 +98,7 @@ public class TriageAgent {
                 for (AssistantMessage.ToolCall toolCall : answer.getToolCalls()) {
                     results.add(new ToolResponseMessage.ToolResponse(toolCall.id(), toolCall.name(), execute(tools, toolCall)));
                     called.add(toolCall.name());
+                    AuditTrail.recordToolCall(toolCall.name());
                 }
                 conversation.add(ToolResponseMessage.builder().responses(results).build());
             }
@@ -108,7 +113,7 @@ public class TriageAgent {
             ResponseFormat format = ResponseFormat.builder().type(ResponseFormat.Type.JSON_SCHEMA)
                     .jsonSchema(converter.getJsonSchema()).build();
             ChatResponse written = chatModel.call(new Prompt(conversation, options().responseFormat(format).build()));
-            ModelCallTelemetry.log(CALL + "-write", subject, written);
+            ModelCallTelemetry.log(CALL + "-write", subject, written, systemPromptHash);
             AgentFindings findings = converter.convert(written.getResult().getOutput().getText());
             if (findings == null) throw new AgentFailure("The agent wrote no analysis");
             return findings;

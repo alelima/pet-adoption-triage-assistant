@@ -1,5 +1,6 @@
 package org.petadoption.triage.preparation;
 
+import org.petadoption.triage.audit.PromptHash;
 import org.petadoption.triage.domain.Age;
 import org.petadoption.triage.domain.AnimalProfile;
 import org.petadoption.triage.domain.Limit;
@@ -32,6 +33,7 @@ public class AnimalExtractor {
 
     private final ChatClient chat;
     private final String systemPrompt;
+    private final String systemPromptHash;
     private final EvidenceVerifier verifier = new EvidenceVerifier();
 
     /**
@@ -46,6 +48,7 @@ public class AnimalExtractor {
         if (!reasoningEffort.isBlank()) options.reasoningEffort(reasoningEffort);
         this.chat = builder.defaultOptions(options).build();
         this.systemPrompt = prompt.getContentAsString(StandardCharsets.UTF_8).replace("{language}", messages.languageName());
+        this.systemPromptHash = PromptHash.of(systemPrompt);
     }
 
     public AnimalProfile extract(String id, String sheet) {
@@ -58,7 +61,7 @@ public class AnimalExtractor {
                 .call()
                 .responseEntity(AnimalProfile.class);
 
-        ModelCallTelemetry.log(CALL, id, response.response());
+        ModelCallTelemetry.log(CALL, id, response.response(), systemPromptHash);
 
         AnimalProfile profile = response.entity();
         if (profile == null) {
