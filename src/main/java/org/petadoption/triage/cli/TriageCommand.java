@@ -7,8 +7,12 @@ import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.Application;
 import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.preparation.AnimalExtractor;
+import org.petadoption.triage.audit.AuditLog;
+import org.petadoption.triage.audit.AuditTrail;
 import org.petadoption.triage.review.EvidenceReviewer;
 import org.petadoption.triage.tools.AnalysisInputs;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
@@ -34,6 +38,8 @@ import java.util.Set;
 @Component
 public class TriageCommand implements CommandLineRunner {
 
+    private static final Logger log = LoggerFactory.getLogger(TriageCommand.class);
+
     static final String USAGE = """
             Usage: analyze --application A.json --animal B.json --criteria C.json [--out DIR]
                    prepare-animal --sheet S.txt [--out DIR]
@@ -44,13 +50,15 @@ public class TriageCommand implements CommandLineRunner {
     private final ApplicationAnalyzer analyzer;
     private final AnalysisMarkdown markdown;
     private final EvidenceReviewer reviewer;
+    private final AuditLog auditLog;
     private final AnimalExtractor extractor;
     private final JsonMapper json;
 
-    public TriageCommand(ApplicationAnalyzer analyzer, EvidenceReviewer reviewer, AnalysisMarkdown markdown,
-                         AnimalExtractor extractor, JsonMapper json) {
+    public TriageCommand(ApplicationAnalyzer analyzer, EvidenceReviewer reviewer, AuditLog auditLog,
+                         AnalysisMarkdown markdown, AnimalExtractor extractor, JsonMapper json) {
         this.analyzer = analyzer;
         this.reviewer = reviewer;
+        this.auditLog = auditLog;
         this.markdown = markdown;
         this.extractor = extractor;
         this.json = json;
@@ -78,8 +86,13 @@ public class TriageCommand implements CommandLineRunner {
         AnimalProfile animal = inputs.animal();
         ShelterCriteria criteria = inputs.criteria();
 
-        // The reviewer sees only the finished analysis and the application, never how it was made.
-        Analysis analysis = reviewer.review(analyzer.analyze(application, animal, criteria), application, animal);
+        Analysis analysis;
+        Path audit;
+        try (AuditTrail trail = AuditTrail.open()) {
+            // The reviewer sees only the finished analysis and the application, never how it was made.
+            analysis = reviewer.review(analyzer.analyze(application, animal, criteria), application, animal);
+            audit = auditLog.write(trail, application, animal, criteria, analysis);
+        }
         String report = markdown.render(analysis, animal, criteria);
 
         Path out = Path.of(options.getOrDefault("--out", "data/analyses"));
@@ -87,6 +100,7 @@ public class TriageCommand implements CommandLineRunner {
         json.writerWithDefaultPrettyPrinter().writeValue(out.resolve(application.id() + ".json").toFile(), analysis);
         Files.writeString(out.resolve(application.id() + ".md"), report);
         System.out.println(report);
+        log.info("[{}] audit record: {}", application.id(), audit);
     }
 
     private void prepareAnimal(Map<String, String> options) throws IOException {

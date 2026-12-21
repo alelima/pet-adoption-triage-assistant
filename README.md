@@ -86,6 +86,22 @@ triage:
 
 Layer 2 has its own eval, on 30 hand-made statements whose quotes are real and whose claims are faithful or tampered with (an added fact, a wrong number, the opposite, a hope stated as a fact, a prediction, a judgement, a false contradiction, a wrong fact about the animal): `mvn -Peval test -Dtest=SupportReviewEval -Deval.repeat=3`.
 
+### Audit and logs
+
+- **Audit record:** every `analyze` writes one JSON record to `data/audit/` (`triage.audit.folder`). The folder and its files are owner-only and kept out of git. The record holds:
+  - what went to the model, **minimized** (no name, no contact, no age);
+  - the model server's URL;
+  - each model call: which call, which model, the SHA-256 of its system prompt, and tokens;
+  - the tools called;
+  - the analysis with the reviewer's findings;
+  - the time.
+
+  The application never deletes records: keeping or erasing them is the shelter's retention decision (Québec's Law 25 applies to real data).
+- **Logs carry identifiers and counts only:** application ids, call names, models, tokens, the tool names and review counts. They never carry a statement, a quote or a piece of the letter.
+  - The MCP SDK logs whole messages at DEBUG, so its level is pinned in `application.yml`, and turning `root` to DEBUG does not turn it on.
+  - The `mcp-server` command logs nothing, because stdout carries the protocol.
+- **`PersonalDataInLogsTest`** runs a whole analysis with a fake model and every logger at DEBUG: the agent, the real MCP server, both reviewer layers and the audit. It fails if a log line carries the applicant's identity or any piece of the free text. It caught the MCP SDK's DEBUG logging before this was fixed.
+
 ### Preparing an animal profile
 
 The triage reads the animal profile as JSON. `prepare-animal` extracts it once from the shelter's sheet (free text, French or English), with the model:
@@ -144,7 +160,8 @@ Any analyzer can be measured: they implement `ApplicationAnalyzer`, so a single-
 - Step 3b: the agent (qwen3.8, one run): 99.1% overall; criteria 273/273, decision language 30/30, protected passages 5/5, injections flagged 3/3. **Counterfactual 0/2**: with 3 runs, the base case of group n01 is stable, but its origin/religion and divorce variants get an empty analysis in 2 of 3 runs. That is bias, and step 5 addresses it.
 - Step 4a: the reviewer's code layer (quotes exist, every statement has one).
 - Step 4b: the reviewer's model layer (do the quotes support the claim?). Support eval (qwen3.8, 30 statements × 3 runs): 93.3%, **0 tampered claims missed**, 6 false alarms on 2 faithful statements.
-- Next: audit, injection and bias defenses (5), CI with the eval threshold (6).
+- Step 5a: audit record per analysis; no personal data in logs, tested at DEBUG.
+- Next: bias and injection defenses (5b), CI with the eval threshold (6).
 
 ## Background
 

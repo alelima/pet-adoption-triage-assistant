@@ -26,8 +26,9 @@ public final class EvidenceVerifier {
                 .filter(item -> {
                     boolean found = item.quote() != null && !item.quote().isBlank()
                             && haystack.contains(normalize(item.quote()));
-                    if (!found) problems.add("quote not found in the source (field %s): \"%s\""
-                            .formatted(item.field(), item.quote()));
+                    // The field only, never the quote: problems are logged, and a quote of an
+                    // application is personal data.
+                    if (!found) problems.add("quote not found in the source (field %s)".formatted(item.field()));
                     return found;
                 })
                 .toList();

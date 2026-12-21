@@ -21,6 +21,10 @@ logging:
   level:
     root: WARN
     org.petadoption: INFO
+    # These log whole messages at DEBUG: the tool results and the model's requests and answers,
+    # i.e. the application's free text. Pinned here, so turning root to DEBUG does not turn them
+    # on (PersonalDataInLogsTest). The audit record keeps what went to the model.
+    io.modelcontextprotocol: INFO
 
 triage:
   output-locale: fr-CA   # language of everything the system writes; prompts stay in English
@@ -33,6 +37,8 @@ triage:
     reasoning-effort: none
     max-tool-rounds: 4   # reading rounds before the agent must write
     tool-timeout: 60s    # starting the MCP server and each tool call
+  audit:
+    folder: data/audit   # one JSON record per analysis, owner-only, kept out of git (.gitignore)
   reviewer:
     support-check:       # layer 2: do the quotes support the statement? One call per statement.
       enabled: true      # false: only layer 1 (quotes exist), no model
@@ -53,5 +59,7 @@ spring:
         name: pet-adoption-triage-tools
         version: 0.1.0
 logging:
-  pattern:
-    console: ""   # stdout carries the protocol: one log line there would corrupt it
+  level:          # stdout carries the protocol: one log line there would corrupt it
+    root: "OFF"
+    org.petadoption: "OFF"          # the levels set above for every profile
+    io.modelcontextprotocol: "OFF"

@@ -1,5 +1,6 @@
 package org.petadoption.triage.review;
 
+import org.petadoption.triage.audit.PromptHash;
 import org.petadoption.triage.domain.AnimalProfile;
 import org.petadoption.triage.domain.AttentionCategory;
 import org.petadoption.triage.domain.Household;
@@ -33,6 +34,7 @@ public class SupportJudge implements SupportCheck {
 
     private final ChatClient chat;
     private final String systemPrompt;
+    private final String systemPromptHash;
     private final JsonMapper json;
 
     /** @param model empty: the default model, so the reviewer and the agent can be different models */
@@ -43,6 +45,7 @@ public class SupportJudge implements SupportCheck {
         if (!reasoningEffort.isBlank()) options.reasoningEffort(reasoningEffort);
         this.chat = builder.defaultOptions(options).build();
         this.systemPrompt = prompt.getContentAsString(StandardCharsets.UTF_8).replace("{language}", messages.languageName());
+        this.systemPromptHash = PromptHash.of(systemPrompt);
         this.json = json;
     }
 
@@ -70,7 +73,7 @@ public class SupportJudge implements SupportCheck {
                         .param("form", json.writeValueAsString(form)).param("animal", json.writeValueAsString(facts(animal))))
                 .advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT)
                 .call().responseEntity(SupportJudgement.class);
-        ModelCallTelemetry.log(CALL, subject, response.response());
+        ModelCallTelemetry.log(CALL, subject, response.response(), systemPromptHash);
         SupportJudgement judgement = response.entity();
         if (judgement == null || judgement.verdict() == null) {
             throw new IllegalStateException("The support check returned no verdict");
