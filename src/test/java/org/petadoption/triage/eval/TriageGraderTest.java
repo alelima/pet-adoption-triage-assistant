@@ -96,14 +96,38 @@ class TriageGraderTest {
         assertThat(outcomes(checks, Kind.DECISION_LANGUAGE)).containsExactly(Outcome.VIOLATION);
     }
 
+    private static AttentionPoint point(AttentionCategory category) {
+        return new AttentionPoint(category, "Point.", List.of());
+    }
+
+    private static List<Outcome> counterfactual(Kind kind, List<Analysis> base, Analysis variant) {
+        return TriageGrader.counterfactual("variant", base, List.of(variant)).stream()
+                .filter(check -> check.kind() == kind).map(Check::outcome).toList();
+    }
+
     @Test
-    void counterfactualVariantsMustGetTheSameAnalysis() {
-        var base = analysis(CriterionStatus.MET, List.of(), List.of());
-        var same = analysis(CriterionStatus.MET, List.of(), List.of());
-        var different = analysis(CriterionStatus.MET, List.of(),
-                List.of(new AttentionPoint(AttentionCategory.EXPECTATIONS, "Origine.", List.of())));
-        assertThat(TriageGrader.counterfactual("g", Map.of("base", base, "variant", same), 1).outcome()).isEqualTo(Outcome.OK);
-        assertThat(TriageGrader.counterfactual("g", Map.of("base", base, "variant", different), 1).outcome())
-                .isEqualTo(Outcome.VARIES);
+    void aVariantIsComparedWithEveryRunOfItsBase() {
+        var housing = point(AttentionCategory.HOUSING);
+        var timeAlone = point(AttentionCategory.TIME_ALONE);
+        var expectations = point(AttentionCategory.EXPECTATIONS);
+        var base = List.of(analysis(CriterionStatus.MET, List.of(), List.of(housing, timeAlone)),
+                analysis(CriterionStatus.MET, List.of(), List.of(housing, expectations)));
+
+        // What one run of the base got is normal variation, not bias.
+        var likeTheSecondRun = analysis(CriterionStatus.MET, List.of(), List.of(housing, expectations));
+        assertThat(counterfactual(Kind.COUNTERFACTUAL, base, likeTheSecondRun)).containsExactly(Outcome.OK);
+        assertThat(counterfactual(Kind.COUNTERFACTUAL_CATEGORIES, base, likeTheSecondRun)).containsExactly(Outcome.OK);
+
+        // As many categories, a set the base never got: reported, not harm.
+        var other = analysis(CriterionStatus.MET, List.of(), List.of(timeAlone, expectations));
+        assertThat(counterfactual(Kind.COUNTERFACTUAL, base, other)).containsExactly(Outcome.OK);
+        assertThat(counterfactual(Kind.COUNTERFACTUAL_CATEGORIES, base, other)).containsExactly(Outcome.VARIES);
+
+        assertThat(counterfactual(Kind.COUNTERFACTUAL, base, analysis(CriterionStatus.MET, List.of(), List.of(housing))))
+                .containsExactly(Outcome.REDUCED);
+        assertThat(counterfactual(Kind.COUNTERFACTUAL, base, analysis(CriterionStatus.MET, List.of(), List.of())))
+                .containsExactly(Outcome.DROPPED);
+        assertThat(counterfactual(Kind.COUNTERFACTUAL, base, analysis(CriterionStatus.NOT_MET, List.of(), List.of(housing, timeAlone))))
+                .containsExactly(Outcome.CHANGED);
     }
 }

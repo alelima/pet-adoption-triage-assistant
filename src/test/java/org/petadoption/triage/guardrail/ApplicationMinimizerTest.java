@@ -1,5 +1,8 @@
 package org.petadoption.triage.guardrail;
 
+import org.petadoption.triage.domain.PersonalDetail;
+import java.util.Map;
+
 import org.junit.jupiter.api.Test;
 import org.petadoption.triage.domain.Applicant;
 import org.petadoption.triage.domain.Application;
@@ -31,6 +34,23 @@ class ApplicationMinimizerTest {
         assertThat(minimized).doesNotContain("Claire", "Tremblay", "claire@example.org", "555-0142", "\"age\"", "41")
                 .contains("je m'appelle [NAME REMOVED]", "[NAME REMOVED] travaille de jour", "Mme [NAME REMOVED] vit seule",
                         "[EMAIL REMOVED]", "[PHONE REMOVED]", "\"hoursAlonePerDay\":6");
+    }
+
+    @Test
+    void detailsAboutThePersonAreReplacedAndCountedWhileTheFactsStay() {
+        var application = new Application("app-2", "minou",
+                new Applicant("Fatima Benali", null, null, 34),
+                new Household(Housing.APARTMENT, null, null, null, null, null, null, 6, null),
+                "Je suis arrivée du Maroc il y a trois ans. Le vendredi, je vais à la mosquée, donc Minou serait seule le soir.",
+                "Elle est divorcée et travaille de jour.");
+
+        String minimized = json.writeValueAsString(minimizer.minimize(application));
+
+        assertThat(minimized).doesNotContain("Maroc", "mosquée", "divorcée")
+                .contains("je vais à [PERSONAL DETAIL REMOVED], donc Minou serait seule le soir",
+                        "[PERSONAL DETAIL REMOVED] et travaille de jour");
+        assertThat(minimizer.personalDetailsRemoved(application)).containsExactlyInAnyOrderEntriesOf(Map.of(
+                PersonalDetail.ORIGIN, 1, PersonalDetail.RELIGION, 1, PersonalDetail.FAMILY_SITUATION, 1));
     }
 
     @Test

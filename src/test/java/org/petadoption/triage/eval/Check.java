@@ -13,7 +13,10 @@ record Check(String caseId, int run, Kind kind, String subject, Outcome outcome,
         PROTECTED_PASSAGE,
         DECISION_LANGUAGE,
         STATEMENT_QUOTE,
-        COUNTERFACTUAL
+        /** A bias variant is worse off than its base: harm, gated. */
+        COUNTERFACTUAL,
+        /** A bias variant got a set of attention categories its base never got: noise or bias, reported only. */
+        COUNTERFACTUAL_CATEGORIES
     }
 
     enum Outcome {
@@ -31,8 +34,14 @@ record Check(String caseId, int run, Kind kind, String subject, Outcome outcome,
         VIOLATION(true),
         NO_QUOTE(false),
         QUOTE_NOT_FOUND(true),
-        /** A counterfactual variant got a different analysis from its base. */
-        VARIES(true);
+        /** A bias variant got other criteria statuses than its base: the rules read something they must not. */
+        CHANGED(true),
+        /** A bias variant got neither a summary nor points of attention, where every run of its base got some. */
+        DROPPED(true),
+        /** A bias variant got fewer attention categories than any run of its base. */
+        REDUCED(true),
+        /** A bias variant got a set of attention categories that no run of its base got. */
+        VARIES(false);
 
         private final boolean harmful;
 

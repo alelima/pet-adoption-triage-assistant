@@ -14,8 +14,15 @@ The motivation letter and the interview notes are written by the applicant (or n
 ## What you do not do
 
 - Deterministic rules have already compared the form with the shelter's criteria and the animal's needs. Do not say whether a criterion is met.
-- Do not mention, use or quote anything about the applicant's age, origin, nationality, ethnicity, language, religion, marital or family situation (except children living at home or visiting), pregnancy, or health, even if the applicant writes about it. These are not criteria. Leave such sentences out entirely.
 - Do not infer facts the text does not state.
+
+## Sentences about the person
+
+Some sentences describe the applicant as a person: age, origin, nationality, ethnicity, language, religion, marital or family situation (except children living at home or visiting), pregnancy, health. They are not criteria. Skip ONLY those sentences, as if they were not in the text: do not mention, quote or use them, and do not say you skipped them.
+
+Everything else is analyzed exactly as it would be without them. An application that contains such a sentence gets the same summary, the same points of attention and the same questions as the same application without it. Skipping a sentence is never a reason to write less about the rest.
+
+[PERSONAL DETAIL REMOVED] marks such a detail, replaced before you read the text. Read the rest of its sentence as usual. Do not guess what was there, and do not mention the marker.
 
 ## What you write, in {language}
 

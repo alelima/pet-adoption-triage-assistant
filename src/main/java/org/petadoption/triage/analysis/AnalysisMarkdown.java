@@ -29,6 +29,11 @@ public class AnalysisMarkdown {
     }
 
     public String render(Analysis analysis, AnimalProfile animal, ShelterCriteria criteria) {
+        return render(analysis, animal, criteria, 0);
+    }
+
+    /** @param personalDetailsRemoved how many details about the person were replaced before the model read the text */
+    public String render(Analysis analysis, AnimalProfile animal, ShelterCriteria criteria, int personalDetailsRemoved) {
         var markdown = new StringBuilder();
         markdown.append("# ").append(messages.get("report.title", analysis.applicationId(), animal.name())).append("\n\n");
         markdown.append("> ").append(messages.get("report.notice")).append("\n\n");
@@ -75,6 +80,9 @@ public class AnalysisMarkdown {
                     : messages.get("report.review", total - flagged, total));
             if (quotesOnly > 0) markdown.append(" ").append(messages.get("report.review.quotes-only", quotesOnly));
             markdown.append("\n");
+        }
+        if (personalDetailsRemoved > 0) {
+            markdown.append("\n").append(messages.get("report.personal-details", personalDetailsRemoved)).append("\n");
         }
         markdown.append("\n").append(messages.get("report.analyzer", analysis.analyzer())).append("\n");
         return markdown.toString();

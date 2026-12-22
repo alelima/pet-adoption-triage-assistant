@@ -1,5 +1,8 @@
 package org.petadoption.triage.audit;
 
+import org.petadoption.triage.domain.PersonalDetail;
+import java.util.Map;
+
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.MinimizedApplication;
@@ -14,9 +17,11 @@ import java.util.List;
  * the analysis itself; debug logs never carry it.
  *
  * @param modelServer the base URL of the OpenAI-compatible server the calls went to
+ * @param personalDetailsRemoved how many details about the person minimization replaced, by kind; the
+ *                               replaced text itself is in the application, never here
  */
 @JsonPropertyOrder({"timestamp", "applicationId", "animalId", "shelterId", "analyzer", "modelServer",
-        "modelInput", "toolsCalled", "modelCalls", "analysis"})
+        "modelInput", "personalDetailsRemoved", "toolsCalled", "modelCalls", "analysis"})
 public record AuditRecord(
         Instant timestamp,
         String applicationId,
@@ -25,6 +30,7 @@ public record AuditRecord(
         String analyzer,
         String modelServer,
         MinimizedApplication modelInput,
+        Map<PersonalDetail, Integer> personalDetailsRemoved,
         List<String> toolsCalled,
         List<ModelCall> modelCalls,
         Analysis analysis) {}

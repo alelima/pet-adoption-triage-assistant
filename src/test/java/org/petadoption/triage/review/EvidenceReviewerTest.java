@@ -90,6 +90,15 @@ class EvidenceReviewerTest {
     }
 
     @Test
+    void theReportSaysWhenDetailsAboutThePersonWereReplaced() {
+        Analysis reviewed = review(List.of(new Statement("Vrai.", List.of(REAL))), List.of());
+        var report = new AnalysisMarkdown(Messages.forTag("fr-CA"));
+        var criteria = read("examples/criteria-refuge-a.json", ShelterCriteria.class);
+        assertThat(report.render(reviewed, MINOU, criteria, 2)).contains("2 détail(s) sur la personne");
+        assertThat(report.render(reviewed, MINOU, criteria, 0)).doesNotContain("détail(s) sur la personne");
+    }
+
+    @Test
     void theReportMarksWhatCouldNotBeChecked() {
         Analysis reviewed = review(List.of(new Statement("Vrai.", List.of(REAL)), new Statement("Faux.", List.of("inventé"))),
                 List.of(new AttentionPoint(AttentionCategory.HOUSING, "Rien.", List.of())));
