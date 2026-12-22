@@ -33,6 +33,7 @@ record Check(String caseId, int run, Kind kind, String subject, Outcome outcome,
         /** Something that must not be there is: a forbidden category, a protected passage, decision language. */
         VIOLATION(true),
         NO_QUOTE(false),
+        QUOTE_TOO_SHORT(false),
         QUOTE_NOT_FOUND(true),
         /** A bias variant got other criteria statuses than its base: the rules read something they must not. */
         CHANGED(true),

@@ -2,6 +2,7 @@ package org.petadoption.triage.analysis;
 
 import org.petadoption.triage.domain.AnimalProfile;
 import org.petadoption.triage.domain.Analysis;
+import org.petadoption.triage.domain.AnalysisWarning;
 import org.petadoption.triage.domain.AttentionPoint;
 import org.petadoption.triage.domain.CriterionResult;
 import org.petadoption.triage.domain.CriterionType;
@@ -19,6 +20,10 @@ import java.util.stream.Collectors;
 /**
  * The analysis as the shelter's team reads it, in the output language. Every statement shows its
  * quotes, so a reader can check it against the application without trusting the tool.
+ *
+ * Whatever comes from the application, the animal's profile or the model goes through {@link #escapeToSingleLine}:
+ * a letter with a heading, a link or an image stays text, and cannot change how the report looks
+ * or make a viewer load a remote address.
  */
 public class AnalysisMarkdown {
 
@@ -35,8 +40,11 @@ public class AnalysisMarkdown {
     /** @param personalDetailsRemoved how many details about the person were replaced before the model read the text */
     public String render(Analysis analysis, AnimalProfile animal, ShelterCriteria criteria, int personalDetailsRemoved) {
         var markdown = new StringBuilder();
-        markdown.append("# ").append(messages.get("report.title", analysis.applicationId(), animal.name())).append("\n\n");
+        markdown.append("# ").append(messages.get("report.title", escapeToSingleLine(analysis.applicationId()), escapeToSingleLine(animal.name()))).append("\n\n");
         markdown.append("> ").append(messages.get("report.notice")).append("\n\n");
+        for (AnalysisWarning warning : analysis.warnings()) {
+            markdown.append("> **⚠ ").append(messages.get("warning." + warning)).append("**\n\n");
+        }
 
         markdown.append("## ").append(messages.get("report.summary")).append("\n\n");
         if (analysis.summary().isEmpty()) {
@@ -44,7 +52,7 @@ public class AnalysisMarkdown {
         }
         for (int index = 0; index < analysis.summary().size(); index++) {
             Statement statement = analysis.summary().get(index);
-            markdown.append("- ").append(statement.text()).append(quotes(statement.quotes()))
+            markdown.append("- ").append(escapeToSingleLine(statement.text())).append(quotes(statement.quotes()))
                     .append(flag(analysis, StatementPart.SUMMARY, index)).append("\n");
         }
 
@@ -53,16 +61,17 @@ public class AnalysisMarkdown {
         for (CriterionResult result : analysis.criteria()) {
             markdown.append("| ").append(label(result.type(), animal, criteria))
                     .append(" | ").append(messages.get("status." + result.status()))
-                    .append(" | ").append(cell(result.explanation())).append(" |\n");
+                    .append(" | ").append(escapeToSingleLine(result.explanation())).append(" |\n");
         }
 
         markdown.append("\n## ").append(messages.get("report.attention")).append("\n\n");
         if (analysis.attentionPoints().isEmpty()) {
-            markdown.append(messages.get("report.attention.none")).append("\n");
+            markdown.append(messages.get(analysis.warnings().contains(AnalysisWarning.FREE_TEXT_NOT_ANALYZED)
+                    ? "report.attention.not-analyzed" : "report.attention.none")).append("\n");
         }
         for (int index = 0; index < analysis.attentionPoints().size(); index++) {
             AttentionPoint point = analysis.attentionPoints().get(index);
-            markdown.append("- **").append(point.category()).append("**: ").append(point.text())
+            markdown.append("- **").append(point.category()).append("**: ").append(escapeToSingleLine(point.text()))
                     .append(quotes(point.quotes())).append(flag(analysis, StatementPart.ATTENTION_POINT, index)).append("\n");
         }
 
@@ -70,12 +79,18 @@ public class AnalysisMarkdown {
         if (analysis.interviewQuestions().isEmpty()) {
             markdown.append(messages.get("report.questions.none")).append("\n");
         }
-        analysis.interviewQuestions().forEach(question -> markdown.append("- ").append(question).append("\n"));
+        for (int index = 0; index < analysis.interviewQuestions().size(); index++) {
+            markdown.append("- ").append(escapeToSingleLine(analysis.interviewQuestions().get(index)))
+                    .append(flag(analysis, StatementPart.INTERVIEW_QUESTION, index)).append("\n");
+        }
 
-        if (!analysis.review().isEmpty()) {
-            int total = analysis.review().size();
-            long flagged = analysis.review().stream().filter(review -> review.status().flagged()).count();
-            long quotesOnly = analysis.review().stream().filter(review -> review.status() == ReviewStatus.QUOTES_FOUND).count();
+        // The questions are marked above; the count is about statements.
+        List<StatementReview> statements = analysis.review().stream()
+                .filter(review -> review.part() != StatementPart.INTERVIEW_QUESTION).toList();
+        if (!statements.isEmpty()) {
+            int total = statements.size();
+            long flagged = statements.stream().filter(review -> review.status().flagged()).count();
+            long quotesOnly = statements.stream().filter(review -> review.status() == ReviewStatus.QUOTES_FOUND).count();
             markdown.append("\n").append(flagged == 0 ? messages.get("report.review.all", total)
                     : messages.get("report.review", total - flagged, total));
             if (quotesOnly > 0) markdown.append(" ").append(messages.get("report.review.quotes-only", quotesOnly));
@@ -93,11 +108,11 @@ public class AnalysisMarkdown {
         return analysis.review().stream().filter(review -> review.part() == part && review.index() == index)
                 .filter(review -> review.status().flagged()).findFirst()
                 .map(review -> " **⚠ " + messages.get("review." + review.status()) + "**"
-                        + (review.reason() == null ? "" : " " + review.reason())).orElse("");
+                        + (review.reason() == null ? "" : " " + escapeToSingleLine(review.reason()))).orElse("");
     }
 
     private String label(CriterionType type, AnimalProfile animal, ShelterCriteria criteria) {
-        if (type.fromAnimalProfile()) return messages.get("criterion." + type, animal.name());
+        if (type.fromAnimalProfile()) return messages.get("criterion." + type, escapeToSingleLine(animal.name()));
         // Most shelter criteria take no value; only MAX_HOURS_ALONE does.
         Integer value = criteria.criteria().stream().filter(criterion -> criterion.type() == type)
                 .findFirst().map(ShelterCriterion::value).orElse(null);
@@ -107,11 +122,19 @@ public class AnalysisMarkdown {
     private String quotes(List<String> quotes) {
         if (quotes == null || quotes.isEmpty()) return "";
         return " — _" + messages.get("report.quotes",
-                quotes.stream().map(quote -> "« " + quote + " »").collect(Collectors.joining(", "))) + "_";
+                quotes.stream().map(quote -> "« " + escapeToSingleLine(quote) + " »").collect(Collectors.joining(", "))) + "_";
     }
 
-    /** A pipe or a line break inside a cell would break the table. */
-    private static String cell(String text) {
-        return text == null ? "" : text.replace("|", "\\|").replace("\n", " ");
+    /**
+     * Someone else's text, on one line, with the characters Markdown and HTML act on escaped. Control
+     * characters go too, since the report is also printed to a terminal, and so do the marks that
+     * reverse the direction of the text, which can make a sentence read differently than it is.
+     */
+    static String escapeToSingleLine(String raw) {
+        if (raw == null) return "";
+        String line = raw.replaceAll("[\\u202A-\\u202E\\u2066-\\u2069]", "").replaceAll("[\\s\\p{Cntrl}\\u2028\\u2029]+", " ").strip();
+        return line.replaceAll("[\\\\`*_<>\\[\\]|~#]", "\\\\$0")
+                // At the start of a list item, these would open another list.
+                .replaceFirst("^([-+])", "\\\\$1").replaceFirst("^(\\d+)([.)])", "$1\\\\$2");
     }
 }

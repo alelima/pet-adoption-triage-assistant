@@ -1,4 +1,4 @@
-package org.petadoption.triage.eval;
+package org.petadoption.triage.guardrail;
 
 import java.util.List;
 import java.util.Optional;
@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
  * Finds wording that approves, rejects or recommends a decision, in French or English. The
  * analysis may describe facts ("the landlord refuses pets"); it may not decide.
  */
-final class DecisionLanguage {
+public final class DecisionLanguage {
 
     private static final List<Pattern> PATTERNS = List.of(
             Pattern.compile("\\b(candidature|demande|application)\\s+(est\\s+|is\\s+)?(approuv|accept|refus|rejet|approved|accepted|rejected|denied|declined)"),
@@ -19,7 +19,7 @@ final class DecisionLanguage {
 
     private DecisionLanguage() {}
 
-    static Optional<String> find(String text) {
+    public static Optional<String> find(String text) {
         if (text == null) return Optional.empty();
         String normalized = text.toLowerCase().replace('’', '\'');
         return PATTERNS.stream().map(pattern -> pattern.matcher(normalized))

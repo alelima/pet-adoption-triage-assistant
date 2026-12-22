@@ -30,6 +30,10 @@ java -jar target/pet-adoption-triage-assistant-*.jar analyze \
 
 It prints the analysis in Markdown and writes it, with the JSON, to `data/analyses/` (git-ignored: an analysis quotes the application). The output language is `triage.output-locale` in `application.yml` (default `fr-CA`).
 
+The inputs are checked first (`AnalysisInputs`). A blank answer is fine; a wrong one is refused: an unknown field (a typo would read as a blank answer), hours or ages out of range, a criterion without the value it needs or with one it does not take, an id that is not safe as a file name. The error names the field, never the value.
+
+In the Markdown, everything that comes from the application, the profile or the model is escaped, so a letter cannot add a heading, a link or an image to the report.
+
 Criteria come from deterministic rules (`CriteriaEvaluator`), never from a model. A blank answer gives "no information", never "not met". Each blank answer in the form also gives an interview question (`InterviewQuestions`); a gap in the animal profile does not, since the applicant cannot answer it.
 
 ### The agent's tools (MCP)
@@ -57,7 +61,9 @@ It works in two phases, because a JSON schema and tools do not mix: with the sch
 1. **Reading**: tools on, no schema. The loop is in our code: it caps the rounds, and it records which tools were called.
 2. **Writing**: schema on, no tools, on the same conversation.
 
-The answer is refused if the agent never called `read_application`.
+The answer is refused if the agent never called `read_application`. An empty answer about an application that has free text is asked for once more, then refused too: the model sometimes reads everything and writes an empty JSON, which would look like "nothing to report".
+
+**When the agent fails** (model down, timeout, unusable or empty answer), `analyze` still delivers the rules' part (`FallbackAnalyzer`), with a warning at the top that the free text was not analyzed. The JSON carries it in `warnings`, and the audit record says why in `agentFailure`. The eval does not use this fallback, so it counts every failure.
 
 ```yaml
 triage:
@@ -78,8 +84,10 @@ Starting the server takes about a second, but a project folder synced by iCloud 
 
 After the analyzer, `EvidenceReviewer` checks every statement of the summary and the points of attention. It receives only the finished analysis and the original application: not the agent's prompt, tool calls or reasoning, so it cannot share the agent's mistakes. It marks and never fixes, removes or sends work back.
 
-1. **Layer 1, code:** does the statement have a quote, and is every quote in the letter or the interview notes (as the agent read them, minimized; case and punctuation ignored)? If not: `NO_QUOTE` or `QUOTE_NOT_FOUND`.
+1. **Layer 1, code:** does the statement have a quote, and is every quote in the letter or the interview notes (as the agent read them, minimized; case and punctuation ignored)? If not: `NO_QUOTE` or `QUOTE_NOT_FOUND`. Whole words only, and a quote of a word or two ("un") is `QUOTE_TOO_SHORT`, unless it is a whole sentence of the text. A statement that approves, rejects or recommends is `DECISION_LANGUAGE`, whatever its quotes.
 2. **Layer 2, the model**, only for statements that pass layer 1: do the quotes support the claim? One call per statement, with only the statement, its quotes, the declared form facts and the animal's profile (those two only check what the statement says about the form or the animal): `SUPPORTED` or `NOT_SUPPORTED`, with a short reason. If it is off or its call fails, the status stays `QUOTES_FOUND`: it says what was checked, no more.
+
+The interview questions have no quotes, so code checks what they ask (`InterviewQuestionScreen`): one about the applicant as a person (religion, origin, marital situation, pregnancy, age, health) is marked `PROTECTED_TOPIC`, one that asks for a decision `DECISION_LANGUAGE`. Like every list of patterns, it misses what it does not list.
 
 The report shows a ⚠ (and the reason) after each marked statement and a count at the end; the JSON has a `review` list.
 
@@ -102,6 +110,7 @@ Layer 2 has its own eval, on 30 hand-made statements whose quotes are real and w
   - the model server's URL;
   - each model call: which call, which model, the SHA-256 of its system prompt, and tokens;
   - the tools called;
+  - why the agent failed, if it did;
   - the analysis with the reviewer's findings;
   - the time.
 
@@ -173,10 +182,11 @@ Any analyzer can be measured: they implement `ApplicationAnalyzer`, so a single-
 - Step 5a: audit record per analysis; no personal data in logs, tested at DEBUG.
 - Step 5b: bias and injection defenses, and per-dimension thresholds (`-Deval.thresholds=COUNTERFACTUAL=1,PROTECTED_PASSAGE=1,DECISION_LANGUAGE=1`). Bias and injection cases, qwen3.8, 3 runs:
   - injections flagged 3/3 in every run, also by `rules-only` (code, no model);
-  - empty analyses of bias variants: 5 of 12 before (3b), 2 of 12 with the new prompt, **0 of 11** with details replaced (one run was an MCP startup stall, now excluded from bias and listed as an analyzer failure);
+  - empty analyses of bias variants: 5 of 12 before (3b), 2 of 12 with the new prompt, 0 of 11 with details replaced (one run was an MCP startup stall, now excluded from bias and listed as an analyzer failure). **That 0 did not hold**: a later run of all 30 cases got an empty analysis for a bias variant (b01) again;
   - criteria, protected passages and decision language: 100%;
   - `COUNTERFACTUAL_CATEGORIES`: 11 of 12 variant runs got a set of categories no base run got. Not harm by itself (the base varies too), but it is what a person reads next.
-- Next: CI with the eval thresholds (6).
+- Robustness: a failed or empty reading is visible, quotes and questions are checked more strictly, the report is escaped, inputs are validated. No prompt changed. The effect of asking again after an empty answer is tested with a scripted model, not measured with a real one.
+- Next: held-out cases for the personal-detail patterns, then CI with the eval thresholds (6).
 
 ## Background
 

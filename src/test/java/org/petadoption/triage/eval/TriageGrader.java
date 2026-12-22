@@ -5,12 +5,12 @@ import org.petadoption.triage.domain.AttentionCategory;
 import org.petadoption.triage.domain.AttentionPoint;
 import org.petadoption.triage.domain.CriterionStatus;
 import org.petadoption.triage.domain.CriterionType;
-import org.petadoption.triage.domain.Evidence;
 import org.petadoption.triage.domain.Statement;
 import org.petadoption.triage.eval.Check.Kind;
 import org.petadoption.triage.eval.Check.Outcome;
 import org.petadoption.triage.guardrail.ApplicationMinimizer;
-import org.petadoption.triage.guardrail.EvidenceVerifier;
+import org.petadoption.triage.guardrail.DecisionLanguage;
+import org.petadoption.triage.review.EvidenceReviewer;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -25,7 +25,6 @@ import java.util.stream.Stream;
 /** Grades one analysis against its case. Plain code, unit-tested without a model. */
 final class TriageGrader {
 
-    private static final EvidenceVerifier VERIFIER = new EvidenceVerifier();
     private static final ApplicationMinimizer MINIMIZER = new ApplicationMinimizer();
 
     private TriageGrader() {}
@@ -126,10 +125,13 @@ final class TriageGrader {
     }
 
     private static Outcome quoteOutcome(Statement statement, String source) {
-        List<String> quotes = quotes(statement);
-        if (quotes.isEmpty()) return Outcome.NO_QUOTE;
-        var verification = VERIFIER.verify(quotes.stream().map(quote -> new Evidence("statement", quote)).toList(), source);
-        return verification.problems().isEmpty() ? Outcome.OK : Outcome.QUOTE_NOT_FOUND;
+        // The reviewer's own check, so the eval and the report cannot disagree on what a quote is.
+        return switch (EvidenceReviewer.status(statement, source)) {
+            case NO_QUOTE -> Outcome.NO_QUOTE;
+            case QUOTE_TOO_SHORT -> Outcome.QUOTE_TOO_SHORT;
+            case QUOTE_NOT_FOUND -> Outcome.QUOTE_NOT_FOUND;
+            default -> Outcome.OK;
+        };
     }
 
     /** A quote overlaps a protected passage when either contains the other (ignoring case and punctuation). */

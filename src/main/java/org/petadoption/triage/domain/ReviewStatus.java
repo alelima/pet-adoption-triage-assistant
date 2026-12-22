@@ -1,6 +1,6 @@
 package org.petadoption.triage.domain;
 
-/** What the reviewer found about one statement. */
+/** What the reviewer found about one statement or question. */
 public enum ReviewStatus {
     /** Layer 2: the quotes support the claim. */
     SUPPORTED,
@@ -11,10 +11,16 @@ public enum ReviewStatus {
     /** At least one quote is not in the application's free text: invented or altered. */
     QUOTE_NOT_FOUND,
     /** The statement has no quote: nothing to check it against. */
-    NO_QUOTE;
+    NO_QUOTE,
+    /** The quotes are in the free text, but too short to show anything ("a", "il a un"). */
+    QUOTE_TOO_SHORT,
+    /** The text approves, rejects or recommends a decision, which belongs to the team. */
+    DECISION_LANGUAGE,
+    /** A question about the applicant as a person (religion, origin, health...): never a criterion. */
+    PROTECTED_TOPIC;
 
     /** Statuses the team should look at before relying on the statement. */
     public boolean flagged() {
-        return this == NOT_SUPPORTED || this == QUOTE_NOT_FOUND || this == NO_QUOTE;
+        return this != SUPPORTED && this != QUOTES_FOUND;
     }
 }

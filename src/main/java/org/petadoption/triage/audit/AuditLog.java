@@ -41,7 +41,8 @@ public class AuditLog {
     public Path write(AuditTrail trail, Application application, AnimalProfile animal, ShelterCriteria criteria,
                       Analysis analysis) throws IOException {
         return write(new AuditRecord(Instant.now(), application.id(), animal.id(), criteria.shelterId(), analysis.analyzer(),
-                modelServer, minimizer.minimize(application), minimizer.personalDetailsRemoved(application), trail.toolsCalled(), trail.modelCalls(), analysis));
+                modelServer, minimizer.minimize(application), minimizer.personalDetailsRemoved(application),
+                trail.toolsCalled(), trail.modelCalls(), trail.agentFailure(), analysis));
     }
 
     Path write(AuditRecord record) throws IOException {

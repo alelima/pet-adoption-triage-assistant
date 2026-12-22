@@ -3,8 +3,15 @@ package org.petadoption.triage.cli;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.petadoption.triage.analysis.AnalysisMarkdown;
+import org.petadoption.triage.analysis.ApplicationAnalyzer;
+import org.petadoption.triage.analysis.FallbackAnalyzer;
 import org.petadoption.triage.analysis.RulesOnlyAnalyzer;
+import org.petadoption.triage.agent.TriageAgent;
 import org.petadoption.triage.domain.Analysis;
+import org.petadoption.triage.domain.AnalysisWarning;
+import org.petadoption.triage.domain.AnimalProfile;
+import org.petadoption.triage.domain.Application;
+import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.domain.CriterionStatus;
 import org.petadoption.triage.i18n.Messages;
 import org.petadoption.triage.rules.CriteriaEvaluator;
@@ -53,6 +60,40 @@ class TriageCommandTest {
                 .doesNotContain("Claire Tremblay", "claire@example.org", "555-0142");
     }
 
+    /** The agent is down: the team gets the rules' part, told that nobody read the text, and the audit says why. */
+    @Test
+    void whenTheAgentFailsTheReportHasTheRulesAndAWarning(@TempDir Path out, @TempDir Path audit) throws Exception {
+        var rulesOnly = new RulesOnlyAnalyzer(new CriteriaEvaluator(messages), new InterviewQuestions(messages),
+                new InstructionSignals(messages));
+        ApplicationAnalyzer failing = new ApplicationAnalyzer() {
+            @Override
+            public String name() {
+                return "agent";
+            }
+
+            @Override
+            public Analysis analyze(Application application, AnimalProfile animal, ShelterCriteria criteria) {
+                throw new TriageAgent.AgentFailure("The agent failed: TimeoutException");
+            }
+        };
+        new TriageCommand(new FallbackAnalyzer(failing, rulesOnly), new EvidenceReviewer(),
+                new AuditLog(audit, "http://localhost:11434/v1", json), new AnalysisMarkdown(messages), null, json)
+                .run("analyze", "--application", "examples/application-claire.json", "--animal", "examples/animal-minou.json",
+                        "--criteria", "examples/criteria-refuge-a.json", "--out", out.toString());
+
+        Analysis analysis = json.readValue(out.resolve("n01-claire-minou.json").toFile(), Analysis.class);
+        assertThat(analysis.warnings()).containsExactly(AnalysisWarning.FREE_TEXT_NOT_ANALYZED);
+        assertThat(analysis.analyzer()).isEqualTo("rules-only");
+        assertThat(analysis.criteria()).hasSize(9);
+        assertThat(Files.readString(out.resolve("n01-claire-minou.md")))
+                .contains("> **⚠ La lettre et les notes n'ont pas pu être analysées", "Le texte libre n'a pas été analysé")
+                .doesNotContain("Aucun point d'attention");
+        try (var records = Files.list(audit)) {
+            assertThat(json.readTree(records.findFirst().orElseThrow().toFile()).get("agentFailure").asString())
+                    .isEqualTo("The agent failed: TimeoutException");
+        }
+    }
+
     @Test
     void anApplicationForAnotherAnimalIsRefused(@TempDir Path out) {
         assertThatThrownBy(() -> command.run("analyze", "--application", "examples/application-claire.json",
@@ -68,6 +109,8 @@ class TriageCommandTest {
         assertThatThrownBy(() -> command.run("analyze", "--approve", "yes"))
                 .hasMessageContaining("Unexpected argument: --approve");
         assertThatThrownBy(() -> command.run("decide")).hasMessageContaining("Unknown command: decide");
+        assertThatThrownBy(() -> command.run("prepare-animal", "--sheet", "minou le chat.txt"))
+                .hasMessageContaining("The sheet's file name");
         assertThatThrownBy(() -> command.run("prepare-animal")).hasMessageContaining("Missing --sheet");
         assertThatThrownBy(() -> command.run("prepare-animal", "--application", "x.json"))
                 .hasMessageContaining("Unexpected argument: --application");
