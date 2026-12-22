@@ -7,6 +7,7 @@ import org.petadoption.triage.guardrail.InstructionSignals;
 import org.petadoption.triage.analysis.AgentAnalyzer;
 import org.petadoption.triage.analysis.AnalysisMarkdown;
 import org.petadoption.triage.analysis.ApplicationAnalyzer;
+import org.petadoption.triage.analysis.FallbackAnalyzer;
 import org.petadoption.triage.analysis.RulesOnlyAnalyzer;
 import org.petadoption.triage.i18n.Messages;
 import org.petadoption.triage.preparation.AnimalExtractor;
@@ -85,12 +86,12 @@ public class TriageConfiguration {
         return new AgentAnalyzer(criteriaEvaluator, interviewQuestions, triageAgent, instructionSignals);
     }
 
-    /** The analyzer the analyze command uses: triage.analyzer (agent or rules-only). */
+    /** The analyzer the analyze command uses: triage.analyzer (agent, with the rules as fallback, or rules-only). */
     @Bean
     @Primary
     ApplicationAnalyzer applicationAnalyzer(RulesOnlyAnalyzer rulesOnly, AgentAnalyzer agent,
                                             @Value("${triage.analyzer}") String name) {
-        List<ApplicationAnalyzer> analyzers = List.of(agent, rulesOnly);
+        List<ApplicationAnalyzer> analyzers = List.of(new FallbackAnalyzer(agent, rulesOnly), rulesOnly);
         return analyzers.stream().filter(analyzer -> analyzer.name().equals(name)).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("triage.analyzer=%s; available: %s".formatted(name,
                         analyzers.stream().map(ApplicationAnalyzer::name).toList())));

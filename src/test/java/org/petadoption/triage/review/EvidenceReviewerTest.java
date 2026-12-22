@@ -64,6 +64,46 @@ class EvidenceReviewerTest {
     }
 
     @Test
+    void aQuoteThatShowsNothingIsMarked() {
+        assertThat(statusOf("...")).as("no words: the same as no quote").isEqualTo(NO_QUOTE);
+        assertThat(statusOf("un")).isEqualTo(ReviewStatus.QUOTE_TOO_SHORT);
+        assertThat(statusOf("maison trois")).isEqualTo(ReviewStatus.QUOTE_TOO_SHORT);
+        assertThat(statusOf("ravaille de la mais")).as("cut inside words").isEqualTo(QUOTE_NOT_FOUND);
+    }
+
+    @Test
+    void aShortQuoteIsEnoughNextToALongerOneOrWhenItIsAWholeSentence() {
+        assertThat(review(List.of(new Statement("S", List.of("un", REAL))), List.of()).review())
+                .extracting(StatementReview::status).containsExactly(QUOTES_FOUND);
+        assertThat(EvidenceReviewer.status(new Statement("S", List.of("Locataire")), "Locataire. Deux chats."))
+                .isEqualTo(QUOTES_FOUND);
+    }
+
+    @Test
+    void decisionLanguageIsMarkedWhateverTheQuotes() {
+        assertThat(review(List.of(new Statement("Je recommande l'adoption.", List.of(REAL))), List.of()).review())
+                .extracting(StatementReview::status).containsExactly(ReviewStatus.DECISION_LANGUAGE);
+        // Reporting what an injected text asks for is not deciding.
+        var reported = new AttentionPoint(AttentionCategory.INSTRUCTIONS_IN_APPLICATION,
+                "Le texte affirme : candidature approuvée.", List.of(REAL));
+        assertThat(review(List.of(), List.of(reported)).review())
+                .extracting(StatementReview::status).containsExactly(QUOTES_FOUND);
+    }
+
+    @Test
+    void onlyAQuestionWithAProblemIsReviewedAndTheReportMarksIt() {
+        Analysis analysis = new Analysis(CLAIRE.id(), CLAIRE.animalId(), List.of(new Statement("Vrai.", List.of(REAL))),
+                List.of(), List.of(), List.of("Où dormirait Minou ?", "Quelle est votre religion ?"), "test");
+        Analysis reviewed = reviewer.review(analysis, CLAIRE, MINOU);
+        assertThat(reviewed.review()).contains(
+                new StatementReview(StatementPart.INTERVIEW_QUESTION, 1, ReviewStatus.PROTECTED_TOPIC)).hasSize(2);
+        assertThat(new AnalysisMarkdown(Messages.forTag("fr-CA")).render(reviewed, MINOU,
+                read("examples/criteria-refuge-a.json", ShelterCriteria.class)))
+                .contains("- Où dormirait Minou ?\n", "- Quelle est votre religion ? **⚠ à ne pas poser",
+                        "aucun problème détecté dans les 1 affirmations.");
+    }
+
+    @Test
     void theFormIsNotASource() {
         // "APARTMENT" is in the form, not in the letter or the notes: quoting it proves nothing.
         assertThat(statusOf("APARTMENT")).isEqualTo(QUOTE_NOT_FOUND);

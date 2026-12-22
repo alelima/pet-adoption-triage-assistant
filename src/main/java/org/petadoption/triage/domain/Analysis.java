@@ -8,6 +8,7 @@ import java.util.stream.Stream;
  * approves or rejects an application. A person does.
  *
  * @param review   the independent reviewer's finding on each statement; empty until it ran
+ * @param warnings what the team must know about the analysis as a whole; empty when nothing went wrong
  * @param analyzer which {@code ApplicationAnalyzer} produced it (to compare variants)
  */
 public record Analysis(
@@ -18,6 +19,7 @@ public record Analysis(
         List<AttentionPoint> attentionPoints,
         List<String> interviewQuestions,
         List<StatementReview> review,
+        List<AnalysisWarning> warnings,
         String analyzer) {
 
     /** A model can leave a list out; an absent list means "none", so it is stored as empty. */
@@ -27,17 +29,23 @@ public record Analysis(
         attentionPoints = attentionPoints == null ? List.of() : attentionPoints;
         interviewQuestions = interviewQuestions == null ? List.of() : interviewQuestions;
         review = review == null ? List.of() : review;
+        warnings = warnings == null ? List.of() : warnings;
     }
 
     /** An analysis before review: analyzers produce these. */
     public Analysis(String applicationId, String animalId, List<Statement> summary, List<CriterionResult> criteria,
                     List<AttentionPoint> attentionPoints, List<String> interviewQuestions, String analyzer) {
-        this(applicationId, animalId, summary, criteria, attentionPoints, interviewQuestions, List.of(), analyzer);
+        this(applicationId, animalId, summary, criteria, attentionPoints, interviewQuestions, List.of(), List.of(), analyzer);
     }
 
     public Analysis withReview(List<StatementReview> statementReviews) {
         return new Analysis(applicationId, animalId, summary, criteria, attentionPoints, interviewQuestions,
-                statementReviews, analyzer);
+                statementReviews, warnings, analyzer);
+    }
+
+    public Analysis withWarning(AnalysisWarning warning) {
+        return new Analysis(applicationId, animalId, summary, criteria, attentionPoints, interviewQuestions, review,
+                Stream.concat(warnings.stream(), Stream.of(warning)).toList(), analyzer);
     }
 
     /** Every claim that must be backed by a quote: the summary and the points of attention. */

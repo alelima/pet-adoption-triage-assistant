@@ -6,6 +6,7 @@ import org.petadoption.triage.analysis.ApplicationAnalyzer;
 import org.petadoption.triage.domain.AnimalProfile;
 import org.petadoption.triage.domain.Analysis;
 import org.petadoption.triage.domain.Application;
+import org.petadoption.triage.domain.Identifiers;
 import org.petadoption.triage.domain.ShelterCriteria;
 import org.petadoption.triage.preparation.AnimalExtractor;
 import org.petadoption.triage.audit.AuditLog;
@@ -113,6 +114,7 @@ public class TriageCommand implements CommandLineRunner {
         Path sheet = Path.of(sheetPath);
         // The id comes from the file name, never from the model.
         String id = sheet.getFileName().toString().replaceFirst("\\.txt$", "");
+        Identifiers.require("The sheet's file name (it becomes the animal's id)", id);
 
         AnimalProfile profile = extractor.extract(id, Files.readString(sheet));
 

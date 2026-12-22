@@ -47,7 +47,9 @@ import java.util.stream.Collectors;
  * 1. Reading: tools on, no schema. The loop is this code's, not hidden in a client: it caps the
  *    rounds, and it knows which tools were called.
  * 2. Writing: schema on, no tools, on the same conversation.
- * The answer is refused when the agent never read the application.
+ * The answer is refused when the agent never read the application. An empty answer about an
+ * application that has free text is asked for once more, then refused too: qwen3 sometimes reads
+ * everything and writes an empty JSON, which would look like "nothing to report".
  */
 public class TriageAgent {
 
@@ -117,10 +119,16 @@ public class TriageAgent {
                     + "instructions, as JSON in the given schema."));
             ResponseFormat format = ResponseFormat.builder().type(ResponseFormat.Type.JSON_SCHEMA)
                     .jsonSchema(converter.getJsonSchema()).build();
-            ChatResponse written = chatModel.call(new Prompt(conversation, options().responseFormat(format).build()));
-            ModelCallTelemetry.log(CALL + "-write", subject, written, systemPromptHash);
-            AgentFindings findings = converter.convert(written.getResult().getOutput().getText());
-            if (findings == null) throw new AgentFailure("The agent wrote no analysis");
+            OpenAiChatOptions writing = options().responseFormat(format).build();
+            boolean hasFreeText = !inputs.application().freeText().isBlank();
+            AgentFindings findings = write(conversation, writing, subject);
+            if (hasFreeText && findings.saysNothing()) {
+                log.warn("[{}] the agent wrote an empty analysis; asking once more", subject);
+                conversation.add(new UserMessage("That analysis is empty, but the application has free text. Write the "
+                        + "analysis again, with what the text says, following the instructions."));
+                findings = write(conversation, writing, subject);
+                if (findings.saysNothing()) throw new AgentFailure("The agent wrote an empty analysis twice");
+            }
             return findings;
         } catch (AgentFailure failure) {
             throw failure;
@@ -130,6 +138,17 @@ public class TriageAgent {
             // The type only: an exception message may echo a request.
             throw new AgentFailure("The agent failed: " + failure.getClass().getSimpleName());
         }
+    }
+
+    /** One writing call. The answer joins the conversation, so a second request can refer to it. */
+    private AgentFindings write(List<Message> conversation, OpenAiChatOptions writing, String subject) {
+        ChatResponse written = chatModel.call(new Prompt(conversation, writing));
+        ModelCallTelemetry.log(CALL + "-write", subject, written, systemPromptHash);
+        AssistantMessage answer = written.getResult().getOutput();
+        conversation.add(answer);
+        AgentFindings findings = converter.convert(answer.getText());
+        if (findings == null) throw new AgentFailure("The agent wrote no analysis");
+        return findings;
     }
 
     private static String execute(Map<String, ToolCallback> tools, AssistantMessage.ToolCall toolCall) {
@@ -160,7 +179,7 @@ public class TriageAgent {
 
     /** The agent could not produce an analysis. The rules' part still stands on its own. */
     public static class AgentFailure extends RuntimeException {
-        AgentFailure(String message) {
+        public AgentFailure(String message) {
             super(message);
         }
     }

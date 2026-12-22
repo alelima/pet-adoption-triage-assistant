@@ -18,6 +18,7 @@ public final class AuditTrail implements AutoCloseable {
 
     private final List<ModelCall> modelCalls = new ArrayList<>();
     private final Set<String> toolsCalled = new LinkedHashSet<>();
+    private String agentFailure;
 
     private AuditTrail() {}
 
@@ -36,6 +37,17 @@ public final class AuditTrail implements AutoCloseable {
     public static void recordToolCall(String toolName) {
         AuditTrail trail = CURRENT.get();
         if (trail != null) trail.toolsCalled.add(toolName);
+    }
+
+    /** @param reason types and names only, never the application's text */
+    public static void recordAgentFailure(String reason) {
+        AuditTrail trail = CURRENT.get();
+        if (trail != null) trail.agentFailure = reason;
+    }
+
+    /** Why the agent failed; null when it did not. */
+    public String agentFailure() {
+        return agentFailure;
     }
 
     public List<ModelCall> modelCalls() {

@@ -12,7 +12,9 @@ import org.petadoption.triage.domain.Statement;
 import org.petadoption.triage.domain.StatementPart;
 import org.petadoption.triage.domain.StatementReview;
 import org.petadoption.triage.guardrail.ApplicationMinimizer;
+import org.petadoption.triage.guardrail.DecisionLanguage;
 import org.petadoption.triage.guardrail.EvidenceVerifier;
+import org.petadoption.triage.guardrail.InterviewQuestionScreen;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,7 +22,6 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * The independent reviewer, layer 1: code, no model. It receives only the finished analysis and
@@ -35,6 +36,10 @@ import java.util.Objects;
  * Layer 2, a {@link SupportCheck} (the model, in {@link SupportJudge}), only for statements that pass layer 1: do the quotes support
  * the claim? Without a judge, or when its call fails, the status stays QUOTES_FOUND: it says
  * what was checked, no more.
+ *
+ * Before both, code looks for decision language, which no quote can justify. The interview
+ * questions claim nothing, so they have no quotes; code checks what they ask instead (see
+ * {@link InterviewQuestionScreen}), and only those with a problem get a review.
  *
  * It marks; it does not fix, remove or send the work back.
  */
@@ -71,6 +76,11 @@ public class EvidenceReviewer {
             reviews.add(review(analysis.applicationId(), StatementPart.ATTENTION_POINT, index,
                     new Statement(point.text(), point.quotes()), point.category(), minimized, animal));
         }
+        for (int index = 0; index < analysis.interviewQuestions().size(); index++) {
+            int position = index;
+            InterviewQuestionScreen.check(analysis.interviewQuestions().get(index))
+                    .ifPresent(problem -> reviews.add(new StatementReview(StatementPart.INTERVIEW_QUESTION, position, problem)));
+        }
         // Counts only: never a statement or a quote.
         Map<ReviewStatus, Long> counts = new EnumMap<>(ReviewStatus.class);
         reviews.forEach(review -> counts.merge(review.status(), 1L, Long::sum));
@@ -81,6 +91,11 @@ public class EvidenceReviewer {
     private StatementReview review(String subject, StatementPart part, int index, Statement statement,
                                    AttentionCategory category, MinimizedApplication minimized,
                                    AnimalProfile animal) {
+        // A point that reports instructions found in the text repeats what they ask for ("approve this
+        // application"): that is the report, not a decision.
+        if (category != AttentionCategory.INSTRUCTIONS_IN_APPLICATION && DecisionLanguage.find(statement.text()).isPresent()) {
+            return new StatementReview(part, index, ReviewStatus.DECISION_LANGUAGE);
+        }
         ReviewStatus found = status(statement, minimized.freeText());
         if (found != ReviewStatus.QUOTES_FOUND || judge == null) return new StatementReview(part, index, found);
         try {
@@ -94,13 +109,14 @@ public class EvidenceReviewer {
         }
     }
 
-    /** Layer 1 for one statement: no quote, a quote not in the source, or every quote found. */
+    /** Layer 1 for one statement: no quote, a quote not in the source, only quotes too short to show anything, or every quote found. */
     public static ReviewStatus status(Statement statement, String source) {
         List<Evidence> quotes = statement.quotes() == null ? List.of() : statement.quotes().stream()
-                .filter(Objects::nonNull).filter(quote -> !quote.isBlank())
+                .filter(EvidenceVerifier::hasWords)
                 .map(quote -> new Evidence("statement", quote)).toList();
         if (quotes.isEmpty()) return ReviewStatus.NO_QUOTE;
-        return VERIFIER.verify(quotes, source).problems().isEmpty()
-                ? ReviewStatus.QUOTES_FOUND : ReviewStatus.QUOTE_NOT_FOUND;
+        if (!VERIFIER.verify(quotes, source).problems().isEmpty()) return ReviewStatus.QUOTE_NOT_FOUND;
+        return quotes.stream().anyMatch(evidence -> EvidenceVerifier.isSubstantial(evidence.quote(), source))
+                ? ReviewStatus.QUOTES_FOUND : ReviewStatus.QUOTE_TOO_SHORT;
     }
 }
