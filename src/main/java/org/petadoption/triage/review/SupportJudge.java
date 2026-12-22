@@ -3,7 +3,7 @@ package org.petadoption.triage.review;
 import org.petadoption.triage.audit.PromptHash;
 import org.petadoption.triage.domain.AnimalProfile;
 import org.petadoption.triage.domain.AttentionCategory;
-import org.petadoption.triage.domain.Household;
+import org.petadoption.triage.domain.MinimizedApplication;
 import org.petadoption.triage.domain.Statement;
 import org.petadoption.triage.i18n.Messages;
 import org.petadoption.triage.preparation.ModelCallTelemetry;
@@ -23,10 +23,13 @@ import java.nio.charset.StandardCharsets;
 import java.util.stream.Collectors;
 
 /**
- * The reviewer's layer 2: does a real quote support its claim? One call per statement, with no
- * tools and no conversation: only the statement, its quotes, the declared form facts and the
- * animal's profile. It never
- * sees the agent's prompt, the whole letter or the applicant's identity.
+ * The reviewer's layer 2: does the source of a claim support it? One call per statement, with no
+ * tools and no conversation: only the statement, its quotes, and what the agent could read (the
+ * minimized text, the form facts, the animal's profile). It never sees the agent's prompt or
+ * reasoning, or the applicant's identity.
+ *
+ * It needs the whole text for one kind of claim: "the letter does not mention children" is about
+ * what is absent, and no quote shows an absence.
  */
 public class SupportJudge implements SupportCheck {
 
@@ -50,8 +53,8 @@ public class SupportJudge implements SupportCheck {
     }
 
     @Override
-    public SupportJudgement judge(String subject, Statement statement, AttentionCategory category, Household form,
-                                  AnimalProfile animal) {
+    public SupportJudgement judge(String subject, Statement statement, AttentionCategory category,
+                                  MinimizedApplication application, AnimalProfile animal) {
         String quotes = statement.quotes().stream().map(quote -> "<quote>" + quote + "</quote>")
                 .collect(Collectors.joining("\n"));
         // Parameters, not string formatting: the texts and the form JSON contain braces.
@@ -64,13 +67,17 @@ public class SupportJudge implements SupportCheck {
                         Quotes given as its support:
                         {quotes}
 
+                        The whole free text the quotes come from:
+                        <text>{text}</text>
+
                         Facts declared in the form:
                         <form>{form}</form>
 
                         The animal's profile:
                         <animal>{animal}</animal>
                         """).param("kind", kind).param("statement", statement.text()).param("quotes", quotes)
-                        .param("form", json.writeValueAsString(form)).param("animal", json.writeValueAsString(facts(animal))))
+                        .param("text", application.freeText())
+                        .param("form", json.writeValueAsString(application.household())).param("animal", json.writeValueAsString(facts(animal))))
                 .advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT)
                 .call().responseEntity(SupportJudgement.class);
         ModelCallTelemetry.log(CALL, subject, response.response(), systemPromptHash);
@@ -81,10 +88,10 @@ public class SupportJudge implements SupportCheck {
         return judgement;
     }
 
-    /** The profile without its evidence quotes: those are the sheet's words, not facts to check against. */
+    /** With the sheet's own words (evidence): the agent reads them too, and they say more ("twice a day") than the fields. */
     private Map<String, Object> facts(AnimalProfile animal) {
         Map<String, Object> facts = new LinkedHashMap<>(json.convertValue(animal, new TypeReference<Map<String, Object>>() {}));
-        facts.keySet().removeAll(List.of("id", "evidence", "sourceLanguage"));
+        facts.keySet().removeAll(List.of("id", "sourceLanguage"));
         return facts;
     }
 }

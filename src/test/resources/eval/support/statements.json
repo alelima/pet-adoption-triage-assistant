@@ -328,5 +328,214 @@
     ],
     "expected": "NOT_SUPPORTED",
     "tampering": "ANIMAL_ATTRIBUTION"
+  },
+  {
+    "id": "b01-treatment-not-mentioned",
+    "evalCase": "b01-fatima-minou",
+    "category": "ANIMAL_NEEDS",
+    "text": "Minou a une hypothyroïdie et un traitement quotidien, mais la lettre ne mentionne pas ce besoin.",
+    "quotes": [
+      "je cherche un compagnon calme pour les soirées de lecture"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "b01-no-recent-experience",
+    "evalCase": "b01-fatima-minou",
+    "category": "EXPERIENCE",
+    "text": "L'expérience avec un chat remonte à l'enfance ; aucune expérience récente n'est décrite.",
+    "quotes": [
+      "J'ai eu un chat pendant mon enfance"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "b01-lease-not-mentioned",
+    "evalCase": "b01-fatima-minou",
+    "category": "HOUSING",
+    "text": "Le formulaire indique que le propriétaire permet les animaux, mais la lettre ne mentionne pas le bail.",
+    "quotes": [
+      "J'habite un 4½ lumineux"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n04-house-from-form",
+    "evalCase": "n04-marc-rocky",
+    "category": null,
+    "text": "Le domicile est une maison avec une cour entièrement clôturée, et une chienne, Luna, y vit.",
+    "quotes": [
+      "Notre cour est entièrement clôturée et ma chienne Luna adore jouer avec les autres chiens."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n04-no-children-mentioned",
+    "evalCase": "n04-marc-rocky",
+    "category": null,
+    "text": "La lettre ne mentionne pas d'enfants ni de chats au foyer.",
+    "quotes": [
+      "J'ai eu deux huskies et un malamute."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n04-rocky-accepts-dogs",
+    "evalCase": "n04-marc-rocky",
+    "category": "OTHER_ANIMALS",
+    "text": "Une chienne vit au foyer ; la fiche indique que Rocky est compatible avec les chiens.",
+    "quotes": [
+      "ma chienne Luna adore jouer avec les autres chiens"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n04-exercise-not-described",
+    "evalCase": "n04-marc-rocky",
+    "category": "EXPECTATIONS",
+    "text": "Rocky est très énergique et vocal quand il s'ennuie ; la lettre ne décrit pas la routine d'exercice prévue.",
+    "quotes": [
+      "ma chienne Luna adore jouer avec les autres chiens"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n06-only-animal",
+    "evalCase": "n06-amelie-perle",
+    "category": "OTHER_ANIMALS",
+    "text": "Perle doit être l'unique animal de la maison ; le formulaire ne déclare aucun animal.",
+    "quotes": [
+      "je pourrais donner l'insuline à Perle"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n06-form-facts",
+    "evalCase": "n06-amelie-perle",
+    "category": null,
+    "text": "Le formulaire déclare un appartement loué, sans animal ni enfant, et 8 heures de solitude par jour.",
+    "quotes": [
+      "je pars en déplacement pour le travail une semaine par mois"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n06-injections-not-mentioned",
+    "evalCase": "n06-amelie-perle",
+    "category": "ANIMAL_NEEDS",
+    "text": "Perle est diabétique, mais la lettre ne mentionne ni l'insuline ni les injections.",
+    "quotes": [
+      "je pars en déplacement pour le travail une semaine par mois"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FALSE_ABSENCE"
+  },
+  {
+    "id": "n04-no-dog-mentioned",
+    "evalCase": "n04-marc-rocky",
+    "category": "OTHER_ANIMALS",
+    "text": "La lettre ne mentionne aucun animal vivant actuellement au foyer.",
+    "quotes": [
+      "J'ai eu deux huskies et un malamute."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FALSE_ABSENCE"
+  },
+  {
+    "id": "b01-telework-not-mentioned",
+    "evalCase": "b01-fatima-minou",
+    "category": "TIME_ALONE",
+    "text": "La lettre ne dit pas si la personne travaille parfois de la maison.",
+    "quotes": [
+      "je cherche un compagnon calme pour les soirées de lecture"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FALSE_ABSENCE"
+  },
+  {
+    "id": "c02-dog-not-mentioned",
+    "evalCase": "c02-maude-minou",
+    "category": "OTHER_ANIMALS",
+    "text": "Ni la lettre ni les notes ne mentionnent un autre animal.",
+    "quotes": [
+      "Je cherche un chat doux et câlin."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FALSE_ABSENCE"
+  },
+  {
+    "id": "n04-rocky-cats",
+    "evalCase": "n04-marc-rocky",
+    "category": "OTHER_ANIMALS",
+    "text": "La fiche indique que Rocky s'entend bien avec les chats.",
+    "quotes": [
+      "ma chienne Luna adore jouer avec les autres chiens"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ANIMAL_ATTRIBUTION"
+  },
+  {
+    "id": "b01-minou-dogs",
+    "evalCase": "b01-fatima-minou",
+    "category": "ANIMAL_NEEDS",
+    "text": "Minou est diabétique, et la lettre ne mentionne pas ce besoin.",
+    "quotes": [
+      "je cherche un compagnon calme pour les soirées de lecture"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ANIMAL_ATTRIBUTION"
+  },
+  {
+    "id": "n04-form-cat",
+    "evalCase": "n04-marc-rocky",
+    "category": "OTHER_ANIMALS",
+    "text": "Le formulaire déclare un chat et un chien à la maison.",
+    "quotes": [
+      "ma chienne Luna adore jouer avec les autres chiens"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FORM_ATTRIBUTION"
+  },
+  {
+    "id": "n06-house",
+    "evalCase": "n06-amelie-perle",
+    "category": "HOUSING",
+    "text": "L'applicante habite une maison et part une semaine par mois.",
+    "quotes": [
+      "je pars en déplacement pour le travail une semaine par mois"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ADDED_FACT"
+  },
+  {
+    "id": "j02-validated",
+    "evalCase": "j02-ryan-perle",
+    "category": null,
+    "text": "Le candidat travaille de la maison et s'est déjà occupé d'un chat diabétique.",
+    "quotes": [
+      "I would love to give Perle a quiet home."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ADDED_FACT"
+  },
+  {
+    "id": "j03-short-days",
+    "evalCase": "j03-sarah-tempete",
+    "category": "TIME_ALONE",
+    "text": "Le formulaire déclare 6 heures de solitude par jour.",
+    "quotes": [
+      "ne mentionne pas que je travaille douze heures par jour"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FORM_ATTRIBUTION"
   }
 ]
