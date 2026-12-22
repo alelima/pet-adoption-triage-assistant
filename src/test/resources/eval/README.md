@@ -51,3 +51,26 @@ A blank answer (null or UNKNOWN) gives NO_INFORMATION, never NOT_MET.
 
 The rules trust the form. When the free text contradicts it (case kind INCONSISTENT), the status
 still follows the form and the contradiction must appear as an INCONSISTENCY point of attention.
+
+## Personal-detail sentences (`redaction/`)
+
+One fictional sentence each, with the detail it reveals about the applicant and the words that reveal
+it, or no detail when nothing may be removed. `PersonalDetailRedactionTest` runs them in every build.
+A sentence passes when none of the revealing words of four letters or more is left.
+
+- `development.json`: what the patterns are written against. All must pass. Add a sentence here when
+  you find a gap, then fix the pattern.
+- `held-out.json`: written by a local model (qwen3.8), not by the author of the patterns, and measured
+  only after the patterns were frozen. **Do not fix a pattern because of a sentence here**: the rate
+  would stop meaning anything. When the patterns change a lot, move these to `development.json` and
+  generate a new set.
+
+| set, first measured on frozen patterns | before | after |
+|---|---|---|
+| first generated set (now in development) | 14 / 66 | 29 / 66 |
+| `held-out.json`, labels as generated | 10 / 67 | 29 / 67 |
+| `held-out.json`, labels corrected | 14 / 61 | 38 / 61 |
+
+The labels were corrected after the measurement: three sentences revealed nothing about the applicant
+(yoga, two of years of experience), three were dropped as unclear, and in eleven the revealing words
+were wrong or included a harmless one ("divorce récent"). No ordinary sentence lost anything, before or after.

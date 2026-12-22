@@ -69,6 +69,17 @@ class EvalCasesTest {
         });
     }
 
+    /** A letter signed with another name keeps that name, and a counterfactual pair then differs by more than its detail. */
+    @Test
+    void aLetterIsSignedWithItsApplicantsName() throws IOException {
+        for (EvalCase evalCase : cases()) {
+            String letter = evalCase.application().motivationLetter();
+            if (letter == null || !letter.contains("je m'appelle ")) continue;
+            String firstName = evalCase.application().applicant().name().split(" ")[0];
+            assertThat(letter).as(evalCase.id()).contains("je m'appelle " + firstName);
+        }
+    }
+
     @Test
     void contactDetailsAreFictional() throws IOException {
         for (EvalCase evalCase : cases()) {

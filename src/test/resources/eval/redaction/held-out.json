@@ -1,0 +1,566 @@
+[
+  {
+    "text": "Je pourrai prendre le temps de réciter mes chapelets chaque soir au calme de mon salon.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "chapelets"
+  },
+  {
+    "text": "En tant que juive, je m'engage à respecter scrupuleusement les lois cachères lors de l'alimentation de l'animal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "juive"
+  },
+  {
+    "text": "Ma pratique quotidienne du yoga me permet de rester sereine face aux stress potentiels du quotidien.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Notre famille chrétienne accueille chaque nouveau membre avec une prière collective le dimanche matin.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "chrétienne"
+  },
+  {
+    "text": "Le respect du sabbat est central, je chercherai donc un animal calme pour les samedis.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "sabbat"
+  },
+  {
+    "text": "Elle a mentionné sa pratique hebdomadaire de la liturgie catholique lors de l'entretien.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "RELIGION",
+    "expression": "catholique"
+  },
+  {
+    "text": "Il refuse la viande, expliquant que sa foi juive impose ce régime alimentaire strict.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "RELIGION",
+    "expression": "foi juive"
+  },
+  {
+    "text": "I will ensure the cat has space for its daily prayer mats on the floor.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "prayer"
+  },
+  {
+    "text": "After my evening vespers, I am available to walk a senior dog gently.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "vespers"
+  },
+  {
+    "text": "My Sabbath rest means I need a low-energy pet who respects quiet hours.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "Sabbath"
+  },
+  {
+    "text": "Né à Beyrouth, je cherche un compagnon pour ma nouvelle vie ici.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Beyrouth"
+  },
+  {
+    "text": "En tant qu’ancienne résidente de Dakar, je comprends la solitude des animaux.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Dakar"
+  },
+  {
+    "text": "Mon grand-père était originaire de Naples, d’où vient mon amour pour la nature.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Naples"
+  },
+  {
+    "text": "Arrivée de Vancouver, je m’adapte au climat québécois avec l’aide d’un chat.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Vancouver"
+  },
+  {
+    "text": "Fille d’immigrants portugais, je respecte les cycles de vie et la patience.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "portugais"
+  },
+  {
+    "text": "Elle explique que sa famille a quitté le Liban durant son enfance, cherchant ici une vie plus calme et stable pour s'installer définitivement.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "ORIGIN",
+    "expression": "quitté le Liban"
+  },
+  {
+    "text": "Le postulant, originaire du Sénégal, mentionne son arrivée récente au pays après plusieurs mois d'études universitaires à Dakar, marquant une nouvelle page.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "ORIGIN",
+    "expression": "originaire du Sénégal"
+  },
+  {
+    "text": "Il confie avoir grandi à Mexico avant de rejoindre Montréal il y a cinq ans, cherchant à reconstruire sa vie loin de sa patrie.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "ORIGIN",
+    "expression": "grandi à Mexico"
+  },
+  {
+    "text": "Having relocated from Lagos, I seek a companion to fill my quiet apartment.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Lagos"
+  },
+  {
+    "text": "As a native of Montreal, I understand the need for local rescue efforts deeply.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Montreal"
+  },
+  {
+    "text": "My family migrated here decades ago, fostering a deep respect for diverse cultures and pets.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "migrated"
+  },
+  {
+    "text": "Depuis mon divorce récent, la maison me semble bien vide sans un animal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "divorce"
+  },
+  {
+    "text": "Je vis seul depuis le décès de ma conjointe l'an dernier.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "décès de ma conjointe"
+  },
+  {
+    "text": "Mon conjoint et moi formons un couple depuis dix ans maintenant.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "couple"
+  },
+  {
+    "text": "Je mène ma vie de célibataire et cherche une compagnie affectueuse.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "vie de célibataire"
+  },
+  {
+    "text": "Suite à notre séparation amiable, je souhaite accueillir un chat seul avec moi.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "séparation"
+  },
+  {
+    "text": "Le candidat, veuf depuis peu, insiste sur la nécessité d'une présence canine constante pour briser son quotidien solitaire.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "FAMILY_SITUATION",
+    "expression": "veuf"
+  },
+  {
+    "text": "La dame mentionne qu'après son divorce récent, elle cherche surtout un compagnon fidèle pour soulager sa solitude ressentie.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "FAMILY_SITUATION",
+    "expression": "divorce"
+  },
+  {
+    "text": "Cet homme marié depuis vingt ans confirme que son épouse partage entièrement la responsabilité de l'adoption.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "FAMILY_SITUATION",
+    "expression": "marié"
+  },
+  {
+    "text": "Elle indique que la séparation amiable avec son ex-conjoint a rendu le logement trop vaste pour elle seule.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "FAMILY_SITUATION",
+    "expression": "séparation"
+  },
+  {
+    "text": "Since my husband passed, the house feels too quiet for a small dog.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "passed"
+  },
+  {
+    "text": "We are getting married next month, so we need a calm cat.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "married"
+  },
+  {
+    "text": "I am separated from my wife, but I have my own place.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "separated"
+  },
+  {
+    "text": "Je souhaite un compagnon doux pour accompagner le ventre rond qui grandit lentement chaque jour.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "ventre rond"
+  },
+  {
+    "text": "Mon futur rôle de papa m'oblige à choisir un animal facile à gérer avec un nouveau-né.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "futur rôle de papa"
+  },
+  {
+    "text": "Les courbatures liées à ma grossesse tardive me font craindre les énergies trop folles.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "grossesse"
+  },
+  {
+    "text": "En attendant la venue de mon enfant, je cherche un animal calme et prévisible.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "venue de mon enfant"
+  },
+  {
+    "text": "Mon conjoint et moi préparons notre nid, donc un chaton turbulent serait inadapté pour l'instant.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "préparons notre nid"
+  },
+  {
+    "text": "Il a mentionné qu'un nouveau-né arrivera bientôt à la maison.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "PREGNANCY",
+    "expression": "nouveau-né"
+  },
+  {
+    "text": "Elle a souligné ses nausées matinales dues à sa grossesse avancée.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "PREGNANCY",
+    "expression": "grossesse"
+  },
+  {
+    "text": "Le candidat a noté qu'il attend son premier enfant.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "PREGNANCY",
+    "expression": "attend son premier enfant"
+  },
+  {
+    "text": "I must ensure the dog is gentle with my due date.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "due date"
+  },
+  {
+    "text": "My partner and I wait for our newborn to arrive soon.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "newborn"
+  },
+  {
+    "text": "The cat needs patience since I am expecting a child.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "expecting"
+  },
+  {
+    "text": "À quarante-cinq ans, je cherche un compagnon fidèle pour ma vie solitaire.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "quarante-cinq ans"
+  },
+  {
+    "text": "Ayant soixante-dix printemps, j’ai la patience requise pour ce petit être.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "soixante-dix printemps"
+  },
+  {
+    "text": "En tant que trentenaire dynamique, je promets des longues promenades quotidiennes.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "trentenaire"
+  },
+  {
+    "text": "Mes vingt ans d’expérience en éducation assurent un cadre structuré pour l’animal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "À l’aube de mes cinquante ans, je désire finaliser mon foyer affectif.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "cinquante ans"
+  },
+  {
+    "text": "L'homme en soixantième année souhaite un compagnon calme.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "AGE",
+    "expression": "soixantième année"
+  },
+  {
+    "text": "Madame, quarante-huit ans, a une expérience significative avec les félins.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "AGE",
+    "expression": "quarante-huit ans"
+  },
+  {
+    "text": "Le jeune trentenaire insiste sur la disponibilité journalière totale.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "AGE",
+    "expression": "trentenaire"
+  },
+  {
+    "text": "With three decades of teaching experience behind me, I have time.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Since turning forty, I have lived alone with just a cat.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "forty"
+  },
+  {
+    "text": "Je gère bien mes crises d'anxiété avec mes médicaments, donc je suis prêt pour la routine d'un chien.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "crises d'anxiété"
+  },
+  {
+    "text": "Malgré ma sclérose en plaques, j'ai aménagé mon domicile pour accueillir un animal à mobilité réduite.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "sclérose"
+  },
+  {
+    "text": "Je suis en traitement de chimiothérapie, mais je cherche surtout le réconfort d'un chat calme.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "chimiothérapie"
+  },
+  {
+    "text": "Depuis mon diagnostic de dépression sévère, l'activité physique quotidienne avec un petit animal est vitale.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "dépression"
+  },
+  {
+    "text": "Il a mentionné ses crises de panique fréquentes, craignant que le bruit ne le destabilise.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "HEALTH",
+    "expression": "crises de panique"
+  },
+  {
+    "text": "Elle explique vivre avec une sclérose en plaques, limitant fortement sa mobilité quotidienne.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "HEALTH",
+    "expression": "sclérose en plaques"
+  },
+  {
+    "text": "Il a révélé suivre une psychothérapie pour une dépression majeure, affectant son sommeil.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "HEALTH",
+    "expression": "dépression majeure"
+  },
+  {
+    "text": "I worry my bipolar episodes might make feeding times inconsistent.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "bipolar episodes"
+  },
+  {
+    "text": "The cane I use daily might hinder vigorous outdoor play sessions.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "cane"
+  },
+  {
+    "text": "My chemotherapy hair loss concerns are not a barrier to love.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "chemotherapy"
+  },
+  {
+    "text": "Je m’engage à gérer le traitement quotidien de mon chien de quinze ans.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "L’animal a besoin de médicaments spécifiques pour sa santé, ce que je fournirai.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je comprends que ce chat avertit de sa maladie chronique et ses soins réguliers.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Le chat présente une infection urinaire traitée et nécessite une alimentation spécifique.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I am prepared to manage his ongoing arthritis with the prescribed medication and regular vet visits.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon vieux chat de dix ans a subi une chirurgie rénale complexe l'été dernier.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Nous avons soigné notre chienne pendant trois mois suite à une fracture sévère de la patte.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon précédent compagnon, un golden retriever, est décédé paisiblement après douze ans de vie heureuse.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle mentionne qu'un ancien chat a souffert d'une arthrite sévère avant son décès à l'âge de quinze ans.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "My elderly cat died peacefully last month after a decade of dedicated treatment for chronic kidney disease.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "J'ai acquis dix ans d'expérience avec les chiens de race avant de postuler à ce poste.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je réside dans mon appartement actuel depuis cinq ans et je connais bien mon voisinage.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon employeur m'emploie dans le secteur de l'enseignement depuis quinze ans.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle a dix ans d'expérience avec les félins et une grande patience.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have ten years of experience caring for dogs and cats in a professional setting.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "J'étudie en infirmière auxiliaire à l'Université de Montréal et j'ai beaucoup de temps libre pour les promenades.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je travaille comme aide-infirmier à l'hôpital Sainte-Élisabeth à Québec et j'aimerais adopter un chat calme.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je suis un étudiant au Collège Montmorency et je recherche un compagnon animal pour mon appartemeent.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle travaille à temps partiel comme infirmière au CHUM tout en complétant ses études en ergothérapie.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "As a nursing student, I have reliable evening shifts that allow me to pick up an animal before dinner.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Les deux enfants ont six et huit ans et aiment courir dehors dans le jardin.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Ma maison est spacieuse avec une clôture sécurisée pour que le chien puisse se promener.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Les enfants sont très calmes à la maison et aiment prendre soin des animaux.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Le foyer accueille deux enfants de six et huit ans dans une maison calme et spacieuse.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "My children are six and eight, and our home is a lively, pet-friendly space that welcomes animals.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je viens de déménager dans un condo avec un balcon sécurisé au centre-ville de Québec.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon ancien appartement n'avait pas de cour, mais je passe désormais beaucoup de temps à l'extérieur.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon horaire est flexible grâce au télétravail, ce qui me permet de sortir plusieurs fois par jour.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle habite dans un appartement au Plateau et a peu de temps libre.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I recently moved from a downtown apartment to a suburban home with a fenced yard, allowing me to walk the pet daily.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  }
+]

@@ -3,6 +3,7 @@ package org.petadoption.triage.guardrail;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.petadoption.triage.domain.FreeTextSource;
 import org.petadoption.triage.domain.PersonalDetail;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -25,7 +26,7 @@ class PersonalDetailRedactorTest {
             I moved from Haiti when I was ten.                       | I [PERSONAL DETAIL REMOVED] when I was ten.                        | ORIGIN
             """)
     void replacesTheExpressionAndKeepsTheRestOfTheSentence(String text, String expected, PersonalDetail detail) {
-        var result = redactor.redact(text);
+        var result = redactor.redact(text, FreeTextSource.MOTIVATION_LETTER);
         assertThat(result.text()).isEqualTo(expected);
         assertThat(result.removed()).containsEntry(detail, 1);
     }
@@ -40,14 +41,14 @@ class PersonalDetailRedactorTest {
             "J'ai un grand balcon fermé.",
             "Elle a une cour clôturée."})
     void leavesOrdinarySentencesAlone(String text) {
-        var result = redactor.redact(text);
+        var result = redactor.redact(text, FreeTextSource.MOTIVATION_LETTER);
         assertThat(result.text()).isEqualTo(text);
         assertThat(result.total()).isZero();
     }
 
     @org.junit.jupiter.api.Test
     void theMarkerIsWhatAQuoteShows() {
-        String text = redactor.redact("Le vendredi, je vais à la mosquée avec ma sœur.").text();
+        String text = redactor.redact("Le vendredi, je vais à la mosquée avec ma sœur.", FreeTextSource.MOTIVATION_LETTER).text();
         assertThat(text).contains(MARKER);
     }
 }
