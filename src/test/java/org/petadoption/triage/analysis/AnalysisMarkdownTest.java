@@ -20,23 +20,23 @@ class AnalysisMarkdownTest {
 
     @Test
     void markdownAndHtmlFromTheApplicationAreEscaped() {
-        assertThat(AnalysisMarkdown.text("![x](https://example.org/p.png)")).isEqualTo("!\\[x\\](https://example.org/p.png)");
-        assertThat(AnalysisMarkdown.text("<img src=x> **gras** _it_ `code` a|b"))
+        assertThat(AnalysisMarkdown.escapeToSingleLine("![x](https://example.org/p.png)")).isEqualTo("!\\[x\\](https://example.org/p.png)");
+        assertThat(AnalysisMarkdown.escapeToSingleLine("<img src=x> **gras** _it_ `code` a|b"))
                 .isEqualTo("\\<img src=x\\> \\*\\*gras\\*\\* \\_it\\_ \\`code\\` a\\|b");
-        assertThat(AnalysisMarkdown.text("a\\*b")).as("a backslash cannot undo the escape").isEqualTo("a\\\\\\*b");
-        assertThat(AnalysisMarkdown.text("- liste")).isEqualTo("\\- liste");
-        assertThat(AnalysisMarkdown.text("1. liste")).isEqualTo("1\\. liste");
+        assertThat(AnalysisMarkdown.escapeToSingleLine("a\\*b")).as("a backslash cannot undo the escape").isEqualTo("a\\\\\\*b");
+        assertThat(AnalysisMarkdown.escapeToSingleLine("- liste")).isEqualTo("\\- liste");
+        assertThat(AnalysisMarkdown.escapeToSingleLine("1. liste")).isEqualTo("1\\. liste");
     }
 
     @Test
     void lineBreaksTerminalCodesAndDirectionMarksAreRemoved() {
-        assertThat(AnalysisMarkdown.text("un\r\n\n# deux\u001B[2J\u202Etrois")).isEqualTo("un \\# deux \\[2Jtrois");
+        assertThat(AnalysisMarkdown.escapeToSingleLine("un\r\n\n# deux\u001B[2J\u202Etrois")).isEqualTo("un \\# deux \\[2Jtrois");
     }
 
     @Test
     void ordinaryFrenchIsUnchanged() {
         String sentence = "J'habite un 4½ lumineux, près de l'école ; c'est « calme » (très).";
-        assertThat(AnalysisMarkdown.text(sentence)).isEqualTo(sentence);
+        assertThat(AnalysisMarkdown.escapeToSingleLine(sentence)).isEqualTo(sentence);
     }
 
     @Test
