@@ -179,7 +179,7 @@ class EvidenceReviewerTest {
         String markdown = new AnalysisMarkdown(Messages.forTag("fr-CA")).render(reviewed,
                 MINOU, read("examples/criteria-refuge-a.json", ShelterCriteria.class));
         assertThat(markdown).contains("Exagéré. — _Cité : « " + REAL
-                        + " »_ **⚠ les citations ne soutiennent pas cette affirmation :** La citation ne dit pas cela.",
+                        + " »_ **⚠ une partie de cette affirmation ne se trouve pas dans sa source :** La citation ne dit pas cela.",
                 "aucun problème détecté dans 1 affirmations sur 4").doesNotContain("seule la présence");
     }
 

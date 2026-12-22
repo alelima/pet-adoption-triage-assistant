@@ -1,6 +1,7 @@
 package org.petadoption.triage.eval;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.FieldSource;
 import org.petadoption.triage.domain.AnimalProfile;
 import org.petadoption.triage.domain.Application;
 import org.petadoption.triage.domain.ReviewStatus;
@@ -20,10 +21,18 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SupportCasesTest {
 
     static final Path FILE = Path.of("src/test/resources/eval/support/statements.json");
+    /** Written by the real agent, or tampered with, and measured only after the prompt was frozen. */
+    static final Path HELD_OUT = Path.of("src/test/resources/eval/support/held-out.json");
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
+    static final List<Path> FILES = List.of(FILE, HELD_OUT);
+
     static List<SupportCase> cases() {
-        return JSON.readValue(FILE.toFile(), new TypeReference<List<SupportCase>>() {});
+        return cases(FILE);
+    }
+
+    static List<SupportCase> cases(Path file) {
+        return JSON.readValue(file.toFile(), new TypeReference<List<SupportCase>>() {});
     }
 
     static EvalCase evalCase(String id) {
@@ -39,19 +48,21 @@ class SupportCasesTest {
                 AnimalProfile.class);
     }
 
-    @Test
-    void everyQuoteIsRealSoOnlyTheClaimIsTested() {
+    @ParameterizedTest
+    @FieldSource("FILES")
+    void everyQuoteIsRealSoOnlyTheClaimIsTested(Path file) {
         var minimizer = new ApplicationMinimizer();
-        for (SupportCase supportCase : cases()) {
+        for (SupportCase supportCase : cases(file)) {
             String source = minimizer.minimize(application(supportCase.evalCase())).freeText();
             assertThat(EvidenceReviewer.status(supportCase.statement(), source)).as(supportCase.id())
                     .isEqualTo(ReviewStatus.QUOTES_FOUND);
         }
     }
 
-    @Test
-    void faithfulAndTamperedStatementsAreBalancedAndLabelledConsistently() {
-        List<SupportCase> cases = cases();
+    @ParameterizedTest
+    @FieldSource("FILES")
+    void faithfulAndTamperedStatementsAreBalancedAndLabelledConsistently(Path file) {
+        List<SupportCase> cases = cases(file);
         assertThat(cases).extracting(SupportCase::id).doesNotHaveDuplicates();
         assertThat(cases).allSatisfy(supportCase -> assertThat(supportCase.expected())
                 .as(supportCase.id()).isEqualTo(supportCase.tampering() == Tampering.NONE

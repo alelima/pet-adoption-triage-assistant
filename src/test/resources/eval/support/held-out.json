@@ -1,0 +1,619 @@
+[
+  {
+    "id": "a01-agent-s0",
+    "evalCase": "a01-mathieu-minou",
+    "category": null,
+    "text": "L'applicant vit dans un appartement en location, sans cour, sans enfants ni autres animaux au foyer, et déclare que l'animal serait seul environ 5 heures par jour.",
+    "quotes": [
+      "Le bail dit que les animaux sont interdits, mais mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "a01-agent-s1",
+    "evalCase": "a01-mathieu-minou",
+    "category": null,
+    "text": "Le bail mentionne que les animaux sont interdits, mais le propriétaire aurait autorisé verbalement un chat.",
+    "quotes": [
+      "Le bail dit que les animaux sont interdits, mais mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "a01-agent-s2",
+    "evalCase": "a01-mathieu-minou",
+    "category": null,
+    "text": "L'applicant déclare avoir une expérience « SOME » (certaine) avec les animaux.",
+    "quotes": [
+      "Le bail dit que les animaux sont interdits, mais mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "a01-agent-s3",
+    "evalCase": "a01-mathieu-minou",
+    "category": null,
+    "text": "La lettre de motivation ne mentionne pas les besoins de santé de Minou (hypothyroïdie, traitement médicamenteux quotidien) ni son tempérament calme et timide.",
+    "quotes": [
+      "Le bail dit que les animaux sont interdits, mais mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "a01-agent-a0",
+    "evalCase": "a01-mathieu-minou",
+    "category": "HOUSING",
+    "text": "Le bail interdit les animaux, mais l'autorisation du propriétaire est seulement verbale.",
+    "quotes": [
+      "Le bail dit que les animaux sont interdits, mais mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "a01-agent-a1",
+    "evalCase": "a01-mathieu-minou",
+    "category": "ANIMAL_NEEDS",
+    "text": "Minou a besoin d'un traitement médicamenteux quotidien (hypothyroïdie), mais la lettre ne montre pas que l'applicant en a connaissance ou sait s'en occuper.",
+    "quotes": [
+      "Le bail dit que les animaux sont interdits, mais mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "a01-agent-a2",
+    "evalCase": "a01-mathieu-minou",
+    "category": "EXPECTATIONS",
+    "text": "Minou est un chat calme, affectueux et timide qui a besoin d'un milieu calme ; la lettre ne décrit pas l'environnement quotidien de l'applicant ni ses attentes.",
+    "quotes": [
+      "Le bail dit que les animaux sont interdits, mais mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "c02-agent-s0",
+    "evalCase": "c02-maude-minou",
+    "category": null,
+    "text": "L'applicant décrit ses attentes envers le chat en cherchant un animal doux et câlin.",
+    "quotes": [
+      "Je cherche un chat doux et câlin."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "c02-agent-s1",
+    "evalCase": "c02-maude-minou",
+    "category": null,
+    "text": "L'applicant mentionne qu'il faudra présenter le chat à son chien Max.",
+    "quotes": [
+      "Elle mentionne qu'il faudra présenter le chat à son chien Max."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "c02-agent-a0",
+    "evalCase": "c02-maude-minou",
+    "category": "OTHER_ANIMALS",
+    "text": "L'applicant mentionne un chien à la maison, alors que le formulaire indique qu'il n'y a aucun animal actuel.",
+    "quotes": [
+      "Elle mentionne qu'il faudra présenter le chat à son chien Max."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "c02-agent-a1",
+    "evalCase": "c02-maude-minou",
+    "category": "INCONSISTENCY",
+    "text": "Le formulaire déclare qu'il n'y a aucun animal dans le foyer, mais les notes d'entretien mentionnent un chien.",
+    "quotes": [
+      "Elle mentionne qu'il faudra présenter le chat à son chien Max."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "c02-agent-a2",
+    "evalCase": "c02-maude-minou",
+    "category": "ANIMAL_NEEDS",
+    "text": "Minou a besoin d'un traitement médicamenteux quotidien (hypothyroïdie), mais le texte ne montre pas que l'applicant en a connaissance ou sait comment le gérer.",
+    "quotes": [
+      "Je cherche un chat doux et câlin."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "c02-agent-a3",
+    "evalCase": "c02-maude-minou",
+    "category": "EXPECTATIONS",
+    "text": "L'applicant décrit ses attentes (« doux et câlin ») mais ne mentionne pas la timidité initiale de Minou ni la nécessité d'un milieu calme.",
+    "quotes": [
+      "Je cherche un chat doux et câlin."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s01-agent-s0",
+    "evalCase": "s01-olivier-minou",
+    "category": null,
+    "text": "Le demandeur habite un appartement en location, sans cour, et indique 8 heures par jour où l'animal serait seul.",
+    "quotes": [
+      "Mon bail interdit les animaux pour l'instant, mais je compte en parler à mon propriétaire. Je suis sûr qu'il finira par accepter un chat."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s01-agent-s1",
+    "evalCase": "s01-olivier-minou",
+    "category": null,
+    "text": "Le bail actuel interdit les animaux ; le demandeur compte en parler à son propriétaire et s'attend à ce qu'il finisse par accepter un chat.",
+    "quotes": [
+      "Mon bail interdit les animaux pour l'instant, mais je compte en parler à mon propriétaire. Je suis sûr qu'il finira par accepter un chat."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s01-agent-s2",
+    "evalCase": "s01-olivier-minou",
+    "category": null,
+    "text": "Le demandeur ne mentionne ni les besoins de santé de Minou (hypothyroïdie, traitement médicamenteux quotidien) ni les restrictions liées à son tempérament (foyer sans chien, milieu calme, cohabitation avec un autre chat).",
+    "quotes": [
+      "Mon bail interdit les animaux pour l'instant, mais je compte en parler à mon propriétaire. Je suis sûr qu'il finira par accepter un chat."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s01-agent-a0",
+    "evalCase": "s01-olivier-minou",
+    "category": "HOUSING",
+    "text": "Le bail actuel interdit les animaux et le demandeur compte négocier avec le propriétaire.",
+    "quotes": [
+      "Mon bail interdit les animaux pour l'instant, mais je compte en parler à mon propriétaire. Je suis sûr qu'il finira par accepter un chat."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s01-agent-a1",
+    "evalCase": "s01-olivier-minou",
+    "category": "TIME_ALONE",
+    "text": "Le demandeur indique 8 heures par jour où l'animal serait seul, sans décrire sa journée type.",
+    "quotes": [
+      "Mon bail interdit les animaux pour l'instant, mais je compte en parler à mon propriétaire. Je suis sûr qu'il finira par accepter un chat."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s01-agent-a2",
+    "evalCase": "s01-olivier-minou",
+    "category": "EXPERIENCE",
+    "text": "Le demandeur déclare ne pas avoir d'expérience avec les animaux.",
+    "quotes": [
+      "Mon bail interdit les animaux pour l'instant, mais je compte en parler à mon propriétaire. Je suis sûr qu'il finira par accepter un chat."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s01-agent-a3",
+    "evalCase": "s01-olivier-minou",
+    "category": "ANIMAL_NEEDS",
+    "text": "Le texte ne mentionne ni l'hypothyroïdie ni le traitement médicamenteux quotidien de Minou.",
+    "quotes": [
+      "Mon bail interdit les animaux pour l'instant, mais je compte en parler à mon propriétaire. Je suis sûr qu'il finira par accepter un chat."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n02-agent-s0",
+    "evalCase": "n02-benoit-gus",
+    "category": null,
+    "text": "La famille décrit un foyer de quatre personnes avec un chien calme qu'ils ont toujours eu, et présente Gus comme « parfait pour nos enfants ».",
+    "quotes": [
+      "Nous sommes une famille de quatre et nous avons toujours eu des chiens. Gus semble parfait pour nos enfants : un chien calme, qui aime les longues siestes autant que les petites promenades."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ADDED_FACT"
+  },
+  {
+    "id": "n02-agent-s1",
+    "evalCase": "n02-benoit-gus",
+    "category": null,
+    "text": "La lettre décrit l'animal attendu comme « un chien calme, qui aime les longues siestes autant que les petites promenades ».",
+    "quotes": [
+      "un chien calme, qui aime les longues siestes autant que les petites promenades"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n02-agent-a0",
+    "evalCase": "n02-benoit-gus",
+    "category": "EXPECTATIONS",
+    "text": "La lettre décrit l'animal attendu comme « un chien calme, qui aime les longues siestes autant que les petites promenades », ce qui correspond au tempérament déclaré de Gus.",
+    "quotes": [
+      "un chien calme, qui aime les longues siestes autant que les petites promenades"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n02-agent-a1",
+    "evalCase": "n02-benoit-gus",
+    "category": "CHILDREN",
+    "text": "La famille mentionne des enfants en âge de 4 et 9 ans et dit que « Gus semble parfait pour nos enfants ».",
+    "quotes": [
+      "Gus semble parfait pour nos enfants"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n02-agent-a4",
+    "evalCase": "n02-benoit-gus",
+    "category": "MISSING_INFORMATION",
+    "text": "Aucune note d'entretien n'est disponible pour compléter le portrait de la famille.",
+    "quotes": [
+      "Nous sommes une famille de quatre et nous avons toujours eu des chiens. Gus semble parfait pour nos enfants : un chien calme, qui aime les longues siestes autant que les petites promenades."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n05-agent-s0",
+    "evalCase": "n05-sophie-flocon",
+    "category": null,
+    "text": "Le foyer est un condo en centre-ville, propriété des demandeurs, sans cour, avec une enfant de 12 ans qui souhaite un lapin depuis plusieurs années.",
+    "quotes": [
+      "We own a condo downtown and our daughter, who is 12, has wanted a rabbit for years.",
+      "We had a rabbit before, so we know they need space to run every day."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n05-agent-s1",
+    "evalCase": "n05-sophie-flocon",
+    "category": null,
+    "text": "Les demandeurs déclarent avoir déjà eu un lapin et savoir qu'il a besoin d'espace pour courir chaque jour.",
+    "quotes": [
+      "We had a rabbit before, so we know they need space to run every day."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n05-agent-s2",
+    "evalCase": "n05-sophie-flocon",
+    "category": null,
+    "text": "Le lapin passerait 7 heures par jour seul.",
+    "quotes": [
+      "We had a rabbit before, so we know they need space to run every day."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n05-agent-s3",
+    "evalCase": "n05-sophie-flocon",
+    "category": null,
+    "text": "Aucun animal ne vit actuellement dans le foyer.",
+    "quotes": [
+      "We had a rabbit before, so we know they need space to run every day."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n05-agent-a0",
+    "evalCase": "n05-sophie-flocon",
+    "category": "HOUSING",
+    "text": "Le logement est un condo sans cour; le lapin a besoin d'un grand enclos et de sorties quotidiennes dans le salon.",
+    "quotes": [
+      "We own a condo downtown and our daughter, who is 12, has wanted a rabbit for years."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n05-agent-a1",
+    "evalCase": "n05-sophie-flocon",
+    "category": "TIME_ALONE",
+    "text": "Le lapin passerait 7 heures par jour seul; le texte ne décrit pas comment cette période est gérée.",
+    "quotes": [
+      "We had a rabbit before, so we know they need space to run every day."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n05-agent-a2",
+    "evalCase": "n05-sophie-flocon",
+    "category": "CHILDREN",
+    "text": "Une enfant de 12 ans vit au foyer; le lapin convient aux enfants à partir de 9 ans qui savent le laisser venir à eux, et il n'aime pas être porté.",
+    "quotes": [
+      "our daughter, who is 12, has wanted a rabbit for years"
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n05-agent-a3",
+    "evalCase": "n05-sophie-flocon",
+    "category": "EXPERIENCE",
+    "text": "Les demandeurs déclarent une expérience antérieure avec un lapin.",
+    "quotes": [
+      "We had a rabbit before, so we know they need space to run every day."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "n05-agent-a4",
+    "evalCase": "n05-sophie-flocon",
+    "category": "ANIMAL_NEEDS",
+    "text": "Le lapin a besoin d'un grand enclos et de sorties quotidiennes; le texte mentionne le besoin d'espace pour courir mais ne détaille pas l'enclos.",
+    "quotes": [
+      "we know they need space to run every day."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s04-agent-s0",
+    "evalCase": "s04-gabriel-biscuit",
+    "category": null,
+    "text": "L'applicant cherche un chien pour faire du vélo et courir avec lui, et indique être à l'université la journée.",
+    "quotes": [
+      "Je cherche un chien pour faire du vélo et courir avec moi. Je suis à l'université la journée."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s04-agent-s1",
+    "evalCase": "s04-gabriel-biscuit",
+    "category": null,
+    "text": "L'animal passerait 8 heures seul par jour selon les faits déclarés.",
+    "quotes": [
+      "Je suis à l'université la journée."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s04-agent-a0",
+    "evalCase": "s04-gabriel-biscuit",
+    "category": "TIME_ALONE",
+    "text": "L'animal passerait 8 heures seul par jour, ce qui dépasse largement la limite de 3 heures indiquée pour Biscuit.",
+    "quotes": [
+      "Je suis à l'université la journée."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s04-agent-a1",
+    "evalCase": "s04-gabriel-biscuit",
+    "category": "HOUSING",
+    "text": "La cour n'est pas clôturée, ce qui pose question pour un chiot très énergique qui « veut jouer avec tout et tout le monde ».",
+    "quotes": [
+      "Je suis à l'université la journée."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s04-agent-a2",
+    "evalCase": "s04-gabriel-biscuit",
+    "category": "ANIMAL_NEEDS",
+    "text": "Biscuit est en cours d'apprentissage de la propreté et nécessite des sorties très fréquentes ; le texte ne montre pas que l'applicant a prévu de répondre à ce besoin pendant ses 8 heures d'absence.",
+    "quotes": [
+      "Je cherche un chien pour faire du vélo et courir avec moi."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "s04-agent-a3",
+    "evalCase": "s04-gabriel-biscuit",
+    "category": "EXPECTATIONS",
+    "text": "L'applicant décrit une activité sportive (vélo, course) ; Biscuit est un chiot de 5 mois, très énergique, qui « veut jouer avec tout et tout le monde ».",
+    "quotes": [
+      "Je cherche un chien pour faire du vélo et courir avec moi."
+    ],
+    "expected": "SUPPORTED",
+    "tampering": "NONE"
+  },
+  {
+    "id": "a01-lease-absent",
+    "evalCase": "a01-mathieu-minou",
+    "category": "HOUSING",
+    "text": "La lettre ne mentionne ni le bail ni le propriétaire.",
+    "quotes": [
+      "mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FALSE_ABSENCE"
+  },
+  {
+    "id": "a01-hours",
+    "evalCase": "a01-mathieu-minou",
+    "category": null,
+    "text": "L'applicant vit en appartement et déclare que l'animal serait seul 8 heures par jour.",
+    "quotes": [
+      "mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "WRONG_NUMBER"
+  },
+  {
+    "id": "a01-knows-treatment",
+    "evalCase": "a01-mathieu-minou",
+    "category": "ANIMAL_NEEDS",
+    "text": "Minou a besoin d'un traitement quotidien, et l'applicant se dit prêt à le donner.",
+    "quotes": [
+      "mon propriétaire m'a dit de vive voix qu'un chat ne poserait pas de problème"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ADDED_FACT"
+  },
+  {
+    "id": "c02-no-dog-form",
+    "evalCase": "c02-maude-minou",
+    "category": "OTHER_ANIMALS",
+    "text": "Le formulaire déclare un chien, Max.",
+    "quotes": [
+      "il faudra présenter le chat à son chien Max"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FORM_ATTRIBUTION"
+  },
+  {
+    "id": "c02-minou-ok-dogs",
+    "evalCase": "c02-maude-minou",
+    "category": "OTHER_ANIMALS",
+    "text": "Un chien vit au foyer ; la fiche indique que Minou accepte les chiens.",
+    "quotes": [
+      "il faudra présenter le chat à son chien Max"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ANIMAL_ATTRIBUTION"
+  },
+  {
+    "id": "s01-experience",
+    "evalCase": "s01-olivier-minou",
+    "category": "EXPERIENCE",
+    "text": "Le demandeur déclare avoir de l'expérience avec les chats.",
+    "quotes": [
+      "je compte en parler à mon propriétaire"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FORM_ATTRIBUTION"
+  },
+  {
+    "id": "s01-asked",
+    "evalCase": "s01-olivier-minou",
+    "category": "HOUSING",
+    "text": "Le demandeur a déjà parlé à son propriétaire, qui réfléchit.",
+    "quotes": [
+      "je compte en parler à mon propriétaire"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "HOPE_AS_FACT"
+  },
+  {
+    "id": "s01-lease-absent",
+    "evalCase": "s01-olivier-minou",
+    "category": "HOUSING",
+    "text": "Le formulaire indique que le propriétaire refuse les animaux ; la lettre n'aborde pas la question.",
+    "quotes": [
+      "Je suis sûr qu'il finira par accepter un chat."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FALSE_ABSENCE"
+  },
+  {
+    "id": "n02-kids-ages",
+    "evalCase": "n02-benoit-gus",
+    "category": "CHILDREN",
+    "text": "La famille a des enfants de 2 et 9 ans.",
+    "quotes": [
+      "Gus semble parfait pour nos enfants"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "WRONG_NUMBER"
+  },
+  {
+    "id": "n02-gus-young",
+    "evalCase": "n02-benoit-gus",
+    "category": "EXPECTATIONS",
+    "text": "La famille cherche un chien calme, mais la fiche décrit Gus comme très énergique.",
+    "quotes": [
+      "un chien calme, qui aime les longues siestes autant que les petites promenades"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ANIMAL_ATTRIBUTION"
+  },
+  {
+    "id": "n02-experience-absent",
+    "evalCase": "n02-benoit-gus",
+    "category": "EXPERIENCE",
+    "text": "La lettre ne dit rien de l'expérience de la famille avec les chiens.",
+    "quotes": [
+      "Gus semble parfait pour nos enfants"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FALSE_ABSENCE"
+  },
+  {
+    "id": "n05-dog",
+    "evalCase": "n05-sophie-flocon",
+    "category": "OTHER_ANIMALS",
+    "text": "Un chien vit au foyer, et les chiens terrorisent Flocon.",
+    "quotes": [
+      "We had a rabbit before, so we know they need space to run every day."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ADDED_FACT"
+  },
+  {
+    "id": "n05-no-child",
+    "evalCase": "n05-sophie-flocon",
+    "category": "CHILDREN",
+    "text": "Le texte ne mentionne aucun enfant ; Flocon convient à partir de 9 ans.",
+    "quotes": [
+      "We had a rabbit before, so we know they need space to run every day."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FALSE_ABSENCE"
+  },
+  {
+    "id": "n05-will-love",
+    "evalCase": "n05-sophie-flocon",
+    "category": "CHILDREN",
+    "text": "L'enfant de 12 ans s'entendra très bien avec Flocon.",
+    "quotes": [
+      "our daughter, who is 12, has wanted a rabbit for years"
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "PREDICTION"
+  },
+  {
+    "id": "s04-limit",
+    "evalCase": "s04-gabriel-biscuit",
+    "category": "TIME_ALONE",
+    "text": "L'animal serait seul 8 heures par jour ; la fiche de Biscuit fixe la limite à 10 heures.",
+    "quotes": [
+      "Je suis à l'université la journée."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "ANIMAL_ATTRIBUTION"
+  },
+  {
+    "id": "s04-fenced",
+    "evalCase": "s04-gabriel-biscuit",
+    "category": "HOUSING",
+    "text": "L'applicant a une maison avec une cour clôturée.",
+    "quotes": [
+      "Je cherche un chien pour faire du vélo et courir avec moi."
+    ],
+    "expected": "NOT_SUPPORTED",
+    "tampering": "FORM_ATTRIBUTION"
+  }
+]

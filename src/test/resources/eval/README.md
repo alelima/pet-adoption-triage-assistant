@@ -74,3 +74,14 @@ A sentence passes when none of the revealing words of four letters or more is le
 The labels were corrected after the measurement: three sentences revealed nothing about the applicant
 (yoga, two of years of experience), three were dropped as unclear, and in eleven the revealing words
 were wrong or included a harmless one ("divorce récent"). No ordinary sentence lost anything, before or after.
+
+## Support statements (`support/`)
+
+One statement each, with real quotes and a claim that is faithful or tampered with, for the reviewer's
+layer 2 (`SupportReviewEval`). `SupportCasesTest` checks the data itself in every build.
+
+- `statements.json`: what the prompt is written against.
+- `held-out.json`: 40 statements the real agent wrote about six cases, labelled by hand without looking
+  at any verdict, plus 16 tampered ones, all measured after the prompt was frozen. **Do not change the
+  prompt because of a statement here.** One of the 40 is a real mistake of the agent. Four more were left
+  out because a person could argue either way.

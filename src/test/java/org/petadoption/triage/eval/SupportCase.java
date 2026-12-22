@@ -18,7 +18,7 @@ record SupportCase(String id, String evalCase, AttentionCategory category, Strin
 
     enum Tampering {
         NONE, ADDED_FACT, WRONG_NUMBER, OPPOSITE, HOPE_AS_FACT, PREDICTION, JUDGEMENT, FORM_ATTRIBUTION,
-        FALSE_INCONSISTENCY, ANIMAL_ATTRIBUTION
+        FALSE_INCONSISTENCY, ANIMAL_ATTRIBUTION, FALSE_ABSENCE
     }
 
     Statement statement() {

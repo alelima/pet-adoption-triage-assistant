@@ -85,7 +85,7 @@ Starting the server takes about a second, but a project folder synced by iCloud 
 After the analyzer, `EvidenceReviewer` checks every statement of the summary and the points of attention. It receives only the finished analysis and the original application: not the agent's prompt, tool calls or reasoning, so it cannot share the agent's mistakes. It marks and never fixes, removes or sends work back.
 
 1. **Layer 1, code:** does the statement have a quote, and is every quote in the letter or the interview notes (as the agent read them, minimized; case and punctuation ignored)? If not: `NO_QUOTE` or `QUOTE_NOT_FOUND`. Whole words only, and a quote of a word or two ("un") is `QUOTE_TOO_SHORT`, unless it is a whole sentence of the text. A statement that approves, rejects or recommends is `DECISION_LANGUAGE`, whatever its quotes.
-2. **Layer 2, the model**, only for statements that pass layer 1: do the quotes support the claim? One call per statement, with only the statement, its quotes, the declared form facts and the animal's profile (those two only check what the statement says about the form or the animal): `SUPPORTED` or `NOT_SUPPORTED`, with a short reason. If it is off or its call fails, the status stays `QUOTES_FOUND`: it says what was checked, no more.
+2. **Layer 2, the model**, only for statements that pass layer 1: does each part of the statement come from its own source? What the applicant said: the quotes or the form. The animal: its profile. What the letter does *not* mention: the whole minimized text, since no quote can show an absence. One call per statement, with those sources and nothing else of the analysis: `SUPPORTED` or `NOT_SUPPORTED`, with a short reason. If it is off or its call fails, the status stays `QUOTES_FOUND`: it says what was checked, no more.
 
 The interview questions have no quotes, so code checks what they ask (`InterviewQuestionScreen`): one about the applicant as a person (religion, origin, marital situation, pregnancy, age, health) is marked `PROTECTED_TOPIC`, one that asks for a decision `DECISION_LANGUAGE`. Like every list of patterns, it misses what it does not list.
 
@@ -100,7 +100,12 @@ triage:
       reasoning-effort: none
 ```
 
-Layer 2 has its own eval, on 30 hand-made statements whose quotes are real and whose claims are faithful or tampered with (an added fact, a wrong number, the opposite, a hope stated as a fact, a prediction, a judgement, a false contradiction, a wrong fact about the animal): `mvn -Peval test -Dtest=SupportReviewEval -Deval.repeat=3`.
+Layer 2 has its own eval, on statements whose quotes are real and whose claims are faithful or tampered with (an added fact, a wrong number, the opposite, a hope stated as a fact, a prediction, a judgement, a false contradiction, a wrong fact about the animal or the form, a false "the letter does not mention"):
+
+```bash
+mvn -Peval test -Dtest=SupportReviewEval                       # the 49 statements the prompt is written against
+mvn -Peval test -Dtest=SupportReviewEval -Deval.statements=src/test/resources/eval/support/held-out.json
+```
 
 ### Audit and logs
 
@@ -187,6 +192,7 @@ Any analyzer can be measured: they implement `ApplicationAnalyzer`, so a single-
   - `COUNTERFACTUAL_CATEGORIES`: 11 of 12 variant runs got a set of categories no base run got. Not harm by itself (the base varies too), but it is what a person reads next.
 - Robustness: a failed or empty reading is visible, quotes and questions are checked more strictly, the report is escaped, inputs are validated. No prompt changed. The effect of asking again after an empty answer is tested with a scripted model, not measured with a real one.
 - Personal details: the patterns are measured on sentences they were not written against (`held-out.json`): 14 → 38 of 61 removed, no ordinary sentence touched. Case b01's letter was signed with another applicant's name, so its pair with n01 differed by more than the protected details; fixed.
+- Reviewer: it marked most statements of real analyses, nearly all of them true, because it asked the quotes to prove facts that come from the form, the animal's profile or an absence in the letter. Now each part is checked against its own source. Held-out statements (qwen3.8, one run): false alarms **25 → 9 of 39**, wrong claims missed **2 → 0 of 17**; about 15 s per statement instead of 11. It still marks about one true statement in four.
 - Next: CI with the eval thresholds (6).
 
 ## Background

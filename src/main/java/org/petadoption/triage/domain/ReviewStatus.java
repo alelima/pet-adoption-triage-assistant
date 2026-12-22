@@ -2,9 +2,9 @@ package org.petadoption.triage.domain;
 
 /** What the reviewer found about one statement or question. */
 public enum ReviewStatus {
-    /** Layer 2: the quotes support the claim. */
+    /** Layer 2: every part of the claim comes from its source (the quotes, the form or the animal's profile). */
     SUPPORTED,
-    /** Layer 2: the quotes are real, but the claim says more than they do, or something else. */
+    /** Layer 2: the quotes are real, but part of the claim is not in its source, or says something else. */
     NOT_SUPPORTED,
     /** Layer 1 only: every quote is in the free text; whether they support the claim was not checked. */
     QUOTES_FOUND,

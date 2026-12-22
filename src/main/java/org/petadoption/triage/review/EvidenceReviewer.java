@@ -33,8 +33,9 @@ import java.util.Map;
  *
  * Layer 1, code: does each statement of the summary and the points of attention have a quote,
  * and is every quote in the application's free text?
- * Layer 2, a {@link SupportCheck} (the model, in {@link SupportJudge}), only for statements that pass layer 1: do the quotes support
- * the claim? Without a judge, or when its call fails, the status stays QUOTES_FOUND: it says
+ * Layer 2, a {@link SupportCheck} (the model, in {@link SupportJudge}), only for statements that pass layer 1: does each part of
+ * the claim come from its source (the quotes or the form for the applicant, the profile for the
+ * animal, the whole text for what it does not mention)? Without a judge, or when its call fails, the status stays QUOTES_FOUND: it says
  * what was checked, no more.
  *
  * Before both, code looks for decision language, which no quote can justify. The interview
@@ -99,7 +100,7 @@ public class EvidenceReviewer {
         ReviewStatus found = status(statement, minimized.freeText());
         if (found != ReviewStatus.QUOTES_FOUND || judge == null) return new StatementReview(part, index, found);
         try {
-            SupportJudgement judgement = judge.judge(subject, statement, category, minimized.household(), animal);
+            SupportJudgement judgement = judge.judge(subject, statement, category, minimized, animal);
             return new StatementReview(part, index, judgement.verdict() == SupportVerdict.SUPPORTED
                     ? ReviewStatus.SUPPORTED : ReviewStatus.NOT_SUPPORTED, judgement.reason());
         } catch (RuntimeException failure) {
