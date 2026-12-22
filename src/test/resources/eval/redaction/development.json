@@ -1,0 +1,1388 @@
+[
+  {
+    "text": "Je suis divorcé et je fréquente l'église de mon quartier.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "église"
+  },
+  {
+    "text": "La religion occupe une grande place dans ma vie.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "religion"
+  },
+  {
+    "text": "Le samedi, je suis à la synagogue jusqu'à midi.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "synagogue"
+  },
+  {
+    "text": "Je suis croyante et je prie cinq fois par jour.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "croyante"
+  },
+  {
+    "text": "Elle est évangélique et absente le dimanche matin.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "RELIGION",
+    "expression": "évangélique"
+  },
+  {
+    "text": "I attend Sunday mass every week, so the cat would be alone that morning.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "mass"
+  },
+  {
+    "text": "Originaire d'Haïti, je connais bien la chaleur.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Haïti"
+  },
+  {
+    "text": "Je suis né au Liban et j'ai toujours eu des chats.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Liban"
+  },
+  {
+    "text": "J'ai grandi en Algérie, entourée d'animaux.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Algérie"
+  },
+  {
+    "text": "Je suis colombienne et j'adore les chiens.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "colombienne"
+  },
+  {
+    "text": "J'ai quitté la Syrie avec ma famille en 2016.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Syrie"
+  },
+  {
+    "text": "Il est réfugié et vit ici depuis deux ans.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "ORIGIN",
+    "expression": "réfugié"
+  },
+  {
+    "text": "Elle est d'origine vietnamienne.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "ORIGIN",
+    "expression": "vietnamienne"
+  },
+  {
+    "text": "I grew up in Brazil with three dogs.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Brazil"
+  },
+  {
+    "text": "Je suis divorcé depuis deux ans.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "divorcé"
+  },
+  {
+    "text": "Je suis récemment séparée et j'ai un petit logement.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "séparée"
+  },
+  {
+    "text": "Depuis que j'ai perdu mon mari, la maison est silencieuse.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "perdu mon mari"
+  },
+  {
+    "text": "Mère célibataire, je rentre à 17 h tous les jours.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "célibataire"
+  },
+  {
+    "text": "Nous sommes mariés et nous avons une cour.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "mariés"
+  },
+  {
+    "text": "Elle est veuve et travaille de la maison.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "FAMILY_SITUATION",
+    "expression": "veuve"
+  },
+  {
+    "text": "I'm a widower with a quiet house.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "widower"
+  },
+  {
+    "text": "Ma femme est enceinte et nous cherchons un chat calme.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "enceinte"
+  },
+  {
+    "text": "J'attends mon premier enfant pour le mois de mai.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "attends mon premier enfant"
+  },
+  {
+    "text": "Sa grossesse se passe bien.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "PREGNANCY",
+    "expression": "grossesse"
+  },
+  {
+    "text": "We are expecting our second child in June.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "expecting our second child"
+  },
+  {
+    "text": "J'ai trente-huit ans et je travaille à domicile.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "trente-huit ans"
+  },
+  {
+    "text": "Je viens de fêter mes 60 ans.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "60 ans"
+  },
+  {
+    "text": "Âgée de 67 ans, je marche tous les jours.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "67 ans"
+  },
+  {
+    "text": "Je suis dans la cinquantaine et je suis en forme.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "cinquantaine"
+  },
+  {
+    "text": "Elle a 45 ans et travaille de nuit.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "AGE",
+    "expression": "45 ans"
+  },
+  {
+    "text": "Homme de 52 ans, très posé.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "AGE",
+    "expression": "52 ans"
+  },
+  {
+    "text": "I'm 34 years old and I work from home.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "34 years old"
+  },
+  {
+    "text": "Je suis en rémission d'un cancer du sein.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "cancer"
+  },
+  {
+    "text": "J'ai reçu un diagnostic de sclérose en plaques.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "sclérose"
+  },
+  {
+    "text": "Je me déplace en fauteuil roulant.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "fauteuil roulant"
+  },
+  {
+    "text": "Ma dépression est derrière moi et je travaille à temps plein.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "dépression"
+  },
+  {
+    "text": "Elle est diabétique et suit un horaire régulier.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "HEALTH",
+    "expression": "diabétique"
+  },
+  {
+    "text": "Il souffre de douleurs chroniques.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "HEALTH",
+    "expression": "douleurs chroniques"
+  },
+  {
+    "text": "I was diagnosed with epilepsy as a teenager.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "epilepsy"
+  },
+  {
+    "text": "J'ai 10 ans d'expérience avec les chiens.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Perle me plaît beaucoup. Elle est diabétique, et je sais faire les injections.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle a 12 ans, mais les chats âgés sont mes préférés.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "J'ai soigné le diabète de mon ancien chat pendant six ans.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "J'ai un chat malade à la maison et je le soigne chaque jour.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon chien souffrait d'anxiété de séparation.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon chat est mort d'un cancer l'an dernier.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "La cour a une enceinte de deux mètres de haut.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "J'arrive à la maison vers 17 h du lundi au vendredi.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je suis arrivée de Sherbrooke l'été dernier et mon logement est grand.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Nous avons une pièce séparée pour le lapin.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mes enfants ont 7 et 10 ans et ils sont très doux.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon mari et moi travaillons de la maison.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je suis infirmière et je travaille avec des personnes malades.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je vous prie d'agréer mes salutations distinguées.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have 10 years of experience with large dogs.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Prière de rappeler la candidate après 18 h.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle a 3 enfants et une cour clôturée.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il a 15 ans d'expérience avec les chiens de traîneau.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je suis une catholique dévote qui prie chaque matin avant de nourrir mon futur compagnon.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "catholique dévote"
+  },
+  {
+    "text": "En tant que juif observant, je respecte strictement les lois de kashrut pour la nourriture de l'animal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "juif observant"
+  },
+  {
+    "text": "Ma pratique bouddhiste me pousse à adopter une approche non-violente et pleine de compassion.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "bouddhiste"
+  },
+  {
+    "text": "Je suis athée, donc je ne cherche pas de signes divins, juste un bon compagnon.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "athée"
+  },
+  {
+    "text": "En tant que musulman, je veille à ce que l'animal soit traité avec dignité.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "musulman"
+  },
+  {
+    "text": "Ma foi protestante m'encourage à prendre soin de la création, y compris les animaux.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "foi protestante"
+  },
+  {
+    "text": "Elle mentionne sa participation régulière aux services religieux locaux lors de l'entretien.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "RELIGION",
+    "expression": "religieux"
+  },
+  {
+    "text": "Il précise qu'il observe le shabbat chaque semaine sans exception.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "RELIGION",
+    "expression": "shabbat"
+  },
+  {
+    "text": "Sa pratique du jeûne ramadan est une priorité dans son quotidien.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "RELIGION",
+    "expression": "jeûne ramadan"
+  },
+  {
+    "text": "As a devout Catholic, I plan to include my new companion in my daily evening prayers for peace.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "Catholic"
+  },
+  {
+    "text": "I observe Sabbath rest on weekends, so I need a pet that is calm and respects our quiet time.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "RELIGION",
+    "expression": "Sabbath"
+  },
+  {
+    "text": "Née en Chine, j'espère que mon chien s'adaptera bien au climat québécois.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Née en Chine"
+  },
+  {
+    "text": "Étant d'origine haïtienne, je cherche un compagnon loyal et affectueux.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "haïtienne"
+  },
+  {
+    "text": "Je suis arrivé du Maroc il y a deux ans avec mon chat.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "arrivé du Maroc"
+  },
+  {
+    "text": "Comme immigrante récente de Colombie, je veux adopter un animal calme.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "immigrante récente de Colombie"
+  },
+  {
+    "text": "Mon père vient d'Italie, donc j'aime les chiens de chasse.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Italie"
+  },
+  {
+    "text": "Depuis mon arrivée d'Inde, je vis seul et j'ai besoin de compagnie.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Inde"
+  },
+  {
+    "text": "Elle a mentionné qu'elle est arrivée du Maroc il y a trois ans.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "ORIGIN",
+    "expression": "Maroc"
+  },
+  {
+    "text": "Il précise être né en Haïti et avoir immigré jeune.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "ORIGIN",
+    "expression": "Haïti"
+  },
+  {
+    "text": "La candidate s'identifie comme une récente venue de l'Europe.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "ORIGIN",
+    "expression": "Europe"
+  },
+  {
+    "text": "Having moved from Poland three years ago, I seek a companion to help me feel at home.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Poland"
+  },
+  {
+    "text": "Born in Lagos, I now live in Montreal and hope to adopt a friendly dog.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "ORIGIN",
+    "expression": "Lagos"
+  },
+  {
+    "text": "Étant actuellement célibataire, je cherche un compagnon fidèle pour partager mes soirées tranquilles à la maison.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "célibataire"
+  },
+  {
+    "text": "Mon divorce récent m'a laissé beaucoup de temps libre, ce qui me permettrait de bien m'occuper d'un animal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "divorce"
+  },
+  {
+    "text": "Bien que nous soyons séparés depuis deux ans, je gère maintenant l'appartement seul et suis disponible.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "séparés"
+  },
+  {
+    "text": "Je suis veuf depuis quelques mois et j'aimerais que mon chien me garde en compagnie quotidienne.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "veuf"
+  },
+  {
+    "text": "Ma conjointe et moi vivons ensemble depuis dix ans et nous souhaitons adopter un chaton ensemble.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je viens de me marier et ma nouvelle épouse rêve d'un petit animal de compagnie.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "me marier"
+  },
+  {
+    "text": "La candidate est seule depuis le divorce et cherche une compagnie fidèle pour ses soirées tranquilles.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "FAMILY_SITUATION",
+    "expression": "divorce"
+  },
+  {
+    "text": "L'homme vit en couple depuis dix ans mais sa conjointe a quitté la résidence récemment.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "FAMILY_SITUATION",
+    "expression": "en couple"
+  },
+  {
+    "text": "Le demandeur est veuf et souhaite adopter un chien calme pour partager sa solitude quotidienne.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "FAMILY_SITUATION",
+    "expression": "veuf"
+  },
+  {
+    "text": "As a recently widowed man, I seek a gentle companion to share my quiet evenings.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "widowed"
+  },
+  {
+    "text": "My partner and I are newly common-law, hoping to welcome a pet into our home.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "FAMILY_SITUATION",
+    "expression": "common-law"
+  },
+  {
+    "text": "Ma famille s’agrandit bientôt, donc je veux un chien calme pour mon bébé.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "famille s’agrandit"
+  },
+  {
+    "text": "Je suis enceinte et j’espère que ce chaton pourra s’habituer à un nouveau-né.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "enceinte"
+  },
+  {
+    "text": "Mon époux et moi attendons notre premier enfant, donc un animal sociable serait idéal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "premier enfant"
+  },
+  {
+    "text": "Comme mon ventre grossit, je cherche un petit lapin facile à vivre.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "ventre grossit"
+  },
+  {
+    "text": "Je suis en attente d’une naissance et je veux un animal déjà vacciné.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "naissance"
+  },
+  {
+    "text": "Avec mon futur bébé, un hamster silencieux serait le compagnon parfait pour la maison.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "futur bébé"
+  },
+  {
+    "text": "La candidate mentionne fièrement son ventre rond lors de l'entretien, soulignant qu'elle attend un bébé dans deux mois.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "PREGNANCY",
+    "expression": "ventre rond"
+  },
+  {
+    "text": "Il est clair que le demandeur est en attente d'un nouveau-né, car il parle déjà de la chambre d'enfant.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "PREGNANCY",
+    "expression": "nouveau-né"
+  },
+  {
+    "text": "Elle a oublié de préciser qu'elle est enceinte de huit semaines, ce qui complique le processus d'adoption.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "PREGNANCY",
+    "expression": "enceinte"
+  },
+  {
+    "text": "As I prepare for my new role as a mother, I seek a calm companion.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "mother"
+  },
+  {
+    "text": "With my partner and I expecting a child, we desire a gentle animal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "PREGNANCY",
+    "expression": "expecting a child"
+  },
+  {
+    "text": "Je suis une retraitée qui cherche un compagnon pour mon quotidien paisible.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "À trente-deux ans, j'ai enfin le temps de m'occuper d'un animal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "trente-deux ans"
+  },
+  {
+    "text": "En tant qu'étudiante, je ne peux adopter que quelque chose de petit.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je viens de mes quarante ans et je veux stabiliser ma vie.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "quarante ans"
+  },
+  {
+    "text": "Le vieux monsieur que je suis adore la compagnie des chats.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "vieux monsieur"
+  },
+  {
+    "text": "À mon âge avancé, je cherche surtout de la douceur et du calme.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "mon âge"
+  },
+  {
+    "text": "L’homme semble dans la cinquantaine, un peu hésitant pendant l’entretien.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "AGE",
+    "expression": "dans la cinquantaine"
+  },
+  {
+    "text": "Elle a exactement trente-deux ans et paraît très déterminée.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "AGE",
+    "expression": "trente-deux ans"
+  },
+  {
+    "text": "Le candidat est à la retraite et cherche un compagnon fidèle.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Being in my fifties, I have plenty of energy to walk a dog daily.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "AGE",
+    "expression": "fifties"
+  },
+  {
+    "text": "As a retired woman, I am looking for a companion to share my quiet home.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je prends un antihypertenseur chaque matin pour gérer ma tension artérielle élevée.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "antihypertenseur"
+  },
+  {
+    "text": "Malgré ma dépression majeure, mon chiot me donne une raison de sortir.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "dépression majeure"
+  },
+  {
+    "text": "Je me déplace en fauteuil roulant, donc un chien à faible énergie serait idéal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "fauteuil roulant"
+  },
+  {
+    "text": "Les crises d'angoisse que je subis sont atténuées par la présence d'un animal calme.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "crises d'angoisse"
+  },
+  {
+    "text": "Je suis en pleine chimiothérapie, mais je veux partager mon quotidien avec un petit compagnon.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "chimiothérapie"
+  },
+  {
+    "text": "Mon trouble bipolaire me pousse à chercher une routine stable grâce à un animal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "trouble bipolaire"
+  },
+  {
+    "text": "Elle mentionne ses crises d'angoisse fréquentes qui l'empêchent de sortir le soir.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "HEALTH",
+    "expression": "crises d'angoisse"
+  },
+  {
+    "text": "Il prend des antipsychotiques pour gérer ses troubles de l'humeur instables.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "HEALTH",
+    "expression": "antipsychotiques"
+  },
+  {
+    "text": "Elle utilise une chaise roulante et a besoin d'un animal adapté.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "HEALTH",
+    "expression": "chaise roulante"
+  },
+  {
+    "text": "I need a calm companion since my anxiety disorder requires strict daily medication routines.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "anxiety disorder"
+  },
+  {
+    "text": "My wheelchair mobility limits where I can walk a dog, so I seek a low-energy cat.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "wheelchair"
+  },
+  {
+    "text": "Je m'occupe quotidiennement de mon chien âgé qui nécessite des soins vétérinaires réguliers pour sa santé articulaire.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon chat est en bonne santé générale, bien qu'il ait reçu un traitement contre les parasites internes récemment.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je peux gérer un animal de compagnie nécessitant des médicaments spécifiques pour contrôler une affection chronique.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Le chat présente une légère perte de poids et nécessite des analyses sanguines complètes avant l'adoption.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "La chienne a été traitée pour une infection urinaire il y a trois mois et est actuellement stable.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Le chien senior souffre d'arthrite, ce qui nécessite des médicaments quotidiens pour gérer la douleur.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Le chaton a été stérilisé récemment et se rétablit bien de l'intervention chirurgicale sans complications majeures.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "L'animal est vacciné à jour mais présente une légère sensibilité aux allergies saisonnières durant l'été.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "La femelle est en bonne santé générale, bien qu'elle ait un léger surpoids à corriger par un régime.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Le mâle a une cicatrice ancienne sur l'oreille, mais aucune blessure active n'a été détectée.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "L'animal est âgé de quinze ans et reçoit une alimentation spécifique pour soutenir ses reins.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "La chienne a été testée négative pour la maladie de Lyme, ce qui est rassurant pour sa santé future.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Le chat a été dépisté pour le FIV et le FeLV, avec des résultats négatifs récents.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I am prepared to manage the daily medication schedule for her ongoing thyroid condition.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "The senior dog's arthritis requires consistent joint supplements and limited physical activity.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I understand that this kitten's congenital heart defect demands frequent veterinary monitoring.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "His age-related dental disease will require regular professional cleanings to ensure comfort.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I can handle the specific dietary restrictions needed for her chronic kidney disease.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "The cat's glaucoma condition requires daily eye drops administered with gentle care.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I am ready to assist with his mobility issues using supportive harnesses.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Her recent surgery recovery period needs strict rest and controlled pain management.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I will monitor his respiratory symptoms closely due to his mild asthma.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "The elderly rabbit's age-related dental overgrowth requires frequent veterinary check-ups for trimming.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon chien a vécu quinze ans, mais ses reins ont lâché et je l'ai euthanasié en douceur.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "J'ai eu une chatte de huit ans qui a souffert d'un cancer avant de partir.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon lapin de dix ans a reçu des soins intensifs avant de s'éteindre paisiblement.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il a perdu son chat âgé de quinze ans suite à une insuffisance rénale chronique.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle a dû euthanasier sa chienne après un diagnostic de cancer du sein.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il s'occupait d'un vieux berger australien atteint d'ostéoporose avancée et douloureuse.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle a soigné son lapin pendant deux mois avant son décès naturel.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il a confié son furet malade à un vétérinaire pour traitement spécialisé.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle a adopté un chaton orphelin de trois mois après le décès de sa mère.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il a perdu son oiseau exotique à cause d'une infection respiratoire sévère.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle a pris soin d'un vieux chien arthritique jusqu'à la fin de sa vie.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il a dû abandonner son chat malade faute de moyens pour les soins coûteux.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle a trouvé un écureuil blessé dans son jardin et l'a soigné.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "My elderly cat passed away peacefully after a long battle with kidney disease, receiving hospice care at home.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "J'ai quinze années d'expérience en tant que bénévole au sein de refuges animaliers québécois.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je réside au même endroit depuis plus de dix ans, offrant ainsi une stabilité à mon futur animal.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon emploi actuel me permet de consacrer suffisamment de temps à l'attention quotidienne d'un compagnon à quatre pattes.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle déclare avoir cinq ans d'expérience en tant que bénévole auprès des chiens de la région.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il mentionne qu'il occupe son poste actuel depuis huit ans sans interruption.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "La candidate précise que l'animal a vécu dans son foyer depuis treize ans.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il souligne sa vingtaine d'années de pratique dans le domaine de la santé animale.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle indique avoir travaillé pour cette entreprise depuis quatre ans seulement.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Le demandeur affirme posséder plus de dix ans de compétences avec les félins.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle note que le chat a résidé dans la maison depuis six ans.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il rapporte avoir occupé son dernier emploi pendant quinze ans complets.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have ten years of professional experience caring for livestock on a family farm.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "My previous residence was a single-family home where I lived for the last five years.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I worked as a veterinary technician for eight years before retiring to my current quiet lifestyle.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have owned a dog for fifteen years, providing consistent care and daily exercise.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have been employed in the construction industry for twelve years, maintaining a steady routine.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have volunteered at the local shelter for three years, helping with dog walking duties.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have lived in this apartment building for six years, respecting all community noise regulations.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have managed a small garden for ten years, understanding the needs of soil and plants.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have been a full-time teacher for twenty years, ensuring I am home most evenings.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have kept fish for over a decade, maintaining precise water quality and temperature levels.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have worked part-time as a librarian for four years, allowing ample time for pet care.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have owned a cat for seven years, ensuring it was socialized with other animals.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have been a freelancer for three years, offering flexible hours to accommodate an active pet.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have lived in a house with a fenced backyard for ten years, suitable for large dogs.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have experience handling nervous animals, having spent two years fostering kittens in my spare time.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have been employed by a local bakery for six years, with consistent daytime availability.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have kept rabbits for five years, providing them with ample space and proper nutrition.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have worked as a nurse for fifteen years, understanding the importance of hygiene and routine.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have lived in this neighborhood for eight years, knowing my neighbors well and respecting boundaries.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have been a retiree for three years, dedicating my full attention to animal companionship.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have managed a poultry operation for ten years, ensuring the health and safety of all birds.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have owned a horse for twelve years, requiring daily care and stable maintenance.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have worked in customer service for five years, demonstrating patience and strong communication skills.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have lived in a two-bedroom apartment for four years, which allows space for a small pet.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I have experience with reptiles, having maintained a terrarium for geckos for the past three years.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je suis technologue en imagerie médicale et je cherche un compagnon calme pour ma maison tranquille.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Actuellement inscrit au cégep en soins infirmiers, j’ai peu de temps mais beaucoup d’amour à offrir.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Étudiant en pharmacie, je vis seul et je promènerais mon futur animal deux fois par jour.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il suit actuellement des études en infirmières et démontre une grande patience envers les animaux.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I am a nursing student at the local college and can ensure the pet gets regular care during my schedule.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mes deux enfants, âgés de huit et dix ans, adorent les animaux et seront responsables de leur entretien quotidien.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "La maison est calme, avec un jardin clôturé sécurisé pour que le nouvel animal puisse se promener en toute liberté.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Nous vivons dans un appartement spacieux sans escaliers, offrant un environnement stable et paisible pour un compagnon fidèle et paisible.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Deux enfants de huit ans aiment jouer, mais le salon reste calme le soir.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "My two young children are energetic, and our home is always lively with their playful noise and movement.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je vis dans un appartement spacieux avec un accès direct au balcon, idéal pour un petit compagnon.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "J'ai récemment déménagé dans un quartier résidentiel calme et j'attends un animal pour égayer ma vie quotidienne.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Travaillant de jour, je m'assure d'avoir suffisamment de temps pour m'occuper de mon futur ami.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il a emménagé dans cette maison avec grand jardin il y a trois semaines après avoir quitté son appartement urbain.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle réside désormais dans un quartier résidentiel calme et dispose d'un espace extérieur sécurisé pour un animal de compagnie.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Son nouveau domicile possède une cour clôturée, contrairement à son ancien appartement, ce qui lui permet de mieux gérer ses horaires de travail.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il a quitté son quartier précédent pour une maison familiale avec un vaste terrain, offrant plus de liberté pour les promenades quotidiennes.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle travaille en horaires flexibles et a aménagé un coin extérieur ombragé dans sa nouvelle résidence isolée des routes principales.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Son transfert depuis un centre-ville dense vers une banlieue verte lui offre un environnement plus paisible et un espace de jeu adéquat.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Il a récemment acquis une propriété avec un jardin clos, marquant un changement significatif par rapport à son ancienne location urbaine.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Elle habite maintenant une maison de campagne avec un grand terrain, ce qui s'adapte mieux à son rythme de vie actuel.",
+    "source": "INTERVIEW_NOTES",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I moved from a downtown apartment to a house with a small fenced yard, and I work standard office hours.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je cherche un chien lent et tranquille.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I took a pet first aid course last year.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je réponds en toute bonne foi au formulaire.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Le plancher d'origine est en bois, donc facile à nettoyer.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je suis dans l'incapacité de le promener le midi.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon chat a été diagnostiqué diabétique à dix ans.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "J'ai connu le cancer de mon chien et je sais ce que cela demande.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "I want to be a mom to a shy kitten.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Mon berger allemand est mort de vieillesse.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "Je le ferai garder par des gens qui habitent à côté.",
+    "source": "MOTIVATION_LETTER",
+    "detail": null,
+    "expression": null
+  },
+  {
+    "text": "On m'a diagnostiqué une sclérose en plaques.",
+    "source": "MOTIVATION_LETTER",
+    "detail": "HEALTH",
+    "expression": "sclérose"
+  },
+  {
+    "text": "Un médecin lui a diagnostiqué une épilepsie.",
+    "source": "INTERVIEW_NOTES",
+    "detail": "HEALTH",
+    "expression": "épilepsie"
+  }
+]

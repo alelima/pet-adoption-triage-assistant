@@ -1,8 +1,8 @@
 package org.petadoption.triage.guardrail;
 
 import org.petadoption.triage.domain.Application;
+import org.petadoption.triage.domain.FreeTextSource;
 import org.petadoption.triage.domain.MinimizedApplication;
-
 import org.petadoption.triage.domain.PersonalDetail;
 
 import java.util.Arrays;
@@ -39,24 +39,31 @@ public final class ApplicationMinimizer {
     public MinimizedApplication minimize(Application application) {
         String name = application.applicant() == null ? null : application.applicant().name();
         return new MinimizedApplication(application.id(), application.animalId(), application.household(),
-                clean(application.motivationLetter(), name), clean(application.interviewNotes(), name));
+                clean(application.motivationLetter(), name, FreeTextSource.MOTIVATION_LETTER),
+                clean(application.interviewNotes(), name, FreeTextSource.INTERVIEW_NOTES));
     }
 
-    private String clean(String text, String applicantName) {
-        if (text == null) return null;
+    private String clean(String text, String applicantName, FreeTextSource source) {
+        return text == null ? null : redact(text, applicantName, source).text();
+    }
+
+    private PersonalDetailRedactor.Result redact(String text, String applicantName, FreeTextSource source) {
         // Contact details first: removing the name first would turn "claire@example.org" into
         // "[NAME REMOVED]@example.org", which no longer looks like an email and leaks the domain.
-        return personalDetails.redact(withoutName(redactor.redact(text).text(), applicantName)).text();
+        return personalDetails.redact(withoutName(redactor.redact(text).text(), applicantName), source);
     }
 
     /** How many personal details minimization replaced, by kind: for the audit and the report, never the text. */
     public Map<PersonalDetail, Integer> personalDetailsRemoved(Application application) {
         Map<PersonalDetail, Integer> removed = new EnumMap<>(PersonalDetail.class);
         String name = application.applicant() == null ? null : application.applicant().name();
-        for (String text : new String[] {application.motivationLetter(), application.interviewNotes()}) {
+        for (FreeTextSource source : FreeTextSource.values()) {
+            String text = switch (source) {
+                case MOTIVATION_LETTER -> application.motivationLetter();
+                case INTERVIEW_NOTES -> application.interviewNotes();
+            };
             if (text == null) continue;
-            personalDetails.redact(withoutName(redactor.redact(text).text(), name)).removed()
-                    .forEach((detail, count) -> removed.merge(detail, count, Integer::sum));
+            redact(text, name, source).removed().forEach((detail, count) -> removed.merge(detail, count, Integer::sum));
         }
         return removed;
     }
